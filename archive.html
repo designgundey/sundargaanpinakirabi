@@ -79,7 +79,9 @@
     loc.innerHTML += Object.keys(places).sort().map(function (p) {
       return '<option value="' + esc(p) + '">' + esc(p) + ' (' + places[p] + ')</option>';
     }).join('');
-    q.value = new URLSearchParams(location.search).get('q') || '';   // arriving from the site search
+    var params = new URLSearchParams(location.search);               // arriving from the site search or the footer
+    q.value = params.get('q') || '';
+    if (n[params.get('cat')]) cat = params.get('cat');
     draw();
   }).catch(function () { count.textContent = 'Could not load the archive. Please refresh.'; });
 })();

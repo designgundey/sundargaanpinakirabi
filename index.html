@@ -115,10 +115,20 @@
     ' vec3 col=mix(base,moved*shimmer,m);',
     // clouds: two layers drifting across the sky, fading out before the logo
     ' vec2 cp=vec2(uv.x*size.x/size.y,uv.y);',
-    ' float c1=smoothstep(.48,.82,fbm(cp*vec2(2.2,4.4)+vec2(t*.012,0.)));',
-    ' float c2=smoothstep(.52,.9,fbm(cp*vec2(3.6,7.)+vec2(t*.02+4.,2.)));',
-    ' float sky=1.-smoothstep(.1,.36,uv.y);',
-    ' col+=(vec3(.34,.3,.46)*c1*.34+vec3(.5,.42,.4)*c2*.14)*sky;',
+    // organic motion: the clouds are bent by a slow second noise, so they billow and change shape as they drift
+    ' vec2 bend=vec2(noise(cp*2.3+vec2(-t*.03,t*.017)),noise(cp*2.3+vec2(5.2-t*.024,1.3-t*.02)))-.5;',
+    ' bend+=(vec2(noise(cp*5.1+vec2(t*.05,-t*.04)),noise(cp*5.1+vec2(9.-t*.045,t*.05)))-.5)*.45;',
+    ' cp+=bend*.22;',
+    ' cp.y+=sin(t*.05+cp.x*1.7)*.012;',
+    // minus t on x: the clouds travel from left to right, the nearer layer a little faster
+    // smaller, more numerous clouds with lower thresholds, so they spread across the whole sky
+    ' float c1=smoothstep(.34,.74,fbm(cp*vec2(3.1,5.2)+vec2(-t*.022,t*.006)));',
+    ' float c2=smoothstep(.4,.8,fbm(cp*vec2(5.2,8.6)+vec2(-t*.036+4.,2.-t*.009)));',
+    // sky = the dark area down to the mangroves, minus a soft oval kept clear around the logo
+    ' float sky=1.-smoothstep(.36,.52,uv.y);',
+    ' sky*=1.-smoothstep(.05,.2,dot(base,vec3(.3,.59,.11)));',
+    ' sky*=smoothstep(.9,1.6,length((uv-vec2(.51,.45))/vec2(.15,.17)));',
+    ' col+=(vec3(.4,.36,.54)*c1*.52+vec3(.58,.48,.44)*c2*.28)*sky;',
     ' gl_FragColor=vec4(col,1.);',
     '}'
   ].join('\n');
@@ -169,6 +179,7 @@
     var visible = true, start = performance.now();
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
     function frame(now) {
+      if (!canvas.isConnected) { removeEventListener('resize', resize); return; }   // left the home page: stop drawing
       if (visible) {
         gl.uniform1f(U.t, (now - start) / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

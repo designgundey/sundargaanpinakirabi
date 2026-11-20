@@ -1,7 +1,47 @@
 /* Styles for the sub pages. Shared tokens, menu and glass cards live in site.css. */
 
 .nav ul a[aria-current] { color: #d68a4f; }
-footer a { color: var(--paper); font-weight: 600; }
+/* Footer: dark, with the name set large like the menu */
+footer { background: var(--ink); border-top: 1px solid var(--line); padding: clamp(56px, 7vw, 96px) 0 32px; font-size: 15px; --muted: #a59e92; }
+footer .wrap { display: block; }
+/* Music notes that sparkle after the cursor (made in js/site.js) */
+footer { position: relative; overflow: hidden; }
+.note {
+  position: absolute; z-index: 3; pointer-events: none; line-height: 1; user-select: none;
+  color: #fff; transform: translate(-50%, -50%);
+  animation: note 1s ease-out forwards;
+}
+@keyframes note {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(0deg); }
+  18% { opacity: var(--o, .3); transform: translate(-50%, -70%) scale(1.15) rotate(calc(var(--turn) * .3)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -260%) scale(.7) rotate(var(--turn)); }
+}
+footer a { color: inherit; font-weight: 400; transition: color .2s; }
+footer a:hover { color: var(--orange); }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(4, 1fr); gap: clamp(24px, 3.4vw, 56px); }
+.foot-stats { display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 5vw, 72px); margin-top: clamp(36px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--line); }
+.foot-stats dt { font-size: clamp(28px, 3.4vw, 44px); font-weight: 600; letter-spacing: -.03em; line-height: 1; color: var(--paper); }
+.foot-stats dd { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.foot-name { display: inline-block; font-size: 24px; font-weight: 600; letter-spacing: -.01em; color: var(--orange); }
+.foot-name .bn { margin-left: 8px; font-size: 18px; font-weight: 400; color: var(--lilac); }
+.foot-brand p { margin-top: 16px; max-width: 46ch; color: var(--muted); }
+.foot-brand p.bn { margin-top: 10px; font-size: 14px; opacity: .8; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.foot-col h4 { margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.foot-col a { font-size: 17px; font-weight: 500; color: var(--paper); }
+.foot-col a .bn { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--lilac); }
+.foot-word {
+  display: block; margin: clamp(28px, 4vw, 56px) 0 12px; padding: .08em 0 .16em; white-space: nowrap; overflow: hidden;
+  /* Bengali brush lettering. No letter-spacing: it would pull the joined letters apart. */
+  font-family: "Galada", "Noto Sans Bengali", sans-serif; font-size: clamp(72px, 22vw, 340px); font-weight: 400; line-height: 1.2; letter-spacing: 0;
+  background: linear-gradient(100deg, #7fd0c8, #cdbcf2 50%, #d68a4f); -webkit-background-clip: text; background-clip: text;
+  color: transparent; opacity: .9;
+}
+footer a.foot-word:hover { color: transparent; opacity: 1; }
+.foot-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.foot-base a { color: var(--paper); font-weight: 600; }
+@media (max-width: 1100px) { .foot-top { grid-template-columns: repeat(4, 1fr); } .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .foot-top { grid-template-columns: 1fr 1fr; } }
 
 /* Page header: same bold type as the menu */
 .page-head {
@@ -119,7 +159,16 @@ span.chip { cursor: default; }
 .player.top .meta { margin-left: 14px; display: flex; flex-direction: column; justify-content: center; gap: 2px; white-space: nowrap; overflow: hidden; }
 .player.top .line { display: flex; align-items: baseline; gap: 8px; overflow: hidden; }
 .player.top .line b { display: inline; font-size: 15px; flex: 0 1 auto; }
-.player.top .line span { font-size: 13px; overflow: hidden; text-overflow: ellipsis; flex: 1 1 0; }
+.player.top .line span { font-size: 13px; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+.player.top .line a { flex: none; display: inline-flex; align-items: center; gap: 6px; align-self: center; font-size: 12px; color: var(--orange); text-decoration: none; }
+.player.top .line a i {
+  width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid currentColor; transition: background .2s, color .2s, transform .25s;
+}
+.player.top .line a i svg { width: 8px; height: 8px; }
+.player.top .line a:hover { color: var(--paper); }
+.player.top .line a:hover i { transform: rotate(45deg); }
+.player.top .line a[hidden] { display: none; }
 .player.top .track { display: flex; align-items: center; gap: 10px; }
 .player.top .seek { position: static; flex: 1; width: auto; min-width: 0; height: 14px; }
 .player.top .time { font-size: 11px; }
@@ -127,7 +176,17 @@ span.chip { cursor: default; }
 .player.top .links { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 1px; margin-left: 16px; padding-left: 14px; border-left: 1px solid rgba(255, 248, 236, .25); }
 .player.top .links a { font-size: 12px; color: var(--muted); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; margin: 0; }
 .player.top .links a:hover { color: var(--paper); }
+/* "All songs" with an arrow in a circle */
+.player.top .links a.go { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; color: var(--paper); text-decoration: none; }
+.player.top .links a.go i {
+  width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(255, 248, 236, .4); transition: background .2s, color .2s, border-color .2s, transform .25s;
+}
+.player.top .links a.go:hover i { background: var(--orange); border-color: var(--orange); color: var(--ink); transform: rotate(45deg); }
 @media (max-width: 600px) { .player.top .links { display: none; } }
+/* After a refresh, if the browser is holding the sound back, the play button pulses */
+.player.waiting #sgToggle { animation: wait 1.2s ease-in-out infinite; }
+@keyframes wait { 50% { opacity: .45; } }
 /* Rounded corners for the search box and the player */
 .find, .player.top { border-radius: 14px; }
 .player.top #sgPrev { border-radius: 13px 0 0 13px; }
@@ -168,9 +227,19 @@ body.scrolled .nav { inset: 10px calc(var(--gutter) - 18px) auto; padding: 10px 
 body.scrolled .nav::before { opacity: 1; }
 body.scrolled .find, body.scrolled .burger { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.scrolled .find:hover { background: rgba(255, 248, 236, .1); }
-.player.top { transition: transform .4s cubic-bezier(.2, .8, .2, 1), top .4s cubic-bezier(.2, .8, .2, 1); }
+/* The player sits above the pill so it stays visible and usable while scrolling.
+   It steps aside only while the full-screen menu is open. */
+.player.top { z-index: 11; transition: transform .4s cubic-bezier(.2, .8, .2, 1), top .4s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
+body.menu-open .player.top { opacity: 0; pointer-events: none; }
 @media (min-width: 1101px) {
-  body.scrolled .player.top { top: 20px; background: rgba(255, 248, 236, .08); border-color: rgba(255, 248, 236, .16); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* Inside the pill the player has no box or dividers of its own: only the pill's outline remains */
+  body.scrolled .player.top { top: 20px; background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.scrolled .player.top button.next { border-color: transparent; }
+  body.scrolled .player.top .links { border-left-color: transparent; padding-left: 0; }
+  body.scrolled .player.top #sgToggle { align-self: center; width: 40px; height: 40px; border-radius: 50%; margin: 0 4px; }
+  body.scrolled .player.top .links a.go i { border-color: transparent; background: rgba(255, 248, 236, .12); }
+  body.scrolled .player.top .line a i { border-color: transparent; background: rgba(214, 138, 79, .22); }
+  body.scrolled .player.top .links a.go:hover i { background: var(--orange); color: var(--ink); }
 }
 
 /* One box for search and listening, in the top bar */

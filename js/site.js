@@ -5,6 +5,7 @@
     pause: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" fill="currentColor"/></svg>',
     next: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1.5 1.4v9.2a.5.5 0 0 0 .8.4L8 6.6v4a.6.6 0 0 0 .6.6h1.2a.6.6 0 0 0 .6-.6V1.4a.6.6 0 0 0-.6-.6H8.6a.6.6 0 0 0-.6.6v4L2.3 1a.5.5 0 0 0-.8.4z" fill="currentColor"/></svg>',
     search: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    arrow: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     eq: '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>'
   };
   var MENU = [
@@ -61,6 +62,7 @@
       m.classList.toggle('open', what === 'menu'); b.setAttribute('aria-expanded', what === 'menu');
       sp.classList.toggle('open', what === 'search'); sb.setAttribute('aria-expanded', what === 'search');
       document.body.style.overflow = what ? 'hidden' : '';
+      document.body.classList.toggle('menu-open', what === 'menu');
       if (what === 'search') { people(); if (!sq.value.trim()) suggest(); setTimeout(function () { sq.focus(); }, 60); }
     };
     b.addEventListener('click', function () { show(m.classList.contains('open') ? null : 'menu'); });
@@ -150,9 +152,76 @@
   var footer = $('footer');
   if (footer) {
     footer.innerHTML = '<div class="wrap">' +
-      '<a href="index.html"><b>Sundargaan</b> <span class="bn">· সুন্দরগান</span></a>' +
-      '<span>© 2026 Sundargaan · Designed by <a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a></span>' +
+      '<div class="foot-top">' +
+        '<div class="foot-brand">' +
+          '<a class="foot-name" href="index.html">Sundargaan <span class="bn" lang="bn">সুন্দরগান</span></a>' +
+          '<p>Preserving and celebrating the living musical heritage of the Sundarbans. A digital sanctuary where memories of soil and tide rise through song.</p>' +
+          '<p class="bn" lang="bn">সুন্দরবনের সংগীত ঐতিহ্য সংরক্ষণ ও উদযাপনে নিবেদিত। এক ডিজিটাল অভয়ারণ্য, যেখানে মাটি আর জোয়ারের স্মৃতি জেগে ওঠে গানের সুরে।</p>' +
+        '</div>' +
+        '<nav class="foot-col" aria-label="Pages"><h4>Explore</h4>' + MENU.map(function (m) {
+          return '<a href="' + m[0] + '">' + m[1] + ' <span class="bn" lang="bn">' + m[2].split(' : ').pop() + '</span></a>';
+        }).join('') + '</nav>' +
+        '<div class="foot-col"><h4>Listen</h4>' +
+          '<a href="listen.html">All songs</a>' +
+          '<a href="artists.html">Singers</a>' +
+          '<a href="artists.html#know">Know the artist</a>' +
+        '</div>' +
+        '<div class="foot-col"><h4>Archive</h4>' +
+          '<a href="archive.html?cat=Art%20forms">Art forms</a>' +
+          '<a href="archive.html?cat=Artists">Artists</a>' +
+          '<a href="archive.html?cat=Artefacts">Artefacts</a>' +
+        '</div>' +
+        '<div class="foot-col"><h4>Made with</h4>' +
+          '<a href="about.html">Eco Logical Foundation</a>' +
+          '<a href="about.html">Sundarbaan Unayan Bhavan</a>' +
+          '<a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a>' +
+          '<a href="https://www.instagram.com/sundargaan2025/" target="_blank" rel="noopener">Instagram</a>' +
+        '</div>' +
+      '</div>' +
+      '<dl class="foot-stats">' +
+        '<div><dt>38</dt><dd>singers</dd></div>' +
+        '<div><dt>114</dt><dd>songs</dd></div>' +
+        '<div><dt>509</dt><dd>archive entries</dd></div>' +
+        '<div><dt>10</dt><dd>villages documented</dd></div>' +
+        '<div><dt>60%</dt><dd>of funds go to artists</dd></div>' +
+      '</dl>' +
+      '<a class="foot-word bn" lang="bn" href="index.html" aria-label="Sundargaan home">সুন্দরগান</a>' +
+      '<div class="foot-base">' +
+        '<span>© 2026 Sundargaan. All rights reserved.</span>' +
+        '<span>Songs and stories from Hingalganj block, North 24 Parganas, West Bengal</span>' +
+        '<span>Designed by <a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a></span>' +
+        '<a href="#" id="toTop">Back to top ↑</a>' +
+      '</div>' +
       '</div>';
+  }
+
+  if (footer) {
+    // Galada: a Bengali brush-lettering face, used only for the big footer name
+    var brush = document.createElement('link');
+    brush.rel = 'stylesheet'; brush.href = 'https://fonts.googleapis.com/css2?family=Galada&display=swap';
+    document.head.appendChild(brush);
+
+    $('toTop').addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    // Music notes sparkle after the cursor while it moves over the footer
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var NOTES = ['♪', '♫', '♩', '♬'], last = 0;
+      footer.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch' || Date.now() - last < 55) return;
+        last = Date.now();
+        var box = footer.getBoundingClientRect(), n = document.createElement('span');
+        n.className = 'note'; n.setAttribute('aria-hidden', 'true');
+        n.textContent = NOTES[Math.floor(Math.random() * NOTES.length)];
+        n.style.left = (e.clientX - box.left + (Math.random() * 24 - 12)) + 'px';
+        n.style.top = (e.clientY - box.top + (Math.random() * 24 - 12)) + 'px';
+        n.style.setProperty('--o', (0.1 + Math.random() * 0.4).toFixed(2));   // all white, 10% to 50% strong
+        n.style.fontSize = (14 + Math.random() * 16) + 'px';
+        n.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+        n.style.setProperty('--turn', (Math.random() * 60 - 30) + 'deg');
+        n.addEventListener('animationend', function () { n.remove(); });
+        footer.appendChild(n);
+      });
+    }
   }
 
   /* ---------- Music player ----------
@@ -186,10 +255,10 @@
     '<button id="sgToggle" aria-label="Play">' + ICON.play + '</button>' +
     '<button class="next" id="sgNext" aria-label="Next song">' + ICON.next + '</button>' +
     '<div class="meta">' +
-      '<div class="line"><b id="sgTitle"></b><span id="sgArtist"></span></div>' +
+      '<div class="line"><b id="sgTitle"></b><span id="sgArtist"></span><a id="sgMore" href="artists.html" hidden></a></div>' +
       '<div class="track"><input class="seek" id="sgSeek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span class="time" id="sgTime"></span></div>' +
     '</div>' +
-    '<div class="links"><a id="sgMore" href="artists.html" hidden></a><a href="listen.html">All songs</a></div>';
+    '<div class="links"><a class="go" href="listen.html">All songs<i>' + ICON.arrow + '</i></a></div>';
   document.body.appendChild(bar);
   // Always there and ready, even before anything has been played
   bar.classList.add('on');
@@ -197,8 +266,11 @@
   $('sgArtist').textContent = 'Songs of the Sundarbans';
 
   function playing() { return now > -1 && !audio.paused; }
+  // "want" is what the listener asked for. A refresh pauses the audio by itself, and that must not count as a pause.
+  var want = false, closing = false;
   function save() {
-    try { sessionStorage.setItem('sg', JSON.stringify({ i: now, t: audio.currentTime || 0, on: playing(), q: queue })); } catch (e) {}
+    if (closing || now < 0) return;
+    try { sessionStorage.setItem('sg', JSON.stringify({ i: now, t: audio.currentTime || 0, on: want, q: queue })); } catch (e) {}
   }
 
   function paint() {
@@ -232,7 +304,7 @@
     $('sgTitle').textContent = s.title;
     $('sgArtist').textContent = s.artist;
     var more = $('sgMore');
-    more.textContent = 'More by ' + s.artist.split(' ')[0];
+    more.innerHTML = 'More Songs from the Same Artist<i>' + ICON.arrow + '</i>';
     more.href = 'listen.html?singer=' + encodeURIComponent(s.artist);
     more.hidden = false;
     bar.classList.add('on'); document.body.classList.add('has-player');
@@ -240,10 +312,13 @@
   function play(i, q) {
     if (q) queue = q.slice();
     if (queue.indexOf(i) < 0) queue = songs.map(function (_, n) { return n; });
-    showSong(i); audio.src = songs[i].file;
+    showSong(i); audio.src = songs[i].file; want = true;
     audio.play().catch(function () {}); paint();
   }
-  function flip() { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); }
+  function flip() {
+    want = audio.paused;
+    if (want) audio.play().catch(function () {}); else audio.pause();
+  }
   function step(d) {
     if (now < 0 || !queue.length) { toggle(); return; }
     play(queue[(queue.indexOf(now) + d + queue.length) % queue.length]);
@@ -273,9 +348,12 @@
   audio.addEventListener('timeupdate', function () {
     if (audio.duration) $('sgSeek').value = audio.currentTime / audio.duration * 1000;
     $('sgTime').textContent = clock(audio.currentTime) + (audio.duration ? ' / ' + clock(audio.duration) : '');
-    if (Date.now() - tick > 2000) { tick = Date.now(); save(); }
+    if (Date.now() - tick > 1000) { tick = Date.now(); save(); }
   });
-  addEventListener('pagehide', save);
+  // Leaving or refreshing: note the exact second, then stop saving so the browser's own pause is ignored
+  var leave = function () { save(); closing = true; };
+  addEventListener('pagehide', leave); addEventListener('beforeunload', leave);
+  addEventListener('pageshow', function () { closing = false; });
 
   function nudge(sec) { if (audio.duration) audio.currentTime = Math.max(0, Math.min(audio.duration - 1, audio.currentTime + sec)); }
 
@@ -290,7 +368,7 @@
   // Headphone buttons, keyboard media keys and the phone lock screen
   if ('mediaSession' in navigator) {
     var ms = navigator.mediaSession, act = function (name, fn) { try { ms.setActionHandler(name, fn); } catch (e) {} };
-    act('play', toggle); act('pause', function () { audio.pause(); });
+    act('play', toggle); act('pause', function () { want = false; audio.pause(); });
     act('nexttrack', function () { step(1); }); act('previoustrack', function () { step(-1); });
     act('seekforward', function () { nudge(10); }); act('seekbackward', function () { nudge(-10); });
     act('seekto', function (d) { if (d.seekTime != null) audio.currentTime = d.seekTime; });
@@ -320,10 +398,61 @@
   });
 
   // Cards written straight into a page (the home page) take their artist from the card's name
-  document.querySelectorAll('.glass:not([data-artist])').forEach(function (el) {
-    var h = el.querySelector('h3');
-    if (h && el.querySelector('.play')) el.dataset.artist = h.textContent.trim();
+  function adopt() {
+    document.querySelectorAll('.glass:not([data-artist])').forEach(function (el) {
+      var h = el.querySelector('h3');
+      if (h && el.querySelector('.play')) el.dataset.artist = h.textContent.trim();
+    });
+  }
+  adopt();
+
+  /* ---------- Moving between pages without stopping the music ----------
+     A normal page load would cut the song. So internal links fetch the next page and swap in
+     its header and main content, while the top bar, player, audio and footer stay as they are. */
+  function go(url, push) {
+    return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var head = doc.querySelector('header'), body = doc.querySelector('main');
+      if (!head || !body) throw 0;
+      head = document.adoptNode(head); body = document.adoptNode(body);
+      var slot = head.querySelector('#nav');
+      if (slot) slot.replaceWith($('nav'));                       // keep the live top bar, with the menu and search
+      document.querySelector('header').replaceWith(head);
+      document.querySelector('main').replaceWith(body);
+      document.title = doc.title;
+      if (push) history.pushState({}, '', url);
+      doc.querySelectorAll('script:not([src])').forEach(function (s) {   // run the new page's own script
+        var n = document.createElement('script'); n.textContent = s.textContent;
+        document.body.appendChild(n); n.remove();
+      });
+      var page = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('#menu a').forEach(function (a) {
+        if (a.getAttribute('href') === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      adopt();
+      var box = $('know');
+      if (box && now < 0 && box.dataset.first) know(box.dataset.first);
+      paint();
+      var hash = new URL(url, location.href).hash, target = null;
+      try { target = hash && document.querySelector(hash); } catch (e) {}
+      if (target) target.scrollIntoView(); else scrollTo(0, 0);
+      pill();
+    }).catch(function () { location.href = url; });               // anything unexpected: fall back to a normal load
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname)) return;
+    if (u.pathname === location.pathname && u.search === location.search) {
+      if (!u.hash) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); }
+      return;                                                      // same page: let the browser handle #links
+    }
+    e.preventDefault();
+    go(u.href, true);
   });
+  addEventListener('popstate', function () { go(location.href, false); });   // back and forward buttons
 
   /* ---------- Know the artist ---------- */
   function know(name) {
@@ -363,9 +492,25 @@
     load().then(function () {
       if (!songs[saved.i]) return;
       queue = saved.q && saved.q.length ? saved.q : songs.map(function (_, n) { return n; });
-      showSong(saved.i); audio.src = songs[saved.i].file;
-      audio.addEventListener('loadedmetadata', function () { audio.currentTime = saved.t || 0; }, { once: true });
-      if (saved.on) audio.play().catch(function () {});   // if the browser blocks it, the bar waits on pause
+      var at = saved.t || 0;
+      showSong(saved.i);
+      audio.src = songs[saved.i].file + (at > 1 ? '#t=' + at.toFixed(1) : '');     // start from the same second
+      audio.addEventListener('loadedmetadata', function () { if (Math.abs(audio.currentTime - at) > 1) audio.currentTime = at; }, { once: true });
+      if (saved.on) {
+        want = true;
+        audio.play().catch(function () {
+          // The browser would not start sound by itself after a refresh: carry on at the first touch, click or key
+          bar.classList.add('waiting');
+          var events = ['pointerdown', 'keydown', 'touchstart'];
+          var resume = function (e) {
+            events.forEach(function (ev) { removeEventListener(ev, resume, true); });
+            bar.classList.remove('waiting');
+            var own = e.key === ' ' || (e.target.closest && e.target.closest('#player, [data-song], [data-shuffle], [data-artist-row], .glass .play'));
+            if (!own && want && audio.paused) audio.play().catch(function () {});   // a press on a play control does its own job
+          };
+          events.forEach(function (ev) { addEventListener(ev, resume, true); });
+        });
+      }
       paint();
     });
   } else if ($('know') && $('know').dataset.first) {
