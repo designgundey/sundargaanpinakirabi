@@ -1,0 +1,8 @@
+# Songs: 1.1 GB, kept off GitHub and must not be downloadable. "songs" is a local link to the folder.
+/songs
+
+# Raw scrape with artists' phone numbers. The site uses data/artists-public.json instead.
+/data/artists.json
+
+__pycache__/
+.DS_Store

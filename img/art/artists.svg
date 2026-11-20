@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- tidal lines -->
+  <g stroke="#7fd0c8">
+    <path d="M0 348 C80 328 160 368 240 348 S400 328 480 348 S640 368 800 342"/>
+    <path d="M0 372 C90 354 170 390 260 372 S420 354 510 372 S670 390 800 368" opacity=".6"/>
+  </g>
+  <!-- ektara -->
+  <g stroke="#d68a4f" transform="rotate(14 600 210)">
+    <circle cx="600" cy="282" r="50"/>
+    <ellipse cx="600" cy="262" rx="42" ry="10"/>
+    <path d="M560 256 C566 190 584 110 596 50 M640 256 C634 190 616 110 604 50"/>
+    <path d="M592 50 L608 50 L606 34 L594 34 Z"/>
+    <path d="M580 44 L620 44"/>
+    <path d="M600 44 L600 262"/>
+    <path d="M572 300 C584 312 616 312 628 300" opacity=".7"/>
+  </g>
+  <!-- dotara -->
+  <g stroke="#cdbcf2" transform="rotate(-24 430 230)">
+    <path d="M430 330 C398 330 384 302 392 276 C398 256 416 250 420 228 L440 228 C444 250 462 256 468 276 C476 302 462 330 430 330 Z"/>
+    <path d="M420 228 L424 96 L436 96 L440 228"/>
+    <path d="M424 96 C420 84 424 72 430 68 C436 72 440 84 436 96"/>
+    <path d="M412 104 L424 104 M436 104 L448 104 M412 86 L424 86 M436 86 L448 86"/>
+    <path d="M426 100 L426 300 M434 100 L434 300"/>
+    <path d="M418 300 L442 300"/>
+  </g>
+  <!-- notes of sound -->
+  <g stroke="#f4ede2" opacity=".7">
+    <path d="M704 120 q12 -14 24 0 M718 96 q16 -18 32 0 M732 72 q20 -22 40 0"/>
+  </g>
+</svg>

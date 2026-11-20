@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artists · Sundargaan</title>
+<meta name="description" content="Meet and listen to the folk artists of the Sundarbans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header class="page-head art-artists">
+  <nav class="nav" id="nav"></nav>
+  <div class="wrap">
+    <div class="bn bn-title" lang="bn">সুন্দরগানের শিল্পী</div>
+    <h1>Artists</h1>
+    <p class="lede">Voices rise from soil and everyday life, carrying memories across generations. Press play on any card to listen.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section voices">
+    <div class="wrap">
+      <div class="chips" id="chips"></div>
+      <p class="count" id="count">Loading artists…</p>
+      <div class="glass-grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="know" data-first="Bishnupada Sarkar" hidden></section>
+</main>
+
+<footer id="footer"></footer>
+<script src="js/site.js"></script>
+<script>
+/* Cards only. Playing, the growing card and "Know the artist" are handled by js/site.js. */
+(function () {
+  var grid = document.getElementById('grid'), chips = document.getElementById('chips'), count = document.getElementById('count');
+  var esc = SG.esc, label = SG.label;
+
+  function filter(genre) {
+    var shown = 0;
+    grid.querySelectorAll('.glass').forEach(function (el) {
+      var ok = !genre || el.dataset.genre === genre; el.hidden = !ok; if (ok) shown++;
+    });
+    chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.genre === (genre || '')); });
+    count.textContent = shown + (shown === 1 ? ' artist' : ' artists');
+  }
+  chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) filter(c.dataset.genre); });
+
+  Promise.all([SG.people(), SG.load()]).then(function (r) {
+    var artists = r[0], has = {}, n = {};
+    r[1].forEach(function (s) { has[s.artist] = (has[s.artist] || 0) + 1; });
+    artists.forEach(function (a) { n[a.genre] = (n[a.genre] || 0) + 1; });
+
+    chips.innerHTML = '<button class="chip" data-genre="">All <small>' + artists.length + '</small></button>' +
+      Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (g) {
+        return '<button class="chip" data-genre="' + esc(g) + '">' + esc(label(g)) + ' <small>' + n[g] + '</small></button>';
+      }).join('');
+
+    grid.innerHTML = artists.map(function (a) {
+      return '<article class="glass" data-artist="' + esc(a.name) + '" data-genre="' + esc(a.genre) + '">' +
+        '<div class="thumb"><img loading="lazy" src="' + esc(SG.photo(a.image, 600, 750)) + '" alt="' + esc(a.name) + '">' +
+        (has[a.name] ? '<button class="play" aria-label="Play ' + esc(a.name) + '">' + SG.icons.play + '</button>' : '') + '</div>' +
+        '<span class="tag">' + esc(label(a.genre)) + '</span>' +
+        '<h3>' + esc(a.name) + '</h3>' +
+        '<span class="bn" lang="bn">' + esc(a.nameBn) + '</span>' +
+        '<span class="place">' + esc(a.village) + (has[a.name] ? ' · ' + has[a.name] + (has[a.name] === 1 ? ' song' : ' songs') : '') + '</span>' +
+        '</article>';
+    }).join('');
+    filter(''); SG.paint();
+  }).catch(function () { count.textContent = 'Could not load the artists. Please refresh.'; });
+})();
+</script>
+</body>
+</html>

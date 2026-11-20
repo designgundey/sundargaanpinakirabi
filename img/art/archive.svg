@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- tidal lines -->
+  <g stroke="#7fd0c8">
+    <path d="M0 318 C80 298 160 338 240 318 S380 300 430 312"/>
+    <path d="M730 304 C750 300 776 306 800 300"/>
+    <path d="M0 344 C90 326 170 362 260 344 S420 326 510 344 S670 362 800 340" opacity=".75"/>
+    <path d="M0 370 C100 354 180 386 280 370 S440 354 540 370 S700 386 800 366" opacity=".45"/>
+  </g>
+  <!-- country boat -->
+  <g stroke="#d68a4f">
+    <path d="M416 268 C470 318 660 322 744 258 C690 290 500 296 416 268 Z"/>
+    <path d="M452 296 C520 312 640 312 712 286" opacity=".7"/>
+    <!-- thatched shelter -->
+    <path d="M520 290 C520 236 628 232 636 284"/>
+    <path d="M538 288 C540 248 612 246 618 284 M556 287 C558 258 596 256 600 285" opacity=".7"/>
+    <!-- oar and boatman -->
+    <path d="M700 150 L664 300 M664 300 L654 336"/>
+    <circle cx="690" cy="196" r="9"/>
+    <path d="M690 205 C688 228 684 250 680 272 M688 216 L700 226 L694 238"/>
+  </g>
+  <!-- far bank of mangroves -->
+  <g stroke="#cdbcf2">
+    <path d="M150 232 C160 208 190 208 198 228 C210 204 244 206 250 230 C262 212 292 214 298 234 C310 220 334 222 340 238"/>
+    <path d="M140 240 L352 240" opacity=".7"/>
+    <path d="M176 240 L170 262 M222 240 L222 264 M272 240 L278 262 M316 240 L318 258" opacity=".7"/>
+  </g>
+  <!-- moon -->
+  <g stroke="#f4ede2" opacity=".7">
+    <circle cx="300" cy="96" r="26"/>
+    <path d="M286 86 C292 100 304 108 318 106" opacity=".6"/>
+  </g>
+</svg>

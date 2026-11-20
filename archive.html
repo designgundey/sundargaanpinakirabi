@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive · Sundargaan</title>
+<meta name="description" content="The Sundargaan archive: art forms, artists and artefacts documented across the Sundarbans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header class="page-head art-archive">
+  <nav class="nav" id="nav"></nav>
+  <div class="wrap">
+    <div class="bn bn-title" lang="bn">আখড়া</div>
+    <h1>Archive</h1>
+    <p class="lede">Art forms, artists and artefacts documented village by village across the delta.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search a name, art form or village" aria-label="Search the archive">
+        <select id="loc" aria-label="Village"><option value="">All villages</option></select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="count" id="count">Loading the archive…</p>
+      <ul class="rows" id="rows"></ul>
+      <button class="btn ghost more" id="more" hidden>Show more</button>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  var STEP = 40, items = [], cat = '', limit = STEP;
+  var rows = document.getElementById('rows'), chips = document.getElementById('chips'), count = document.getElementById('count');
+  var q = document.getElementById('q'), loc = document.getElementById('loc'), more = document.getElementById('more');
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+
+  function draw() {
+    var term = q.value.trim().toLowerCase(), place = loc.value;
+    var list = items.filter(function (x) {
+      return (!cat || x.c === cat) && (!place || x.l === place) &&
+        (!term || (x.t + ' ' + x.s + ' ' + x.l).toLowerCase().indexOf(term) > -1);
+    });
+    rows.innerHTML = list.slice(0, limit).map(function (x) {
+      return '<li><b>' + esc(x.t) + '</b><span class="sub">' + esc(x.s) + '</span><span class="loc">' + esc(x.l) + '</span><span class="cat">' + esc(x.c) + '</span></li>';
+    }).join('');
+    count.textContent = list.length + (list.length === 1 ? ' entry' : ' entries') +
+      (list.length > limit ? ' · showing ' + limit : '');
+    more.hidden = list.length <= limit;
+    chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.cat === cat); });
+  }
+  function reset() { limit = STEP; draw(); }
+
+  q.addEventListener('input', reset);
+  loc.addEventListener('change', reset);
+  chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) { cat = c.dataset.cat; reset(); } });
+  more.addEventListener('click', function () { limit += STEP; draw(); });
+
+  fetch('data/archive-public.json').then(function (r) { return r.json(); }).then(function (data) {
+    items = data;
+    var n = {}, places = {};
+    data.forEach(function (x) { n[x.c] = (n[x.c] || 0) + 1; places[x.l] = (places[x.l] || 0) + 1; });
+    chips.innerHTML = '<button class="chip" data-cat="">All <small>' + data.length + '</small></button>' +
+      ['Art forms', 'Artists', 'Artefacts'].map(function (c) {
+        return '<button class="chip" data-cat="' + c + '">' + c + ' <small>' + (n[c] || 0) + '</small></button>';
+      }).join('');
+    loc.innerHTML += Object.keys(places).sort().map(function (p) {
+      return '<option value="' + esc(p) + '">' + esc(p) + ' (' + places[p] + ')</option>';
+    }).join('');
+    q.value = new URLSearchParams(location.search).get('q') || '';   // arriving from the site search
+    draw();
+  }).catch(function () { count.textContent = 'Could not load the archive. Please refresh.'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- song turning into tide: three waves that calm as they travel left -->
+  <g stroke="#d68a4f">
+    <path d="M200 220 Q215 214 230 220 T260 220 T290 220 Q307 196 324 220 T358 220 Q378 170 398 220 T438 220 Q460 120 482 220 T526 220 Q550 70 574 220 T622 220 Q644 110 666 220 T710 220 Q728 160 746 220 T782 220"/>
+  </g>
+  <g stroke="#cdbcf2">
+    <path d="M200 240 Q218 232 236 240 T272 240 Q292 212 312 240 T352 240 Q376 180 400 240 T448 240 Q474 130 500 240 T552 240 Q576 150 600 240 T648 240 Q668 190 688 240 T728 240 Q742 218 756 240 T784 240" opacity=".8"/>
+  </g>
+  <g stroke="#7fd0c8">
+    <path d="M180 300 C250 282 320 318 390 300 S530 282 600 300 S720 318 800 296"/>
+    <path d="M160 324 C240 308 310 340 390 324 S540 308 620 324 S740 340 800 322" opacity=".65"/>
+    <path d="M140 348 C230 334 300 362 390 348 S550 334 640 348 S750 362 800 346" opacity=".4"/>
+  </g>
+  <!-- level marks -->
+  <g stroke="#f4ede2" opacity=".6">
+    <path d="M550 60 L550 76 M574 44 L574 76 M598 56 L598 76 M622 30 L622 76 M646 50 L646 76 M670 62 L670 76"/>
+  </g>
+</svg>

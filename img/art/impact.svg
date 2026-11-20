@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ripples of a contribution -->
+  <g stroke="#d68a4f">
+    <ellipse cx="590" cy="286" rx="26" ry="8"/>
+    <ellipse cx="590" cy="286" rx="62" ry="19"/>
+  </g>
+  <g stroke="#cdbcf2">
+    <ellipse cx="590" cy="286" rx="104" ry="32"/>
+    <ellipse cx="590" cy="286" rx="150" ry="46" opacity=".8"/>
+  </g>
+  <g stroke="#7fd0c8">
+    <ellipse cx="590" cy="286" rx="200" ry="61" opacity=".7"/>
+    <ellipse cx="590" cy="286" rx="254" ry="78" opacity=".5"/>
+    <ellipse cx="590" cy="286" rx="312" ry="96" opacity=".3"/>
+  </g>
+  <!-- the drop -->
+  <g stroke="#d68a4f">
+    <path d="M590 96 C574 128 562 146 562 164 C562 180 574 192 590 192 C606 192 618 180 618 164 C618 146 606 128 590 96 Z"/>
+    <path d="M576 166 C576 174 582 180 590 180" opacity=".7"/>
+    <path d="M590 206 L590 232 M590 244 L590 258" opacity=".7"/>
+  </g>
+  <!-- seedlings rising where the ripples reach -->
+  <g stroke="#f4ede2" opacity=".75">
+    <path d="M338 300 L338 262 M338 276 C326 274 320 264 320 254 C332 254 338 264 338 276 M338 268 C350 266 356 256 356 246 C344 246 338 256 338 268"/>
+    <path d="M250 330 L250 302 M250 312 C241 310 236 303 236 295 C245 295 250 303 250 312 M250 306 C259 304 264 297 264 289 C255 289 250 297 250 306"/>
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen · Sundargaan</title>
+<meta name="description" content="Listen to the songs of the Sundarbans, sung by the artists of Sundargaan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header class="page-head art-listen">
+  <nav class="nav" id="nav"></nav>
+  <div class="wrap">
+    <div class="bn bn-title" lang="bn">গান শুনুন</div>
+    <h1>Listen</h1>
+    <p class="lede">The soul of the river — songs sung across the tidal villages of the delta. Press play and let them run.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search a song or singer" aria-label="Search songs">
+        <select id="who" aria-label="Singer"><option value="">All singers</option></select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="count" id="count">Loading songs…</p>
+      <div class="glass-grid song-grid" id="songs"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<script src="js/site.js"></script>
+<script>
+/* The song list and its filters. Playing is handled by the shared player in js/site.js. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var list = $('songs'), chips = $('chips'), count = $('count'), q = $('q'), who = $('who');
+  var songs = [], genre = '', esc = SG.esc, label = SG.label;
+
+  function draw() {
+    var term = q.value.trim().toLowerCase(), singer = who.value, html = '', n = 0;
+    songs.forEach(function (s, i) {
+      if ((!genre || s.genre === genre) && (!singer || s.artist === singer) &&
+          (!term || (s.title + ' ' + s.artist).toLowerCase().indexOf(term) > -1)) { html += SG.card(s, i); n++; }
+    });
+    list.innerHTML = html;
+    count.textContent = n + (n === 1 ? ' song' : ' songs');
+    chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.genre === genre); });
+    SG.paint();
+  }
+
+  q.addEventListener('input', draw);
+  who.addEventListener('change', draw);
+  chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) { genre = c.dataset.genre; draw(); } });
+
+  SG.load().then(function (data) {
+    songs = data;
+    var n = {}, people = {};
+    data.forEach(function (s) { n[s.genre] = (n[s.genre] || 0) + 1; people[s.artist] = (people[s.artist] || 0) + 1; });
+    chips.innerHTML = '<button class="chip" data-genre="">All <small>' + data.length + '</small></button>' +
+      Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (g) {
+        return '<button class="chip" data-genre="' + esc(g) + '">' + esc(label(g)) + ' <small>' + n[g] + '</small></button>';
+      }).join('');
+    who.innerHTML += Object.keys(people).sort().map(function (p) {
+      return '<option value="' + esc(p) + '">' + esc(p) + ' (' + people[p] + ')</option>';
+    }).join('');
+    var singer = new URLSearchParams(location.search).get('singer');   // arriving from "More by …" in the player
+    if (singer && people[singer]) who.value = singer;
+    draw();
+  }).catch(function () { count.textContent = 'Could not load the songs. Please refresh.'; });
+})();
+</script>
+</body>
+</html>
