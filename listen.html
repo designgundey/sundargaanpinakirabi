@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <title>Listen · Sundargaan</title>
 <meta name="description" content="Listen to the songs of the Sundarbans, sung by the artists of Sundargaan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
@@ -18,20 +19,37 @@
   <div class="wrap">
     <div class="bn bn-title" lang="bn">গান শুনুন</div>
     <h1>Listen</h1>
-    <p class="lede">The soul of the river — songs sung across the tidal villages of the delta. Press play and let them run.</p>
+    <p class="lede">The soul of the river — songs sung across the tidal villages of the delta. Choose a singer to hear their songs.</p>
   </div>
 </header>
 
 <main>
-  <section class="section">
-    <div class="wrap">
-      <div class="tools">
-        <input id="q" type="search" placeholder="Search a song or singer" aria-label="Search songs">
-        <select id="who" aria-label="Singer"><option value="">All singers</option></select>
+  <section class="section voices">
+    <div class="wrap with-side">
+      <!-- Filters, on the left -->
+      <aside class="side" aria-label="Filters">
+        <div class="filters">
+          <div class="chips views" id="views" role="group" aria-label="View">
+            <button class="chip" data-view="artists">Artist view</button>
+            <button class="chip" data-view="songs">All Songs</button>
+          </div>
+          <input id="q" type="search" placeholder="Search a song or singer" aria-label="Search songs">
+        </div>
+        <div class="genre-row" id="genreRow">
+          <span class="eyebrow">Song genre</span>
+          <div class="chips" id="chips"></div>
+        </div>
+      </aside>
+
+      <div class="results">
+        <!-- Shown once a singer is chosen -->
+        <div class="entered" id="entered" hidden>
+          <button class="btn ghost" id="back">← All singers</button>
+          <h2 id="whoName"></h2>
+        </div>
+        <p class="count" id="count">Loading…</p>
+        <div class="glass-grid song-grid" id="grid"></div>
       </div>
-      <div class="chips" id="chips"></div>
-      <p class="count" id="count">Loading songs…</p>
-      <div class="glass-grid song-grid" id="songs"></div>
     </div>
   </section>
 </main>
@@ -39,41 +57,89 @@
 <footer id="footer"></footer>
 <script src="js/site.js"></script>
 <script>
-/* The song list and its filters. Playing is handled by the shared player in js/site.js. */
+/* Listen page: singers first. Choosing a singer shows that singer's songs.
+   Playing is handled by the shared player in js/site.js. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var list = $('songs'), chips = $('chips'), count = $('count'), q = $('q'), who = $('who');
-  var songs = [], genre = '', esc = SG.esc, label = SG.label;
+  var grid = $('grid'), chips = $('chips'), count = $('count'), q = $('q'), entered = $('entered');
+  var songs = [], singers = [], genre = '', esc = SG.esc, label = SG.label;
+  var params = new URLSearchParams(location.search);
+  var singer = params.get('singer') || '';
+  var view = params.get('view') === 'songs' ? 'songs' : 'artists';   // "Artist view" or "All Songs"
+
+  function singerCard(a) {
+    return '<article class="glass enter" data-artist="' + esc(a.name) + '" data-enter="' + esc(a.name) + '" tabindex="0">' +
+      '<div class="thumb"><img loading="lazy" src="' + esc(SG.photo(a.image, 480, 480)) + '" alt="' + esc(a.name) + '">' +
+      '<button class="play" aria-label="Play ' + esc(a.name) + '">' + SG.icons.play + '</button></div>' +
+      '<span class="tag">' + esc(label(a.genre)) + '</span>' +
+      '<h3>' + esc(a.name) + '</h3>' +
+      '<span class="bn" lang="bn">' + esc(a.nameBn) + '</span>' +
+      '<span class="place">' + a.count + (a.count === 1 ? ' song' : ' songs') + ' · ' + esc(a.village) + '</span>' +
+      '</article>';
+  }
 
   function draw() {
-    var term = q.value.trim().toLowerCase(), singer = who.value, html = '', n = 0;
-    songs.forEach(function (s, i) {
-      if ((!genre || s.genre === genre) && (!singer || s.artist === singer) &&
-          (!term || (s.title + ' ' + s.artist).toLowerCase().indexOf(term) > -1)) { html += SG.card(s, i); n++; }
-    });
-    list.innerHTML = html;
-    count.textContent = n + (n === 1 ? ' song' : ' songs');
+    var term = q.value.trim().toLowerCase(), html = '', n = 0;
+    var showSongs = singer || term || view === 'songs';   // inside a singer, searching, or All Songs: individual songs
+    if (showSongs) {
+      songs.forEach(function (s, i) {
+        if ((!genre || s.genre === genre) && (!singer || s.artist === singer) &&
+            (!term || (s.title + ' ' + s.artist).toLowerCase().indexOf(term) > -1)) { html += SG.card(s, i); n++; }
+      });
+      count.textContent = n + (n === 1 ? ' song' : ' songs');
+    } else {                                         // otherwise: the singers' thumbnails
+      singers.forEach(function (a) { if (!genre || a.genre === genre) { html += singerCard(a); n++; } });
+      count.textContent = n + (n === 1 ? ' singer' : ' singers');
+    }
+    grid.innerHTML = html;
+    entered.hidden = !singer;
+    $('genreRow').hidden = !!singer;
+    // genre counts follow the view: singers in Artist view, songs in All Songs
+    var tally = {}, pool = view === 'songs' ? songs : singers;
+    pool.forEach(function (x) { tally[x.genre] = (tally[x.genre] || 0) + 1; });
+    chips.innerHTML = '<button class="chip" data-genre="">All <small>' + pool.length + '</small></button>' +
+      Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; }).map(function (g) {
+        return '<button class="chip" data-genre="' + esc(g) + '">' + esc(label(g)) + ' <small>' + tally[g] + '</small></button>';
+      }).join('');
+    $('views').querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', !singer && c.dataset.view === view); });
+    if (singer) {
+      var a = singers.filter(function (x) { return x.name === singer; })[0];
+      $('whoName').innerHTML = esc(singer) + (a ? ' <span class="bn" lang="bn">' + esc(a.nameBn) + '</span>' : '');
+    }
     chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.genre === genre); });
     SG.paint();
   }
 
+  function enter(name) {
+    singer = name; q.value = ''; genre = '';
+    history.pushState({}, '', 'listen.html' + (name ? '?singer=' + encodeURIComponent(name) : view === 'songs' ? '?view=songs' : ''));
+    draw();
+    document.querySelector('main').scrollIntoView();
+  }
+  $('views').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    view = c.dataset.view; enter('');                // switching view also leaves a chosen singer
+  });
+
+  grid.addEventListener('click', function (e) {
+    var card = e.target.closest('[data-enter]');
+    if (card && !e.target.closest('.play')) enter(card.dataset.enter);   // the play button plays; the rest of the card opens the singer
+  });
+  grid.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches('[data-enter]')) enter(e.target.dataset.enter);
+  });
+  $('back').addEventListener('click', function () { enter(''); });
   q.addEventListener('input', draw);
-  who.addEventListener('change', draw);
   chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) { genre = c.dataset.genre; draw(); } });
 
   SG.load().then(function (data) {
     songs = data;
-    var n = {}, people = {};
-    data.forEach(function (s) { n[s.genre] = (n[s.genre] || 0) + 1; people[s.artist] = (people[s.artist] || 0) + 1; });
-    chips.innerHTML = '<button class="chip" data-genre="">All <small>' + data.length + '</small></button>' +
-      Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (g) {
-        return '<button class="chip" data-genre="' + esc(g) + '">' + esc(label(g)) + ' <small>' + n[g] + '</small></button>';
-      }).join('');
-    who.innerHTML += Object.keys(people).sort().map(function (p) {
-      return '<option value="' + esc(p) + '">' + esc(p) + ' (' + people[p] + ')</option>';
-    }).join('');
-    var singer = new URLSearchParams(location.search).get('singer');   // arriving from "More by …" in the player
-    if (singer && people[singer]) who.value = singer;
+    var seen = {};
+    data.forEach(function (s) {
+      if (!seen[s.artist]) { seen[s.artist] = { name: s.artist, nameBn: s.artistBn, genre: s.genre, village: s.village, image: s.image, count: 0 }; singers.push(seen[s.artist]); }
+      seen[s.artist].count++;
+    });
+    if (singer && !seen[singer]) singer = '';
     draw();
   }).catch(function () { count.textContent = 'Could not load the songs. Please refresh.'; });
 })();

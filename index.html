@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <title>Sundargaan · সুন্দরগান</title>
 <meta name="description" content="Sundargaan: songs and stories from the tidal mangroves of the Sundarbans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
@@ -122,8 +123,8 @@
     ' cp.y+=sin(t*.05+cp.x*1.7)*.012;',
     // minus t on x: the clouds travel from left to right, the nearer layer a little faster
     // smaller, more numerous clouds with lower thresholds, so they spread across the whole sky
-    ' float c1=smoothstep(.34,.74,fbm(cp*vec2(3.1,5.2)+vec2(-t*.022,t*.006)));',
-    ' float c2=smoothstep(.4,.8,fbm(cp*vec2(5.2,8.6)+vec2(-t*.036+4.,2.-t*.009)));',
+    ' float c1=smoothstep(.34,.74,fbm(cp*vec2(3.1,5.2)+vec2(-t*.034,t*.009)));',
+    ' float c2=smoothstep(.4,.8,fbm(cp*vec2(5.2,8.6)+vec2(-t*.055+4.,2.-t*.013)));',
     // sky = the dark area down to the mangroves, minus a soft oval kept clear around the logo
     ' float sky=1.-smoothstep(.36,.52,uv.y);',
     ' sky*=1.-smoothstep(.05,.2,dot(base,vec3(.3,.59,.11)));',
@@ -176,7 +177,7 @@
     resize();
     addEventListener('resize', resize);
 
-    var visible = true, start = performance.now();
+    var visible = true, start = performance.now() - Math.random() * 3000000;   // random starting point, so the sky is different on every visit
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
     function frame(now) {
       if (!canvas.isConnected) { removeEventListener('resize', resize); return; }   // left the home page: stop drawing

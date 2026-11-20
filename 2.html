@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<title>Sundargaan · সুন্দরগান</title>
+<meta name="description" content="Sundargaan: songs and stories from the tidal mangroves of the Sundarbans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav" id="nav"></nav>
+  <img src="img/hero.png" alt="Sundargaan logo rising from glowing tidal rivers winding through mangrove islands at night">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <!-- Trial: artists pinned to the mangrove islands. A thin line rises to a dot; hovering the dot names the artist. -->
+  <div class="pins" id="pins"></div>
+  <a href="#about" class="scroll">Scroll</a>
+</header>
+
+<main>
+  <section class="intro" id="about">
+    <div class="wrap">
+      <h1>Where the rivers <em>sing</em> through the mangroves.</h1>
+      <p>A home for the songs and voices of the Sundarbans.</p>
+    </div>
+  </section>
+
+  <section class="voices" id="voices">
+    <div class="wrap">
+      <div class="eyebrow" style="margin-bottom:24px">Voices of the delta</div>
+      <div class="glass-grid">
+        <a class="glass" href="artists.html">
+          <div class="thumb">
+            <img loading="lazy" src="https://res.cloudinary.com/drgb8w8ak/image/upload/c_fill,g_face,w_600,h_750,q_auto,f_auto/v1776400614/sundargaan/images/yfmnqrlara5vd3svaole.jpg" alt="Bishnupada Sarkar">
+            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          </div>
+          <span class="tag">Bhatiyali</span>
+          <h3>Bishnupada Sarkar</h3>
+          <span class="bn">বিষ্ণুপদ সরকার</span>
+          <span class="place">Kalitala</span>
+        </a>
+        <a class="glass" href="artists.html">
+          <div class="thumb">
+            <img loading="lazy" src="https://res.cloudinary.com/drgb8w8ak/image/upload/c_fill,g_face,w_600,h_750,q_auto,f_auto/v1776434770/sundargaan/images/ykm3hslnwdalct2ijjby.jpg" alt="Nur Hussain Gazi">
+            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          </div>
+          <span class="tag">Lokgeet</span>
+          <h3>Nur Hussain Gazi</h3>
+          <span class="bn">নুর হোসেন গাজি</span>
+          <span class="place">Parghumti</span>
+        </a>
+        <a class="glass" href="artists.html">
+          <div class="thumb">
+            <img loading="lazy" src="https://res.cloudinary.com/drgb8w8ak/image/upload/c_fill,g_face,w_600,h_750,q_auto,f_auto/v1776434775/sundargaan/images/um1skwxd4liuc6wplwe3.jpg" alt="Prabir Mondal">
+            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          </div>
+          <span class="tag">Palagaan</span>
+          <h3>Prabir Mondal</h3>
+          <span class="bn">প্রবীর মণ্ডল</span>
+          <span class="place">Kalitala</span>
+        </a>
+        <a class="glass" href="artists.html">
+          <div class="thumb">
+            <img loading="lazy" src="https://res.cloudinary.com/drgb8w8ak/image/upload/c_fill,g_face,w_600,h_750,q_auto,f_auto/v1776434797/sundargaan/images/lfofheuuswepdjutwgf9.jpg" alt="Aparna Sarkar Baidya">
+            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          </div>
+          <span class="tag">Baul</span>
+          <h3>Aparna Sarkar Baidya</h3>
+          <span class="bn">অপর্ণা সরকার বৈদ্য</span>
+          <span class="place">South Pathgada</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="know" data-first="Bishnupada Sarkar" hidden></section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="js/site.js"></script>
+<script>
+/* Slow, gentle flow on the rivers only. The static <img> stays underneath as the fallback. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var canvas = document.getElementById('water');
+  var gl = canvas.getContext('webgl', { premultipliedAlpha: false });
+  if (!gl) return;
+
+  var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs = [
+    'precision mediump float;',
+    'uniform sampler2D img;uniform vec2 res,off,size;uniform float t;',
+    // water = blue/lilac/teal, not green trees, not orange logo/roots, not black sky
+    'float water(vec3 c){float l=dot(c,vec3(.3,.59,.11));',
+    ' return smoothstep(-.04,.1,c.b-c.g*.75)*smoothstep(.12,.3,l);}',
+    // soft value noise for the night clouds
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+    'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
+    ' return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}',
+    'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+7.;a*=.5;}return v;}',
+    'void main(){',
+    ' vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);',
+    ' vec2 uv=(px-off)/size;',
+    ' vec3 base=texture2D(img,uv).rgb;',
+    ' vec2 d=vec2(sin(uv.y*38.+t*.55+sin(uv.x*11.+t*.2)*2.2),',
+    '             cos(uv.x*31.-t*.45+sin(uv.y*9.-t*.15)*2.4))*.0048;',
+    ' d+=vec2(sin(uv.y*90.+uv.x*20.+t*1.1),cos(uv.x*80.-t*1.))*.0013;',
+    ' vec3 moved=texture2D(img,uv+d).rgb;',
+    ' float m=water(base)*water(moved)*smoothstep(.45,.55,uv.y);',
+    ' float shimmer=1.+.1*sin(uv.x*60.+uv.y*25.-t*.9)*sin(uv.y*45.+t*.6);',
+    ' vec3 col=mix(base,moved*shimmer,m);',
+    // clouds: two layers drifting across the sky, fading out before the logo
+    ' vec2 cp=vec2(uv.x*size.x/size.y,uv.y);',
+    // organic motion: the clouds are bent by a slow second noise, so they billow and change shape as they drift
+    ' vec2 bend=vec2(noise(cp*2.3+vec2(-t*.03,t*.017)),noise(cp*2.3+vec2(5.2-t*.024,1.3-t*.02)))-.5;',
+    ' bend+=(vec2(noise(cp*5.1+vec2(t*.05,-t*.04)),noise(cp*5.1+vec2(9.-t*.045,t*.05)))-.5)*.45;',
+    ' cp+=bend*.22;',
+    ' cp.y+=sin(t*.05+cp.x*1.7)*.012;',
+    // minus t on x: the clouds travel from left to right, the nearer layer a little faster
+    // smaller, more numerous clouds with lower thresholds, so they spread across the whole sky
+    ' float c1=smoothstep(.34,.74,fbm(cp*vec2(3.1,5.2)+vec2(-t*.034,t*.009)));',
+    ' float c2=smoothstep(.4,.8,fbm(cp*vec2(5.2,8.6)+vec2(-t*.055+4.,2.-t*.013)));',
+    // sky = the dark area down to the mangroves, minus a soft oval kept clear around the logo
+    ' float sky=1.-smoothstep(.36,.52,uv.y);',
+    ' sky*=1.-smoothstep(.05,.2,dot(base,vec3(.3,.59,.11)));',
+    ' sky*=smoothstep(.9,1.6,length((uv-vec2(.51,.45))/vec2(.15,.17)));',
+    ' col+=(vec3(.4,.36,.54)*c1*.52+vec3(.58,.48,.44)*c2*.28)*sky;',
+    ' gl_FragColor=vec4(col,1.);',
+    '}'
+  ].join('\n');
+
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  var U = {}; ['res', 'off', 'size', 't'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+
+  var img = new Image();
+  img.src = 'img/hero.png';
+  img.onload = function () {
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+
+    var heroImg = document.querySelector('.hero img');
+    function resize() {
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      var W = canvas.clientWidth * dpr, H = canvas.clientHeight * dpr;
+      canvas.width = W; canvas.height = H;
+      gl.viewport(0, 0, W, H);
+      // match the img's object-fit: cover + object-position
+      var pos = getComputedStyle(heroImg).objectPosition.split(' ').map(parseFloat);
+      var s = Math.max(W / img.width, H / img.height);
+      var dw = img.width * s, dh = img.height * s;
+      gl.uniform2f(U.res, W, H);
+      gl.uniform2f(U.size, dw, dh);
+      gl.uniform2f(U.off, (W - dw) * pos[0] / 100, (H - dh) * pos[1] / 100);
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    var visible = true, start = performance.now() - Math.random() * 3000000;   // random starting point, so the sky is different on every visit
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
+    function frame(now) {
+      if (!canvas.isConnected) { removeEventListener('resize', resize); return; }   // left the home page: stop drawing
+      if (visible) {
+        gl.uniform1f(U.t, (now - start) / 1000);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    canvas.classList.add('on');
+  };
+})();
+
+/* Artist pins on the hero. Each spot is a place on the picture (as a fraction of its width and height),
+   so the pins stay on their islands however the picture is cropped to the window. */
+(function () {
+  var hero = document.querySelector('.hero'), img = hero.querySelector('img'), box = document.getElementById('pins');
+  var IW = 1671, IH = 941;                                 // size of img/hero.png
+  var SPOTS = [[.07, .61, 78], [.2, .56, 104], [.13, .73, 64], [.29, .69, 92], [.25, .87, 70], [.39, .84, 96],
+               [.53, .81, 74], [.63, .71, 100], [.71, .61, 84], [.75, .81, 66], [.85, .69, 108], [.91, .57, 80]];   // x, y, line height
+
+  function place() {
+    if (!box.isConnected) { removeEventListener('resize', place); return; }
+    var W = hero.clientWidth, H = hero.clientHeight, s = Math.max(W / IW, H / IH), dw = IW * s, dh = IH * s;
+    var pos = getComputedStyle(img).objectPosition.split(' ').map(parseFloat);
+    var ox = (W - dw) * pos[0] / 100, oy = (H - dh) * pos[1] / 100;
+    box.querySelectorAll('.pin').forEach(function (p) {
+      var x = ox + p.dataset.x * dw, y = oy + p.dataset.y * dh;
+      p.style.left = x + 'px'; p.style.top = y + 'px';
+      p.hidden = x < 40 || x > W - 40 || y > H - 20;       // off the edge of the window
+      p.classList.toggle('flip', x > W - 190);              // near the right edge: label opens to the left
+    });
+  }
+
+  SG.people().then(function (list) {
+    var picks = list.slice().sort(function () { return Math.random() - .5; }).slice(0, SPOTS.length);   // different artists on every visit
+    box.innerHTML = picks.map(function (a, i) {
+      var sp = SPOTS[i];
+      return '<a class="pin" href="artists.html?artist=' + encodeURIComponent(a.name) + '" data-x="' + sp[0] + '" data-y="' + sp[1] + '" style="--h:' + sp[2] + 'px;--d:' + (i * .12).toFixed(2) + 's">' +
+        '<i class="dot"></i>' +
+        '<span class="pin-label"><b>' + SG.esc(a.name) + '</b><span class="bn" lang="bn">' + SG.esc(a.nameBn) + '</span>' +
+        '<small>' + SG.esc(SG.label(a.genre)) + ' · ' + SG.esc(a.village) + '</small></span>' +
+        '</a>';
+    }).join('');
+    place();
+    addEventListener('resize', place);
+  });
+})();
+</script>
+</body>
+</html>

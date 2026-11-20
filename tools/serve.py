@@ -19,6 +19,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def send_head(self):
         self.left = None
+        # Clean addresses: /2 serves 2.html, /about serves about.html (as most web hosts do)
+        bare = self.path.split("?")[0].split("#")[0]
+        if "." not in bare.rsplit("/", 1)[-1] and os.path.isfile(self.translate_path(bare) + ".html"):
+            self.path = bare + ".html" + self.path[len(bare):]
         path = self.translate_path(self.path)
         match = re.match(r"bytes=(\d*)-(\d*)$", (self.headers.get("Range") or "").strip())
         if not match or not os.path.isfile(path) or not (match.group(1) or match.group(2)):

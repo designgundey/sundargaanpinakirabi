@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <title>Artists · Sundargaan</title>
-<meta name="description" content="Meet and listen to the folk artists of the Sundarbans.">
+<meta name="description" content="Meet the folk artists of the Sundarbans: their stories, their instruments and their songs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
@@ -18,12 +19,13 @@
   <div class="wrap">
     <div class="bn bn-title" lang="bn">সুন্দরগানের শিল্পী</div>
     <h1>Artists</h1>
-    <p class="lede">Voices rise from soil and everyday life, carrying memories across generations. Press play on any card to listen.</p>
+    <p class="lede">Voices rise from soil and everyday life, carrying memories across generations. Meet the people behind the songs.</p>
   </div>
 </header>
 
 <main>
-  <section class="section voices">
+  <!-- All artists -->
+  <section class="section voices" id="all">
     <div class="wrap">
       <div class="chips" id="chips"></div>
       <p class="count" id="count">Loading artists…</p>
@@ -31,49 +33,113 @@
     </div>
   </section>
 
-  <section class="section" id="know" data-first="Bishnupada Sarkar" hidden></section>
+  <!-- One artist: their story first, their songs after -->
+  <section class="section" id="one" hidden>
+    <div class="wrap" id="profile"></div>
+  </section>
 </main>
 
 <footer id="footer"></footer>
 <script src="js/site.js"></script>
 <script>
-/* Cards only. Playing, the growing card and "Know the artist" are handled by js/site.js. */
+/* Artists page. Without ?artist= it lists everyone; with it, it shows that person's profile:
+   who they are, where they live, what they play, and then their songs. */
 (function () {
-  var grid = document.getElementById('grid'), chips = document.getElementById('chips'), count = document.getElementById('count');
+  var $ = function (id) { return document.getElementById(id); };
   var esc = SG.esc, label = SG.label;
+  var chosen = new URLSearchParams(location.search).get('artist');
+  function link(name) { return 'artists.html?artist=' + encodeURIComponent(name); }
 
-  function filter(genre) {
-    var shown = 0;
-    grid.querySelectorAll('.glass').forEach(function (el) {
-      var ok = !genre || el.dataset.genre === genre; el.hidden = !ok; if (ok) shown++;
-    });
-    chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.genre === (genre || '')); });
-    count.textContent = shown + (shown === 1 ? ' artist' : ' artists');
+  function card(a) {
+    var plays = a.instruments.length ? a.instruments.join(' · ') : label(a.genre) + ' singer';
+    return '<a class="glass story" href="' + link(a.name) + '" data-genre="' + esc(a.genre) + '">' +
+      '<div class="thumb"><img loading="lazy" src="' + esc(SG.photo(a.image, 600, 750)) + '" alt="' + esc(a.name) + '"></div>' +
+      '<span class="tag">' + esc(label(a.genre)) + '</span>' +
+      '<h3>' + esc(a.name) + '</h3>' +
+      '<span class="bn" lang="bn">' + esc(a.nameBn) + '</span>' +
+      '<p class="excerpt">' + esc(a.about) + '</p>' +
+      '<span class="place">' + esc(plays) + '</span>' +
+      '<span class="place">' + esc(a.village) + (a.years ? ' · ' + a.years + ' years of singing' : '') + '</span>' +
+      '<span class="more">Know their story →</span>' +
+      '</a>';
   }
-  chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) filter(c.dataset.genre); });
+
+  function profile(a, list, songs) {
+    var at = list.indexOf(a), prev = list[(at - 1 + list.length) % list.length], next = list[(at + 1) % list.length];
+    var facts = [
+      ['Tradition', label(a.genre)],
+      ['Village', a.village + (a.villageBn ? ' · ' + a.villageBn : '')],
+      ['Post', a.post && a.post !== a.village ? a.post : ''],
+      ['Block', a.block],
+      ['Singing for', a.years ? a.years + ' years' : '']
+    ].filter(function (f) { return f[1]; });
+    var mine = '';
+    songs.forEach(function (s, i) { if (s.artist === a.name) mine += SG.row(s, i); });
+    var tags = (a.tags || []).filter(function (t) { return t !== 'Sundarbans'; });
+    var inst = a.instruments || [], instBn = a.instrumentsBn || [];
+
+    return '<a class="btn ghost" href="artists.html">← All artists</a>' +
+      '<div class="profile">' +
+        '<div class="profile-photo"><img src="' + esc(SG.photo(a.image, 900, 1125)) + '" alt="' + esc(a.name) + '"></div>' +
+        '<div class="profile-body">' +
+          '<span class="tag">' + esc(label(a.genre)) + (tags.length ? ' · ' + esc(tags.join(' · ')) : '') + '</span>' +
+          '<h2>' + esc(a.name) + ' <span class="bn" lang="bn">' + esc(a.nameBn) + '</span></h2>' +
+
+          '<div class="eyebrow">Their story</div>' +
+          '<p class="story-text">' + esc(a.about) + '</p>' +
+          (a.aboutBn ? '<p class="bn story-bn" lang="bn">' + esc(a.aboutBn) + '</p>' : '') +
+
+          '<div class="eyebrow">Life in the delta</div>' +
+          '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+
+          (inst.length ?
+            '<div class="eyebrow">Instruments</div>' +
+            '<div class="instruments">' + inst.map(function (name, i) {
+              return '<div class="glass inst"><b>' + esc(name) + '</b>' + (instBn[i] ? '<span class="bn" lang="bn">' + esc(instBn[i]) + '</span>' : '') + '</div>';
+            }).join('') + '</div>' : '') +
+
+          (mine ?
+            '<div class="eyebrow">Songs</div>' +
+            '<ul class="songs mini profile-songs">' + mine + '</ul>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="profile-nav">' +
+        '<a href="' + link(prev.name) + '"><span>← Previous artist</span><b>' + esc(prev.name) + '</b></a>' +
+        '<a href="' + link(next.name) + '"><span>Next artist →</span><b>' + esc(next.name) + '</b></a>' +
+      '</div>';
+  }
 
   Promise.all([SG.people(), SG.load()]).then(function (r) {
-    var artists = r[0], has = {}, n = {};
-    r[1].forEach(function (s) { has[s.artist] = (has[s.artist] || 0) + 1; });
-    artists.forEach(function (a) { n[a.genre] = (n[a.genre] || 0) + 1; });
+    var artists = r[0], songs = r[1];
+    var a = chosen && artists.filter(function (x) { return x.name === chosen; })[0];
 
+    if (a) {                                             // one artist
+      $('all').hidden = true; $('one').hidden = false;
+      $('profile').innerHTML = profile(a, artists, songs);
+      document.title = a.name + ' · Sundargaan';
+      SG.paint();
+      return;
+    }
+
+    var n = {}, grid = $('grid'), chips = $('chips'), count = $('count');   // everyone
+    artists.forEach(function (x) { n[x.genre] = (n[x.genre] || 0) + 1; });
     chips.innerHTML = '<button class="chip" data-genre="">All <small>' + artists.length + '</small></button>' +
-      Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (g) {
+      Object.keys(n).sort(function (x, y) { return n[y] - n[x]; }).map(function (g) {
         return '<button class="chip" data-genre="' + esc(g) + '">' + esc(label(g)) + ' <small>' + n[g] + '</small></button>';
       }).join('');
+    grid.innerHTML = artists.map(card).join('');
 
-    grid.innerHTML = artists.map(function (a) {
-      return '<article class="glass" data-artist="' + esc(a.name) + '" data-genre="' + esc(a.genre) + '">' +
-        '<div class="thumb"><img loading="lazy" src="' + esc(SG.photo(a.image, 600, 750)) + '" alt="' + esc(a.name) + '">' +
-        (has[a.name] ? '<button class="play" aria-label="Play ' + esc(a.name) + '">' + SG.icons.play + '</button>' : '') + '</div>' +
-        '<span class="tag">' + esc(label(a.genre)) + '</span>' +
-        '<h3>' + esc(a.name) + '</h3>' +
-        '<span class="bn" lang="bn">' + esc(a.nameBn) + '</span>' +
-        '<span class="place">' + esc(a.village) + (has[a.name] ? ' · ' + has[a.name] + (has[a.name] === 1 ? ' song' : ' songs') : '') + '</span>' +
-        '</article>';
-    }).join('');
-    filter(''); SG.paint();
-  }).catch(function () { count.textContent = 'Could not load the artists. Please refresh.'; });
+    function filter(genre) {
+      var shown = 0;
+      grid.querySelectorAll('.glass').forEach(function (el) {
+        var ok = !genre || el.dataset.genre === genre; el.hidden = !ok; if (ok) shown++;
+      });
+      chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.genre === (genre || '')); });
+      count.textContent = shown + (shown === 1 ? ' artist' : ' artists');
+    }
+    chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) filter(c.dataset.genre); });
+    filter('');
+  }).catch(function () { $('count').textContent = 'Could not load the artists. Please refresh.'; });
 })();
 </script>
 </body>
