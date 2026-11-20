@@ -25,7 +25,11 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function label(g) { return g.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '); }
   function clock(s) { if (!isFinite(s)) return ''; s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
-  function photo(u, w, h) { return u.replace('/upload/', '/upload/c_fill,g_face,w_' + w + ',h_' + h + ',q_auto,f_auto/'); }
+  // Portraits in img/artists have a small copy in img/artists/thumb for cards and lists; older online photos are resized by their host
+  function photo(u, w, h) {
+    if (u.indexOf('img/artists/') === 0) return w <= 320 ? u.replace('img/artists/', 'img/artists/thumb/') : u;
+    return u.replace('/upload/', '/upload/c_fill,g_face,w_' + w + ',h_' + h + ',q_auto,f_auto/');
+  }
 
   /* ---------- Data (loaded once, when first needed) ---------- */
   var songs = null, songsP = null, peopleP = null;
@@ -288,6 +292,7 @@
     '<button class="next flip" id="sgPrev" aria-label="Previous song">' + ICON.next + '</button>' +
     '<button id="sgToggle" aria-label="Play">' + ICON.play + '</button>' +
     '<button class="next" id="sgNext" aria-label="Next song">' + ICON.next + '</button>' +
+    '<img class="cover" id="sgCover" src="img/favicon.svg" alt="">' +     // square after the three buttons: the artist's photo (the brand mark until a song is chosen)
     '<div class="meta">' +
       '<div class="line"><b id="sgTitle"></b><span id="sgArtist"></span><a id="sgMore" href="artists.html" hidden></a></div>' +
       '<div class="track"><input class="seek" id="sgSeek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span class="time" id="sgTime"></span></div>' +
@@ -309,6 +314,8 @@
   }
 
   function paint() {
+    // The play button belongs to the card, not the photo: move it out of the photo frame so it can sit at the card's bottom right
+    document.querySelectorAll('.glass .thumb > .play').forEach(function (p) { p.closest('.glass').appendChild(p); });
     var on = playing(), fi = $('findIcon');
     $('sgToggle').innerHTML = on ? ICON.pause : ICON.play;
     $('sgToggle').setAttribute('aria-label', on ? 'Pause' : 'Play');
@@ -341,6 +348,7 @@
     var s = songs[i]; now = i;
     $('sgTitle').textContent = s.title;
     $('sgArtist').textContent = s.artist;
+    $('sgCover').src = photo(s.image, 160, 160); $('sgCover').alt = s.artist; $('sgCover').classList.add('photo');
     var more = $('sgMore');
     more.innerHTML = 'More Songs from the Same Artist<i>' + ICON.arrow + '</i>';
     more.href = 'listen.html?singer=' + encodeURIComponent(s.artist);
@@ -377,6 +385,13 @@
   }
 
   $('sgToggle').addEventListener('click', toggle);
+  // Micro-interaction: a pressed player button dips, springs back and sends out a ring (styled in css/pages.css)
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.player button, .now-ctl button');
+    if (!b) return;
+    b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap');      // restart the animation on quick repeat presses
+    setTimeout(function () { b.classList.remove('tap'); }, 520);
+  });
   $('sgNext').addEventListener('click', function () { step(1); });
   $('sgPrev').addEventListener('click', function () { step(-1); });
   $('sgSeek').addEventListener('input', function () { if (audio.duration) audio.currentTime = this.value / 1000 * audio.duration; });
@@ -427,7 +442,7 @@
     var card = e.target.closest('.glass[data-artist] .play');
     if (card) { e.preventDefault(); playArtist(card.closest('.glass').dataset.artist); if (full) expand(); return; }
     var who = e.target.closest('[data-artist-row]');
-    if (who) { playArtist(who.dataset.artistRow); return; }
+    if (who) { e.preventDefault(); playArtist(who.dataset.artistRow); return; }   // preventDefault: a play button inside a link must not follow the link
     var li = e.target.closest('[data-song]');
     if (li) {
       var i = +li.dataset.song;
@@ -439,6 +454,7 @@
 
   // Cards written straight into a page (the home page) take their artist from the card's name
   function adopt() {
+    document.querySelectorAll('.glass .thumb > .play').forEach(function (p) { p.closest('.glass').appendChild(p); });   // see paint()
     document.querySelectorAll('.glass:not([data-artist])').forEach(function (el) {
       var h = el.querySelector('h3');
       if (h && el.querySelector('.play')) el.dataset.artist = h.textContent.trim();
@@ -614,6 +630,7 @@
   $('nowSeek').addEventListener('input', function () { if (audio.duration) audio.currentTime = this.value / 1000 * audio.duration; });
   $('sgExpand').addEventListener('click', function () { if (now < 0) toggle(); expand(); });
   bar.querySelector('.line').addEventListener('click', function (e) { if (!e.target.closest('a') && now > -1) expand(); });
+  $('sgCover').addEventListener('click', function () { if (now > -1) expand(); });   // the photo also opens the full player
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) minimise(); });
   audio.addEventListener('timeupdate', function () {
     if (!open) return;
@@ -635,7 +652,7 @@
       box.innerHTML = '<div class="wrap">' +
         '<div class="eyebrow">Know the artist</div>' +
         '<div class="know">' +
-          '<img src="' + esc(photo(a.image, 720, 900)) + '" alt="' + esc(a.name) + '">' +
+          '<div class="glass know-photo"><div class="thumb"><img src="' + esc(photo(a.image, 720, 900)) + '" alt="' + esc(a.name) + '"></div></div>' +   // portrait inside a glass card, like the artist cards
           '<div>' +
             '<span class="tag">' + esc(label(a.genre)) + '</span>' +
             '<h2>' + esc(a.name) + ' <span class="bn" lang="bn">' + esc(a.nameBn) + '</span></h2>' +

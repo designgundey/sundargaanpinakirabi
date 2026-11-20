@@ -580,39 +580,280 @@ body.scrolled .home { background: transparent; border-color: transparent; -webki
 body.scrolled .home:hover { background: rgba(255, 248, 236, .1); }
 @keyframes home-in { from { opacity: 0; transform: translateX(-8px); } }
 
-/* Trial page /2: artist pins on the hero. A data line rises from an island to a dot; hover the dot for the name. */
-.pins { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.pin { position: absolute; width: 0; height: 0; pointer-events: auto; }
-.pin[hidden] { display: none; }
-.pin::before {                       /* the line */
-  content: ""; position: absolute; left: -.5px; bottom: 0; width: 1px; height: var(--h);
-  background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, .75));
-  transform-origin: bottom; animation: pin-rise .9s cubic-bezier(.2, .8, .2, 1) var(--d) both;
+/* Top bar player: square on the left with the artist's photo */
+.player.top .cover {
+  flex: none; align-self: stretch; height: auto; width: calc(var(--bar) - 2px); aspect-ratio: 1;
+  object-fit: contain; padding: 9px; background: rgba(0, 0, 0, .28); border-radius: 13px 0 0 13px; cursor: pointer;
 }
-.pin::after {                        /* a generous hover area around the dot */
-  content: ""; position: absolute; left: -22px; bottom: calc(var(--h) - 22px); width: 44px; height: 44px; border-radius: 50%;
+.player.top .cover.photo { object-fit: cover; padding: 0; }
+.player.top #sgPrev { border-radius: 0; }
+@media (min-width: 1101px) {
+  body.scrolled .player.top .cover { align-self: center; width: 40px; height: 40px; border-radius: 10px; margin-right: 4px; }
 }
-.pin .dot {
-  position: absolute; left: -5px; bottom: calc(var(--h) - 5px); width: 10px; height: 10px; border-radius: 50%;
-  background: #fff; box-shadow: 0 0 0 0 rgba(255, 255, 255, .5); transition: transform .25s, background .25s;
-  animation: pin-dot .5s ease calc(var(--d) + .6s) both, pin-pulse 2.6s ease-out calc(var(--d) + 1.2s) infinite;
+
+/* Top bar player: the photo square now comes after the three buttons, so it is no longer the rounded left end */
+.player.top .cover { border-radius: 0; }
+.player.top #sgPrev { border-radius: 13px 0 0 13px; }
+.player.top .meta { margin-left: 12px; }
+@media (min-width: 1101px) {
+  body.scrolled .player.top .cover { border-radius: 10px; margin: 0 0 0 6px; }
 }
-.pin:hover .dot, .pin:focus-visible .dot { transform: scale(1.5); background: var(--orange); }
-.pin:hover::before, .pin:focus-visible::before { background: linear-gradient(to top, rgba(255, 255, 255, 0), var(--orange)); }
-.pin-label {
-  position: absolute; left: 16px; bottom: calc(var(--h) - 18px); padding: 10px 14px 11px; white-space: nowrap; pointer-events: none;
-  background: rgba(14, 12, 10, .62); border: 1px solid rgba(255, 248, 236, .28); border-radius: 12px;
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  opacity: 0; transform: translateX(-6px); transition: opacity .25s ease, transform .25s ease;
+
+/* Artist portraits are cut-outs with transparent backgrounds. Each sits on glass with a soft
+   colour glow behind the head; the glow colour cycles teal, lilac, clay from card to card. */
+.glass { --halo: 205, 188, 242; }
+.glass-grid .glass:nth-child(3n+1) { --halo: 127, 208, 200; }
+.glass-grid .glass:nth-child(3n+2) { --halo: 205, 188, 242; }
+.glass-grid .glass:nth-child(3n) { --halo: 214, 138, 79; }
+.glass:not(.person) .thumb {
+  background:
+    radial-gradient(58% 52% at 50% 42%, rgba(var(--halo), .62), rgba(var(--halo), .16) 60%, transparent 80%),
+    linear-gradient(180deg, rgba(255, 248, 236, .12), rgba(255, 248, 236, .03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 248, 236, .1);
 }
-.pin.flip .pin-label { left: auto; right: 16px; transform: translateX(6px); }
-.pin:hover .pin-label, .pin:focus-visible .pin-label { opacity: 1; transform: none; }
-.pin:hover { z-index: 2; }
-.pin-label b { display: block; font-size: 16px; font-weight: 600; color: var(--paper); }
-.pin-label .bn { display: block; font-size: 14px; color: #cdbcf2; }
-.pin-label small { display: block; margin-top: 3px; font-size: 12px; color: #b4c6c1; }
-@keyframes pin-rise { from { transform: scaleY(0); } }
-@keyframes pin-dot { from { opacity: 0; transform: scale(0); } }
-@keyframes pin-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .5); } 70%, 100% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } }
-@media (max-width: 700px) { .pin:nth-child(even) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .pin::before, .pin .dot { animation: none; } }
+.glass:not(.person) .thumb img { object-fit: cover; object-position: center bottom; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); }
+
+/* The same glow wherever a portrait stands alone: profile, Know the artist, full player, lists, top bar */
+.profile-photo img, .know > img, .now-art img, .songs img, .player.top .cover.photo {
+  background:
+    radial-gradient(58% 52% at 50% 42%, rgba(205, 188, 242, .55), rgba(127, 208, 200, .16) 62%, transparent 82%),
+    linear-gradient(180deg, rgba(255, 248, 236, .12), rgba(255, 248, 236, .03));
+}
+.profile-photo img, .know > img, .now-art img {            /* large portraits: show the whole cut-out, standing on the bottom edge */
+  aspect-ratio: 6 / 5; object-fit: contain; object-position: center bottom;
+  border: 1px solid rgba(255, 248, 236, .22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+.songs img, .player.top .cover.photo { object-position: center 20%; }
+
+/* The glow behind each portrait now fades to nothing before it reaches the frame, and the frame has no
+   colour or outline of its own, so the glow melts into the card's glass with no visible edge. */
+.glass:not(.person) .thumb {
+  background: radial-gradient(closest-side at 50% 46%, rgba(var(--halo), .6), rgba(var(--halo), .28) 45%, rgba(var(--halo), .08) 75%, rgba(var(--halo), 0) 100%);
+  box-shadow: none;
+}
+.profile-photo img, .know > img, .now-art img {
+  background: radial-gradient(closest-side at 50% 46%, rgba(205, 188, 242, .5), rgba(127, 208, 200, .2) 50%, rgba(127, 208, 200, .06) 78%, rgba(127, 208, 200, 0) 100%);
+  border: 0; box-shadow: none;
+}
+
+/* The glow drifts and breathes slowly behind the portrait. It lives on a layer of its own (::before),
+   so only that layer moves; the portrait and the card stay still. */
+.glass:not(.person) .thumb { background: none; }
+.glass:not(.person) .thumb::before, .profile-photo::before, .now-art::before {
+  content: ""; position: absolute; inset: 3%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side at 50% 46%, rgba(var(--halo, 205, 188, 242), .62), rgba(var(--halo, 205, 188, 242), .28) 45%, rgba(var(--halo, 205, 188, 242), .08) 75%, rgba(var(--halo, 205, 188, 242), 0) 100%);
+  animation: halo 11s ease-in-out infinite alternate;
+}
+.glass:not(.person) .thumb img, .profile-photo img, .now-art img { position: relative; z-index: 1; }
+.glass .thumb .play { z-index: 2; }
+.profile-photo img, .now-art img { background: none; }
+.now-art { position: relative; }
+/* cards start at different points of the cycle, so a row does not move in step */
+.glass-grid .glass:nth-child(2n) .thumb::before { animation-delay: -4s; }
+.glass-grid .glass:nth-child(3n) .thumb::before { animation-delay: -7.5s; animation-duration: 13s; }
+@keyframes halo {
+  0% { transform: translate(-6%, 3%) scale(.92); opacity: .85; }
+  50% { transform: translate(5%, -4%) scale(1.06); opacity: 1; }
+  100% { transform: translate(-1%, 5%) scale(.98); opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) { .glass:not(.person) .thumb::before, .profile-photo::before, .now-art::before { animation: none; } }
+
+/* Know the artist: the portrait sits in a glass card, with the same moving glow as the artist cards */
+.glass.know-photo { padding: 12px; border-radius: 26px; --halo: 205, 188, 242; }
+.glass.know-photo:hover { transform: none; background: rgba(255, 248, 236, .12); }
+.glass.know-photo .thumb { aspect-ratio: 4 / 5; border-radius: 16px; }
+@media (max-width: 860px) { .glass.know-photo { max-width: 340px; } }
+
+/* Know the artist: in the song list at the bottom, the play button sits to the right of the song name */
+.know .songs.mini li { grid-template-columns: minmax(0, 1fr) 44px; }
+.know .songs.mini .play { order: 2; }
+
+/* Expanded player: the portrait stands in an outlined glass box, like the artist cards */
+.now-art {
+  padding: 12px; border-radius: 26px; overflow: hidden;
+  background: rgba(255, 248, 236, .07); border: 1px solid rgba(255, 248, 236, .3);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 24px 60px rgba(0, 0, 0, .4);
+}
+.now-art img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center bottom; border-radius: 16px; box-shadow: none; }
+.now-art::before { inset: 6%; }
+
+/* Expanded player playlist: singer's name stays on one line under the song title */
+.now-queue .songs .what { display: block; }
+.now-queue .songs .what b { display: block; }
+.now-queue .songs .what > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Artist and song cards: the play button sits at the bottom right of the card, in the text area, not on the photo */
+.glass { position: relative; }
+.glass > .play {
+  position: absolute; right: 18px; bottom: 18px; z-index: 2; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; padding: 0; font: inherit; color: var(--ink);
+  background: var(--orange); border: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .3); transition: transform .2s, background .2s;
+}
+.glass > .play:hover, .glass.playing > .play { background: #fff; color: var(--ink); transform: scale(1.08); }
+.glass > .play svg { width: 14px; height: 14px; }
+.song-grid > .glass > .play, main #grid > .glass > .play { width: 54px; height: 54px; right: 20px; bottom: 22px; }
+.song-grid > .glass > .play svg, main #grid > .glass > .play svg { width: 17px; height: 17px; }
+.glass:has(> .play) .place, .glass:has(> .play) .bn { padding-right: 60px; }   /* keep text clear of the button */
+@media (max-width: 860px) { .song-grid > .glass > .play, main #grid > .glass > .play { width: 42px; height: 42px; right: 12px; bottom: 14px; } }
+
+/* Home, Voices of the delta: a sideways row of artist cards with an arrow at each side */
+.rail { position: relative; }
+.rail-track {
+  display: flex; gap: 18px; grid-template-columns: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  padding: 34px 4px 40px; margin: -34px -4px -40px; scrollbar-width: none;      /* room for the playing card to grow */
+}
+.rail-track::-webkit-scrollbar { display: none; }
+.rail-track > .glass { flex: 0 0 calc((100% - 54px) / 4); scroll-snap-align: start; }
+.rail-arrow {
+  position: absolute; top: 50%; z-index: 3; width: 52px; height: 52px; margin-top: -26px; padding: 0 0 4px;
+  display: grid; place-items: center; cursor: pointer; font: inherit; font-size: 30px; line-height: 1; color: var(--paper);
+  background: rgba(14, 22, 24, .6); border: 1px solid rgba(255, 248, 236, .32); border-radius: 50%;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+  transition: background .2s, color .2s, border-color .2s, opacity .25s;
+}
+.rail-arrow.prev { left: -26px; }
+.rail-arrow.next { right: -26px; }
+.rail-arrow:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.rail-arrow:disabled { opacity: 0; pointer-events: none; }
+@media (max-width: 1100px) { .rail-track > .glass { flex-basis: calc((100% - 36px) / 3); } }
+@media (max-width: 860px) {
+  .rail-track { gap: 12px; }
+  .rail-track > .glass { flex-basis: calc((100% - 12px) / 2); }
+  .rail-arrow { width: 42px; height: 42px; margin-top: -21px; font-size: 24px; }
+  .rail-arrow.prev { left: -8px; } .rail-arrow.next { right: -8px; }
+}
+
+/* Home, Know the artist: the whole section sits inside one glass box */
+#know > .wrap {
+  padding: clamp(22px, 3vw, 40px); border-radius: 30px;
+  background: rgba(255, 248, 236, .07); border: 1px solid rgba(255, 248, 236, .24);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 24px 60px rgba(0, 0, 0, .28);
+  width: min(var(--max), calc(100% - 2 * var(--gutter)));
+}
+#know.section { border-top: 0; }
+
+/* Voices of the delta: the arrows stand clear of the cards, with a gap between arrow and card.
+   On wide windows they sit outside the row; on narrower ones the row is inset to make room for them. */
+.rail-arrow.prev { left: -78px; }
+.rail-arrow.next { right: -78px; }
+@media (max-width: 1380px) {
+  .rail { padding: 0 72px; }
+  .rail-arrow.prev { left: 0; }
+  .rail-arrow.next { right: 0; }
+}
+@media (max-width: 860px) {
+  .rail { padding: 0 52px; }
+  .rail-arrow.prev { left: 0; } .rail-arrow.next { right: 0; }
+}
+
+/* Home, Know the artist: a headline over four artist cards, the whole section on one glass panel */
+#meet > .wrap {
+  padding: clamp(22px, 3vw, 40px); border-radius: 30px;
+  background: rgba(255, 248, 236, .06); border: 1px solid rgba(255, 248, 236, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 24px 60px rgba(0, 0, 0, .26);
+  width: min(var(--max), calc(100% - 2 * var(--gutter)));
+}
+#meet.section { border-top: 0; padding-bottom: clamp(64px, 9vw, 120px); }
+#meet::before { display: none; }                      /* the panel is enough; no colour blobs behind it */
+.meet-title { margin: 4px 0 clamp(22px, 3vw, 36px); font-size: clamp(34px, 5.4vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -.035em; text-transform: uppercase; }
+#meetGrid .glass.story .excerpt { -webkit-line-clamp: 4; }
+#meetGrid .glass.story .more { padding-right: 60px; }
+
+/* Know the artist: four small indicator dots under the cards */
+.meet-dots { display: flex; justify-content: center; gap: 10px; margin-top: clamp(20px, 2.6vw, 32px); }
+.meet-dots button {
+  width: 9px; height: 9px; padding: 0; cursor: pointer; border: 0; border-radius: 999px;
+  background: rgba(255, 248, 236, .3); transition: width .3s ease, background .3s ease;
+}
+.meet-dots button:hover { background: rgba(255, 248, 236, .6); }
+.meet-dots button[aria-selected="true"] { width: 28px; background: var(--orange); }
+/* Phones: the four cards become a row you swipe, one card at a time, and the dots show where you are */
+@media (max-width: 700px) {
+  #meetGrid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 2px 10px; }
+  #meetGrid::-webkit-scrollbar { display: none; }
+  #meetGrid > .glass { flex: 0 0 82%; scroll-snap-align: center; }
+}
+
+/* Artist profile: the portrait stands in an outlined glass box, as on the cards and in the full player */
+.profile-photo {
+  padding: 12px; border-radius: 26px; overflow: hidden;
+  background: rgba(255, 248, 236, .08); border: 1px solid rgba(255, 248, 236, .3);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 24px 60px rgba(0, 0, 0, .3);
+}
+.profile-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center bottom; border-radius: 16px; }
+.profile-photo::before { inset: 6%; }
+
+/* Home rows of artist cards: a card that lifts or grows on hover stays underneath the row's arrows */
+.rail-track { position: relative; z-index: 1; }
+.rail-arrow { z-index: 6; }
+
+/* Player buttons: micro-interactions on press, in the top bar and in the full player.
+   The button dips and springs back, a ring spreads from it, and the icon moves the way it points. */
+.player button, .now-ctl button { position: relative; -webkit-tap-highlight-color: transparent; }
+.player button:active, .now-ctl button:active { transform: scale(.9); transition: transform .08s ease; }
+.player button.tap, .now-ctl button.tap { animation: tap-pop .42s cubic-bezier(.3, 1.6, .5, 1); }
+.player button::after, .now-ctl button::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 0 rgba(255, 248, 236, .55);
+}
+.player button.tap::after, .now-ctl button.tap::after { animation: tap-ring .5s ease-out; }
+/* icons: next slides right, previous slides left, play / pause turns in */
+#sgNext.tap svg, #nowNext.tap svg { animation: nudge-next .4s ease; }
+#sgPrev.tap svg, #nowPrev.tap svg { animation: nudge-prev .4s ease; }
+#sgToggle.tap svg, #nowToggle.tap svg { animation: icon-turn .36s cubic-bezier(.3, 1.5, .5, 1); }
+#sgExpand.tap svg { animation: icon-grow .4s ease; }
+@keyframes tap-pop { 0% { transform: scale(1); } 30% { transform: scale(.84); } 70% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@keyframes tap-ring { 0% { opacity: .9; box-shadow: 0 0 0 0 rgba(255, 248, 236, .5); } 100% { opacity: 0; box-shadow: 0 0 0 14px rgba(255, 248, 236, 0); } }
+@keyframes nudge-next { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(5px); } }
+@keyframes nudge-prev { 0%, 100% { transform: scaleX(-1) translateX(0); } 40% { transform: scaleX(-1) translateX(5px); } }
+@keyframes icon-turn { 0% { transform: scale(.4) rotate(-70deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes icon-grow { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) {
+  .player button.tap, .now-ctl button.tap, .player button.tap::after, .now-ctl button.tap::after, .player button.tap svg, .now-ctl button.tap svg { animation: none; }
+}
+
+/* Home, Know the artist: one big card at a time; each turns over like a card to reveal the next */
+.meet-stage { display: grid; perspective: 1800px; }
+.meet-panel {
+  grid-area: 1 / 1; min-width: 0; transform-origin: center; backface-visibility: hidden;
+  opacity: 0; visibility: hidden; pointer-events: none; transform: rotateY(88deg);
+  transition: transform .5s cubic-bezier(.4, 0, .2, 1), opacity .3s ease, visibility 0s linear .5s;
+}
+.meet-panel.on {                       /* turning in: waits for the previous card to turn away first */
+  opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1) .34s, opacity .3s ease .34s, visibility 0s linear .34s;
+}
+.meet-panel.out { transform: rotateY(-88deg); opacity: 0; visibility: visible; }
+.meet-panel .know { margin-top: 0; }
+#meet .know h2 { text-transform: none; }
+@media (max-width: 700px) { #meetGrid.meet-stage { display: grid; overflow: visible; padding: 0; } }
+@media (prefers-reduced-motion: reduce) { .meet-panel, .meet-panel.on, .meet-panel.out { transform: none; transition: opacity .3s ease; } }
+
+/* Artist and song cards: at rest every card is full size and fully visible, whether or not something is
+   playing. Only the card under the pointer grows. The playing card is marked by its orange outline. */
+.glass-grid.has-playing .glass,
+.glass-grid.has-playing .glass.playing,
+main #grid.has-playing .glass.playing { transform: none; opacity: 1; }
+.glass-grid .glass:hover,
+.glass-grid.has-playing .glass:hover,
+.glass-grid.has-playing .glass.playing:hover,
+main #grid.has-playing .glass.playing:hover { transform: scale(1.045); opacity: 1; z-index: 2; }
+.glass-grid .glass.playing { border-color: var(--orange); }
+
+/* A card whose artist is playing looks like every other card: same size, same outline, same shadow.
+   Only its button changes, from play to pause. */
+.glass.playing, .glass-grid .glass.playing, .glass-grid.has-playing .glass.playing, main #grid.has-playing .glass.playing {
+  border-color: rgba(255, 248, 236, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 18px 40px rgba(30, 20, 10, .28);
+}
+.glass.current h3 { color: inherit; }
+
+/* Know the artist: an arrow at each side of the glass panel, sitting on its edge */
+#meet > .wrap { position: relative; }
+#meet .rail-arrow.prev { left: -26px; }
+#meet .rail-arrow.next { right: -26px; }
+@media (max-width: 860px) { #meet .rail-arrow.prev { left: -10px; } #meet .rail-arrow.next { right: -10px; } }

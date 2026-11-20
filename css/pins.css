@@ -1,0 +1,167 @@
+/* Trial home page (2.html): village pins on the hero picture.
+   A thin line rises from an island to a dot. Hovering the dot opens one card for one artist of that
+   village; arrows in the card's header step through the others. Markup is built in 2.html. */
+
+.pins { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.pin { position: absolute; width: 0; height: 0; pointer-events: auto; }
+.pin[hidden] { display: none; }
+.pin:hover, .pin:focus-within { z-index: 4; }
+
+/* ---- line and dot ---- */
+.pin::before {
+  content: ""; position: absolute; left: -.5px; bottom: 0; width: 1px; height: var(--h);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, .75));
+  transform-origin: bottom; animation: pin-rise .9s cubic-bezier(.2, .8, .2, 1) var(--d) both;
+}
+.pin::after {                                   /* generous hover area around the dot */
+  content: ""; position: absolute; left: -22px; bottom: calc(var(--h) - 22px); width: 44px; height: 44px; border-radius: 50%;
+}
+.pin .dot {
+  position: absolute; left: -5px; bottom: calc(var(--h) - 5px); width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; transition: transform .25s, background .25s;
+  animation: pin-dot .5s ease calc(var(--d) + .6s) both, pin-pulse 2.6s ease-out calc(var(--d) + 1.2s) infinite;
+}
+.pin .dot svg { display: none; }
+.pin:hover .dot, .pin:focus-within .dot, .pin.live .dot { transform: scale(1.5); background: var(--orange); }
+.pin:hover::before, .pin:focus-within::before, .pin.live::before { background: linear-gradient(to top, rgba(255, 255, 255, 0), var(--orange)); }
+
+/* ---- the card: one glass box, a header strip and one artist ---- */
+.pin-label {
+  position: absolute; left: 20px; bottom: calc(var(--h) - 56px); width: 332px; overflow: hidden;
+  background: rgba(16, 13, 10, .78); border: 1px solid rgba(255, 248, 236, .26); border-radius: 18px;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 22px 50px rgba(0, 0, 0, .5);
+  opacity: 0; transform: translateX(-8px); pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.pin.flip .pin-label { left: auto; right: 20px; transform: translateX(8px); }
+.pin:hover .pin-label, .pin:focus-within .pin-label { opacity: 1; transform: none; pointer-events: auto; }
+.pin.mute .pin-label { opacity: 0 !important; pointer-events: none !important; transition-duration: .1s; }   /* another dot is being hovered */
+
+/* header: arrows at the left, village name, position counter at the right */
+.pin-head {
+  display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px 0 10px;
+  border-bottom: 1px solid rgba(255, 248, 236, .16);
+}
+.pin-head:not(:has(.pin-arrows)) { padding-left: 16px; }
+.pin-arrows { display: flex; gap: 6px; }
+.pin-arrows button {
+  width: 28px; height: 28px; padding: 0 0 2px; display: grid; place-items: center; cursor: pointer;
+  font: inherit; font-size: 19px; line-height: 1; color: var(--ink); background: var(--orange); border: 0; border-radius: 50%;
+  transition: background .2s, transform .2s;
+}
+.pin-arrows button:hover { background: #fff; transform: scale(1.08); }
+.pin-head b { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: var(--paper); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pin-head .pin-count { font-size: 12px; color: #b4c6c1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* body: photo left; name, location, type of song on the right, with play and song count pinned to the bottom */
+.pin-list { display: block; }
+.pin-row { display: none; }
+.pin-row.show {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 16px;
+  padding: 14px 16px 14px 14px; transition: background .2s;
+}
+.pin-row.show:hover { background: rgba(255, 248, 236, .05); }
+.pin:hover .pin-row.show, .pin:focus-within .pin-row.show { animation: card-in .3s ease both; }
+.pin-row img { grid-row: 1 / -1; width: 104px; height: 128px; object-fit: cover; display: block; border-radius: 11px; background: rgba(0, 0, 0, .3); }
+.pin-text { grid-column: 2; grid-row: 1; display: block; min-width: 0; padding-top: 2px; }
+.pin-text b { display: block; font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; color: var(--paper); }
+.pin-text small { display: block; }
+.pin-text .where { margin-top: 6px; font-size: 13px; line-height: 1.35; color: #b4c6c1; }
+.pin-text .kind { margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7fd0c8; }
+.pin-foot { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.pin-foot small { font-size: 13px; font-weight: 500; color: var(--paper); }
+.pin-play {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; background: var(--orange); color: var(--ink); transition: transform .2s;
+}
+.pin-play:hover { transform: scale(1.1); }
+.pin-play svg { width: 13px; height: 13px; }
+.pin-row.current .pin-text b { color: var(--orange); }
+
+/* ---- "<place> playing now" tag above the dot ---- */
+.pin-now {
+  position: absolute; left: 0; bottom: calc(var(--h) + 16px); transform: translate(-50%, 6px); white-space: nowrap; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 11px; border-radius: 999px;
+  font-size: 13px; background: var(--orange); color: var(--ink); box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+  opacity: 0; transition: opacity .3s ease, transform .3s ease;
+}
+.pin-now::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: var(--orange); transform: translateX(-50%) rotate(45deg); }
+.pin.live .pin-now { opacity: 1; transform: translate(-50%, 0); }
+.pin-now .pin-place { font-weight: 600; transition: opacity .35s ease; }
+.pin-now .pin-place.off { opacity: 0; }
+.pin-now span:last-child { font-weight: 500; opacity: .8; }
+
+@keyframes pin-rise { from { transform: scaleY(0); } }
+@keyframes pin-dot { from { opacity: 0; transform: scale(0); } }
+@keyframes pin-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .5); } 70%, 100% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
+
+@media (max-width: 700px) {
+  .pin-label { width: 292px; }
+  .pin-row.show { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; }
+  .pin-row img { width: 88px; height: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { .pin::before, .pin .dot, .pin:hover .pin-row.show { animation: none; } }
+
+/* Portrait cut-out in the pin card: glass with a glow behind the head */
+.pin-row img { background: radial-gradient(60% 54% at 50% 42%, rgba(205, 188, 242, .55), rgba(127, 208, 200, .16) 62%, transparent 82%), rgba(255, 248, 236, .07); object-position: center bottom; }
+.pin-row img { background: radial-gradient(closest-side at 50% 46%, rgba(205, 188, 242, .5), rgba(127, 208, 200, .18) 55%, rgba(127, 208, 200, 0) 100%); }
+
+/* Arrows are 50% transparent white, so they read differently from the solid orange play button */
+.pin-arrows button { background: rgba(255, 255, 255, .5); color: var(--ink); }
+.pin-arrows button:hover { background: rgba(255, 255, 255, .85); }
+
+/* Stepping with the arrows: every artist's card is already laid out in the same spot, so the box
+   keeps one size and the photos are already loaded. The arrows only cross-fade between them. */
+.pin-list { display: grid; }
+.pin-row, .pin-row.show {
+  grid-area: 1 / 1; display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 16px;
+  padding: 14px 16px 14px 14px;
+}
+.pin-row { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility .28s; }
+.pin-row.show { opacity: 1; visibility: visible; pointer-events: auto; }
+.pin:hover .pin-row.show, .pin:focus-within .pin-row.show { animation: none; }
+.pin-arrows button { user-select: none; -webkit-user-select: none; }
+.pin-arrows button:active { transform: scale(.94); }
+.pin-arrows button:focus { outline: none; }
+.pin-arrows button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 700px) { .pin-row, .pin-row.show { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; } }
+
+/* Fixes after review of the hover card */
+/* 1. A closed card must not react to the pointer. The visible row had its own "auto", which overrode the
+      closed card's "none": the invisible card could be hovered and clicked, so it popped open when the
+      pointer was only near a dot and it blocked the dots underneath. Rows now follow the card. */
+.pin-row.show { pointer-events: inherit; }
+.pin-row { pointer-events: none; }
+.pin-label { visibility: hidden; transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s; }
+.pin:hover .pin-label, .pin:focus-within .pin-label { visibility: visible; transition-delay: 0s; }
+.pin.mute .pin-label { visibility: hidden !important; }
+/* 2. The open card covered half of the "playing now" tag. The tag steps aside while its card is open. */
+.pin:hover .pin-now, .pin:focus-within .pin-now { opacity: 0; }
+/* 3. Long names and places stay inside the card */
+.pin-text b, .pin-text .where { overflow-wrap: anywhere; }
+.pin-text .kind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 4. The card keeps one height for every artist, so stepping with the arrows never resizes it */
+.pin-row, .pin-row.show { min-height: 156px; }
+
+/* The photo must never ride over the header arrows. The header is its own layer above the artist area,
+   and the artist area clips whatever is inside it, including the cross-fade between two people. */
+.pin-head { position: relative; z-index: 2; background: rgba(16, 13, 10, .92); }
+.pin-list { position: relative; z-index: 1; overflow: hidden; height: 156px; }
+.pin-row, .pin-row.show { height: 156px; min-height: 0; overflow: hidden; align-items: start; }
+.pin-row img { align-self: start; grid-row: 1 / span 2; transform: none; }
+.pin-row.show { transition: opacity .2s ease; }
+.pin-row:not(.show) { transition: opacity .12s ease, visibility 0s linear .12s; }   /* the old photo leaves quickly, so two photos are never seen stacked */
+
+/* The photo fills its side of the card edge to edge: flush with the left edge, from just under the
+   arrow header down to the bottom of the card. Only the text side keeps padding. */
+.pin-list { height: 164px; }
+.pin-row, .pin-row.show { height: 164px; padding: 0; grid-template-columns: 124px minmax(0, 1fr); column-gap: 0; align-items: stretch; }
+.pin-row img { width: 124px; height: 164px; border-radius: 0; align-self: stretch; }
+.pin-text { padding: 14px 16px 0; }
+.pin-foot { padding: 0 16px 14px; margin-top: 8px; }
+@media (max-width: 700px) {
+  .pin-row, .pin-row.show { grid-template-columns: 104px minmax(0, 1fr); column-gap: 0; }
+  .pin-row img { width: 104px; height: 164px; }
+  .pin-text { padding: 12px 12px 0; } .pin-foot { padding: 0 12px 12px; }
+}
