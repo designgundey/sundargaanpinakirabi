@@ -15,7 +15,8 @@
     ['about.html', 'About', 'সুন্দরগান'],
     ['artists.html', 'Artists', 'সুন্দরগানের শিল্পী'],
     ['archive.html', 'Archive', 'আখড়া'],
-    ['impact.html', 'U &amp; Impact', 'আমার গান : আপনার গান : সুন্দরগান']
+    ['impact.html', 'U &amp; Impact', 'আমার গান : আপনার গান : সুন্দরগান'],
+    ['directory.html', 'Directory', 'ব্লক ও পঞ্চায়েত']
   ];
   var here = location.pathname.split('/').pop() || 'index.html';
   // "away" = any page other than home; with "scrolled" it decides when the Home button shows
@@ -77,8 +78,6 @@
         return '<li><a href="' + m[0] + '"' + (m[0] === here ? ' aria-current="page"' : '') + '>' +
           m[1] + ' <span class="bn" lang="bn">' + m[2] + '</span></a></li>';
       }).join('') +
-        // not open yet: shown in the menu, but not a link
-        '<li><a class="soon" aria-disabled="true">Marketplace <span class="soon-tag">Coming soon</span></a></li>' +
       '</ul>' +
       '<div class="search-panel" id="search">' +
         '<input id="sgQ" type="search" placeholder="Search Sundargaan" aria-label="Search the whole site" autocomplete="off">' +
@@ -113,7 +112,8 @@
       ['artists.html', 'Artists', 'singers musicians folk artists bhatiyali baul lokgeet palagaan voices সুন্দরগানের শিল্পী'],
       ['archive.html', 'Archive', 'art forms artefacts instruments dhol khanjani dotara villages records documentation আখড়া'],
       ['impact.html', 'U & Impact', 'money funds donate support contribution transparency 60% artist support community culture Chorcha Kendra music festival Gurukul Academy insurance health streaming YouTube booking আমার গান আপনার গান'],
-      ['listen.html', 'Listen', 'songs music play player all songs গান শুনুন']
+      ['listen.html', 'Listen', 'songs music play player all songs গান শুনুন'],
+      ['directory.html', 'Directory', 'blocks panchayats gram panchayat GP districts North South 24 Parganas villages places map']
     ];
     var archiveP = null;
     function archive() {
@@ -142,7 +142,7 @@
     sq.addEventListener('input', function () {
       var raw = sq.value.trim(), term = raw.toLowerCase(), out = $('sgResults'), hint = $('sgHint');
       if (!term) { suggest(); return; }
-      Promise.all([load(), people(), archive()]).then(function (r) {
+      Promise.all([load(), people(), archive(), fetch('data/blocks.json').then(function (x) { return x.json(); })]).then(function (r) {
         if (sq.value.trim() !== raw) return;          // a newer keystroke is already being handled
         var html = '', total = 0;
         function group(name, rows, extra) {
@@ -172,6 +172,14 @@
             '<div class="what"><b>' + esc(x.t) + '</b><span>' + esc(sub) + '</span></div></li>';
           return link('archive.html?q=' + encodeURIComponent(x.t), x.t, sub);
         }), link('archive.html?q=' + encodeURIComponent(raw), 'See every match in the archive', 'Opens the archive with this search'));
+        // Directory: blocks and gram panchayats
+        var places = [];
+        r[3].forEach(function (b) {
+          var id = b.block.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          if (has(b.block, term)) places.push(link('directory.html#' + id, b.block + ' block', b.district + ' · ' + b.panchayats.length + ' panchayats'));
+          b.panchayats.forEach(function (p) { if (has(p, term)) places.push(link('directory.html#' + id, p, 'Panchayat · ' + b.block + ' block · ' + b.district)); });
+        });
+        group('Directory', places);
         out.innerHTML = html;
         hint.textContent = total ? total + (total === 1 ? ' result' : ' results') : 'Nothing found for "' + raw + '".';
         paint();
@@ -477,11 +485,33 @@
       document.querySelector('header').replaceWith(head);
       document.querySelector('main').replaceWith(body);
       document.title = doc.title;
-      if (push) history.pushState({}, '', url);
-      doc.querySelectorAll('script:not([src])').forEach(function (s) {   // run the new page's own script
-        var n = document.createElement('script'); n.textContent = s.textContent;
-        document.body.appendChild(n); n.remove();
+      doc.querySelectorAll('link[rel="stylesheet"]').forEach(function (l) {      // a stylesheet only the new page uses (css/pins.css)
+        var href = l.getAttribute('href');
+        if (!document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) {
+          var n = document.createElement('link'); n.rel = 'stylesheet'; n.href = href; document.head.appendChild(n);
+        }
       });
+      if (push) history.pushState({}, '', url);
+      // Run the new page's own script. If that page uses a script file this page never loaded
+      // (js/hero.js, say), fetch that file first, then run.
+      var runInline = function () {
+        doc.querySelectorAll('script:not([src])').forEach(function (s) {
+          var n = document.createElement('script'); n.textContent = s.textContent;
+          document.body.appendChild(n); n.remove();
+        });
+      };
+      var need = [].filter.call(doc.querySelectorAll('script[src]'), function (s) {
+        return !document.querySelector('script[src="' + s.getAttribute('src') + '"]');
+      });
+      if (!need.length) runInline();
+      else {
+        var left = need.length;
+        need.forEach(function (s) {
+          var n = document.createElement('script'); n.src = s.getAttribute('src');
+          n.onload = n.onerror = function () { if (--left === 0) { runInline(); adopt(); paint(); } };
+          document.head.appendChild(n);
+        });
+      }
       var page = location.pathname.split('/').pop() || 'index.html';
       document.querySelectorAll('#menu a').forEach(function (a) {
         if (a.getAttribute('href') === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<title>Directory · Sundargaan</title>
+<meta name="description" content="The 19 blocks and 181 gram panchayats of the Indian Sundarbans, in North and South 24 Parganas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/pins.css">
+</head>
+<body>
+
+<!-- The same interactive hero as the home page: moving water and clouds, and the 19 block dots.
+     Here a dot opens its block in the list below. -->
+<header class="hero">
+  <nav class="nav" id="nav"></nav>
+  <img src="img/hero.png" alt="Sundargaan logo rising from glowing tidal rivers winding through mangrove islands at night">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <div class="pins" id="pins"></div>
+  <a href="#dir" class="scroll">Directory</a>
+</header>
+
+<main>
+  <section class="dir-intro" id="dir">
+    <div class="wrap">
+      <div class="bn-title">19 blocks · 181 panchayats</div>
+      <h1>Directory</h1>
+      <p class="lede">The Sundarbans, block by block. Two districts, nineteen blocks, and the gram panchayats inside each one.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <dl class="foot-stats dir-stats" id="stats"></dl>
+      <div class="tools" style="margin-top:34px">
+        <input id="q" type="search" placeholder="Search a block or a panchayat" aria-label="Search the directory">
+      </div>
+      <p class="count" id="count">Loading the directory…</p>
+      <div id="districts"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<script src="js/site.js"></script>
+<script src="js/hero.js"></script>
+<script>
+SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/hero.js)
+
+/* Directory: districts, their blocks, and each block's gram panchayats (data/blocks.json).
+   A block opens to show its panchayats. directory.html#hingalganj opens that block directly. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = SG.esc, box = $('districts'), q = $('q'), count = $('count');
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  // archive records name some places a little differently from the panchayat list
+  var ALIAS = { 'Durgamandap': 'Durgamandop' };
+
+  Promise.all([
+    fetch('data/blocks.json').then(function (r) { return r.json(); }),
+    fetch('data/archive-public.json').then(function (r) { return r.json(); }),
+    SG.people()
+  ]).then(function (r) {
+    var blocks = r[0], records = {}, artists = {};
+    r[1].forEach(function (x) { var p = ALIAS[x.l] || x.l; records[p] = (records[p] || 0) + 1; });
+    r[2].forEach(function (a) { artists[a.block] = (artists[a.block] || 0) + 1; });
+
+    var districts = [];
+    blocks.forEach(function (b) { if (districts.indexOf(b.district) < 0) districts.push(b.district); });
+    var total = blocks.reduce(function (n, b) { return n + b.panchayats.length; }, 0);
+
+    $('stats').innerHTML =
+      '<div><dt>' + districts.length + '</dt><dd>districts</dd></div>' +
+      '<div><dt>' + blocks.length + '</dt><dd>blocks</dd></div>' +
+      '<div><dt>' + total + '</dt><dd>gram panchayats</dd></div>' +
+      districts.map(function (d) {
+        var mine = blocks.filter(function (b) { return b.district === d; });
+        return '<div><dt>' + mine.reduce(function (n, b) { return n + b.panchayats.length; }, 0) + '</dt><dd>panchayats in ' + esc(d) + ', across ' + mine.length + ' blocks</dd></div>';
+      }).join('');
+
+    function draw() {
+      var term = q.value.trim().toLowerCase(), shown = 0, hits = 0;
+      box.innerHTML = districts.map(function (d) {
+        var cards = blocks.filter(function (b) { return b.district === d; }).map(function (b) {
+          var blockHit = !term || b.block.toLowerCase().indexOf(term) > -1;
+          var list = b.panchayats.filter(function (p) { return blockHit || p.toLowerCase().indexOf(term) > -1; });
+          if (!list.length) return '';
+          shown++; hits += list.length;
+          var rec = b.panchayats.reduce(function (n, p) { return n + (records[p] || 0); }, 0);
+          return '<details class="glass block" id="' + slug(b.block) + '"' + (term ? ' open' : '') + '>' +
+            '<summary>' +
+              '<span class="block-name">' + esc(b.block) + '<small>Block</small></span>' +
+              '<span class="block-meta">' + b.panchayats.length + ' panchayats' +
+                (artists[b.block] ? ' · ' + artists[b.block] + ' artists' : '') +
+                (rec ? ' · ' + rec + ' archive records' : '') + '</span>' +
+              '<i class="block-open" aria-hidden="true"></i>' +
+            '</summary>' +
+            '<ol class="gp-list">' + list.map(function (p) {
+              var n = records[p];
+              return '<li>' + (n ? '<a href="archive.html?q=' + encodeURIComponent(p === 'Durgamandop' ? 'Durgamandap' : p) + '">' + esc(p) + ' <small>' + n + ' records</small></a>' : esc(p)) + '</li>';
+            }).join('') + '</ol>' +
+            (artists[b.block] ? '<p class="block-links"><a class="btn ghost" href="artists.html">Meet the ' + artists[b.block] + ' artists of ' + esc(b.block) + ' →</a></p>' : '') +
+            '</details>';
+        }).join('');
+        if (!cards) return '';
+        var all = blocks.filter(function (b) { return b.district === d; });
+        return '<div class="district">' +
+          '<div class="eyebrow">District</div>' +
+          '<h2>' + esc(d) + ' <small>' + all.length + ' blocks · ' + all.reduce(function (n, b) { return n + b.panchayats.length; }, 0) + ' panchayats</small></h2>' +
+          '<div class="block-grid">' + cards + '</div></div>';
+      }).join('');
+      count.textContent = term ? hits + (hits === 1 ? ' panchayat' : ' panchayats') + ' in ' + shown + (shown === 1 ? ' block' : ' blocks') : 'Press a block to see its panchayats.';
+    }
+
+    function openFromHash() {                           // arriving from a dot on the home page, or from search
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') { el.open = true; el.classList.add('arrived'); el.scrollIntoView({ block: 'center' }); }
+    }
+    q.addEventListener('input', draw);
+    addEventListener('hashchange', function () { if (box.isConnected) openFromHash(); });
+    draw(); openFromHash();
+  }).catch(function () { count.textContent = 'Could not load the directory. Please refresh.'; });
+})();
+</script>
+</body>
+</html>

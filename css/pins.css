@@ -165,3 +165,28 @@
   .pin-row img { width: 104px; height: 164px; }
   .pin-text { padding: 12px 12px 0; } .pin-foot { padding: 0 12px 12px; }
 }
+
+/* Nineteen block dots. Blocks with no artists yet have a quieter dot and a short text card. */
+.pin.empty .dot { width: 8px; height: 8px; left: -4px; bottom: calc(var(--h) - 4px); background: rgba(255, 255, 255, .6); animation: pin-dot .5s ease calc(var(--d) + .6s) both; }
+.pin.empty::before { background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, .4)); }
+.pin.empty:hover .dot, .pin.empty:focus-within .dot { background: #fff; transform: scale(1.4); }
+.pin.empty:hover::before, .pin.empty:focus-within::before { background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85)); }
+.pin.empty .pin-label { width: 250px; bottom: calc(var(--h) - 30px); }
+.pin.empty .pin-list { height: auto; }
+.pin-none { padding: 14px 16px 16px; }
+.pin-none b { display: block; font-size: 16px; font-weight: 600; color: var(--paper); }
+.pin-none small { display: block; margin-top: 3px; font-size: 12px; color: #7fd0c8; letter-spacing: .08em; text-transform: uppercase; }
+.pin-none p { margin-top: 10px; font-size: 13px; color: #b4c6c1; }
+.pin.empty .pin-head { display: none; }
+@media (max-width: 700px) { .pin.empty:nth-child(even) { display: none; } }   /* phones: fewer dots, so they can be tapped */
+
+/* The dots and their cards lead into the Directory */
+.pin a.dot { display: block; cursor: pointer; }
+.pin-head .pin-dir { flex: 1; min-width: 0; display: block; line-height: 1.2; }
+.pin-head .pin-dir b { display: block; flex: none; }
+.pin-head .pin-dir small { display: block; font-size: 11px; color: var(--orange); white-space: nowrap; }
+.pin-head .pin-dir:hover b { color: var(--orange); }
+.pin-head { height: 52px; }
+a.pin-none { display: block; transition: background .2s; }
+a.pin-none:hover { background: rgba(255, 248, 236, .06); }
+.pin-go { display: block; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--orange); }

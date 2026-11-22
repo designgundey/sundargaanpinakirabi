@@ -69,6 +69,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     os.chdir(ROOT)
-    with http.server.ThreadingHTTPServer(("", PORT), Handler) as server:
+    with http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler) as server:
         print("Sundargaan preview on http://localhost:%d" % PORT)
         server.serve_forever()

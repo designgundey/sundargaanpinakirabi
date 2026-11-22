@@ -857,3 +857,71 @@ main #grid.has-playing .glass.playing:hover { transform: scale(1.045); opacity: 
 #meet .rail-arrow.prev { left: -26px; }
 #meet .rail-arrow.next { right: -26px; }
 @media (max-width: 860px) { #meet .rail-arrow.prev { left: -10px; } #meet .rail-arrow.next { right: -10px; } }
+
+/* Directory: districts, blocks that open, and the panchayats inside each block */
+.page-head .bn-title { font-size: clamp(17px, 1.8vw, 24px); color: var(--lilac); }
+.dir-stats { margin-top: 0; padding-top: 0; border-top: 0; }
+.district { margin-top: clamp(40px, 5vw, 72px); }
+.district h2 { margin: 8px 0 22px; font-size: clamp(30px, 4.4vw, 60px); font-weight: 600; letter-spacing: -.03em; line-height: 1; text-transform: uppercase; }
+.district h2 small { display: block; margin-top: 10px; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.block-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.glass.block { display: block; padding: 0; border-radius: 22px; overflow: hidden; scroll-margin-top: 120px; }
+.glass.block:hover { transform: none; }
+.glass.block[open] { background: rgba(255, 248, 236, .16); }
+.glass.block.arrived { border-color: var(--orange); }
+.block summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 20px 22px; cursor: pointer; list-style: none; }
+.block summary::-webkit-details-marker { display: none; }
+.block-name { font-size: clamp(22px, 2.3vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.block-name small { margin-left: 10px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.block-meta { grid-column: 1; font-size: 14px; color: var(--muted); }
+.block-open { grid-column: 2; grid-row: 1 / span 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 248, 236, .35); position: relative; transition: transform .3s ease, background .2s, border-color .2s; }
+.block-open::before, .block-open::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--paper); transform: translate(-50%, -50%); }
+.block-open::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s ease; }
+.block[open] .block-open { background: var(--orange); border-color: var(--orange); }
+.block[open] .block-open::before, .block[open] .block-open::after { background: var(--ink); }
+.block[open] .block-open::after { transform: translate(-50%, -50%) rotate(0deg); }
+.gp-list { list-style: none; counter-reset: gp; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; padding: 4px 22px 20px; border-top: 1px solid var(--line); }
+.gp-list li { counter-increment: gp; display: flex; align-items: baseline; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.gp-list li::before { content: counter(gp, decimal-leading-zero); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gp-list a { color: var(--paper); border-bottom: 1px solid var(--orange); }
+.gp-list a:hover { color: var(--orange); }
+.gp-list small { margin-left: 6px; font-size: 12px; color: var(--orange); }
+.block-links { padding: 0 22px 22px; }
+@media (max-width: 860px) { .block-grid, .gp-list { grid-template-columns: 1fr; } }
+
+/* Directory: the title block under the interactive hero */
+.dir-intro { padding: clamp(48px, 7vw, 96px) 0 clamp(28px, 4vw, 48px); scroll-margin-top: 90px; }
+.dir-intro .bn-title { font-size: clamp(17px, 1.8vw, 24px); color: var(--lilac); }
+.dir-intro h1 { margin-top: 8px; font-size: clamp(48px, 11vw, 150px); font-weight: 600; line-height: .95; letter-spacing: -.04em; text-transform: uppercase; }
+.dir-intro .lede { margin-top: 26px; max-width: 60ch; font-size: clamp(17px, 1.6vw, 21px); color: var(--muted); }
+
+/* Home: member login and donate, two glass panels side by side */
+.join.section { border-top: 0; padding-top: 0; scroll-margin-top: 90px; }
+.join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.join-card {
+  display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 3vw, 40px); border-radius: 30px;
+  background: rgba(255, 248, 236, .06); border: 1px solid rgba(255, 248, 236, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 24px 60px rgba(0, 0, 0, .26);
+}
+.join-card h2 { margin: 0; font-size: clamp(30px, 4vw, 54px); line-height: 1; letter-spacing: -.035em; text-transform: uppercase; }
+.join-lede { color: var(--muted); font-size: 16px; max-width: 44ch; }
+.join-lede a, .join-link { color: var(--orange); font-weight: 600; }
+.join-card label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+.join-card input {
+  height: 46px; padding: 0 14px; font: inherit; font-size: 15px; color: var(--paper);
+  background: rgba(255, 248, 236, .07); border: 1px solid var(--line); border-radius: 0;
+}
+.join-card input::placeholder { color: var(--muted); opacity: .7; }
+.join-card input:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.join-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: auto; padding-top: 6px; }
+.join-msg { min-height: 1.5em; font-size: 14px; color: var(--teal); }
+@media (max-width: 760px) { .join-grid { grid-template-columns: 1fr; } }
+.join-or { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.join-or::before, .join-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.join-social { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.join-social .btn { justify-content: center; }
+.join-social .btn:hover { background: rgba(255, 248, 236, .1); }
+.join-step, .join-alt, .join-on { display: flex; flex-direction: column; gap: 14px; }
+.join-step[hidden], .join-alt[hidden], .join-on[hidden], .join-card label[hidden] { display: none; }
+.join-on p { font-size: 18px; }
+.join-on b { color: var(--orange); font-weight: 600; }
