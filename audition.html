@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<title>Audition · Sundargaan</title>
+<meta name="description" content="Folk singers of the Sundarbans: sign in and apply for a Sundargaan audition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header class="page-head art-artists">
+  <nav class="nav" id="nav"></nav>
+  <div class="wrap">
+    <div class="bn bn-title" lang="bn">সুন্দরগানে গান শোনান</div>
+    <h1>Audition</h1>
+    <p class="lede">Are you a folk singer from the Sundarbans? Sign in, tell us about yourself, and send us one song. Our judges listen to every recording.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap audition">
+      <p class="who" id="who" hidden>Signed in as <b id="whoName"></b> · <a href="#" id="signOut">Sign out</a></p>
+
+      <!-- 1. sign in -->
+      <div class="join-card" id="stepSign">
+        <div class="eyebrow">Step 1</div>
+        <h2>Sign in</h2>
+        <p class="join-lede">We use your Google account so you can come back and see how your audition is going.</p>
+        <div class="join-row"><button class="btn" type="button" id="googleBtn">Continue with Google</button></div>
+        <p class="join-msg" id="signMsg" role="status"></p>
+      </div>
+
+      <!-- 2. the application -->
+      <form class="join-card" id="auditionForm" novalidate>
+        <div id="stepForm" hidden>
+          <div class="eyebrow">Step 2</div>
+          <h2>About you</h2>
+          <div class="form-grid">
+            <label>Your name<input name="fullname" autocomplete="name" maxlength="120" required></label>
+            <label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required></label>
+            <label>Block<select name="block" required></select></label>
+            <label>Gram panchayat<select name="panchayat" disabled><option value="">—</option></select></label>
+            <label>Village<input name="village" maxlength="120"></label>
+            <label>Kind of song<select name="genre" required></select></label>
+            <label>Instruments you play<input name="instruments" maxlength="200" placeholder="Dotara, khol, harmonium…"></label>
+            <label>Years of singing<input name="years" type="number" min="0" max="90" inputmode="numeric"></label>
+          </div>
+          <label>Your story <small>(who taught you, where you sing, what your songs are about)</small><textarea name="story" rows="5" maxlength="2000"></textarea></label>
+
+          <div class="eyebrow" style="margin-top:12px">Step 3</div>
+          <h2>One song</h2>
+          <p class="join-lede">Record one song on your phone. Send the file (audio or video, under 25 MB), or paste a YouTube or Google Drive link.</p>
+          <div class="form-grid">
+            <label>Recording file<input name="sample" type="file" accept="audio/*,video/*"></label>
+            <label>Or a link<input name="link" type="url" inputmode="url" placeholder="https://"></label>
+          </div>
+          <label class="tick"><input type="checkbox" name="consent"> I sang this song myself, and Sundargaan may share it with its judges.</label>
+          <div class="join-row"><button class="btn" type="submit" id="sendBtn">Send my audition</button></div>
+          <p class="join-msg" id="formMsg" role="status"></p>
+        </div>
+      </form>
+
+      <!-- 3. sent: the artist sees the status here when they come back -->
+      <div class="join-card" id="stepDone" hidden>
+        <div class="eyebrow">Your audition</div>
+        <h2 id="doneStatus">Received</h2>
+        <p class="join-lede" id="doneText"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<script src="js/site.js"></script>
+<script src="js/members.js"></script>
+<script src="js/auditions.js"></script>
+<script>
+SGAudition();
+</script>
+</body>
+</html>

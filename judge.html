@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<title>Judges · Sundargaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- For Sundargaan's judges only. Not in the menu or search. Who is a judge is set in the database (public.judges). -->
+<header class="page-head art-listen">
+  <nav class="nav" id="nav"></nav>
+  <div class="wrap">
+    <div class="bn bn-title" lang="bn">বিচারক</div>
+    <h1>Judges</h1>
+    <p class="lede">Listen to each audition, give it a score out of ten, and shortlist the voices Sundargaan should record.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap audition">
+      <p class="who" id="who" hidden>Signed in as <b id="whoName"></b> · <a href="#" id="signOut">Sign out</a></p>
+
+      <div class="join-card" id="stepSign">
+        <h2>Judge sign-in</h2>
+        <p class="join-lede">Sign in with the Google account Sundargaan added as a judge.</p>
+        <div class="join-row"><button class="btn" type="button" id="googleBtn">Continue with Google</button></div>
+        <p class="join-msg" id="signMsg" role="status"></p>
+      </div>
+
+      <div class="join-card" id="notJudge" hidden>
+        <h2>Not a judge account</h2>
+        <p class="join-lede">This account is not on the judges' list. If you are a judge, ask the Sundargaan team to add this email, then sign in again.</p>
+      </div>
+
+      <div id="stepJudge" hidden>
+        <div class="chips" id="judgeFilter">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="submitted" aria-pressed="false">Received</button>
+          <button type="button" class="chip" data-filter="shortlisted" aria-pressed="false">Shortlisted</button>
+          <button type="button" class="chip" data-filter="selected" aria-pressed="false">Selected</button>
+          <button type="button" class="chip" data-filter="declined" aria-pressed="false">Not this time</button>
+        </div>
+        <p class="count" id="judgeCount"></p>
+        <div class="judge-list" id="judgeList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<script src="js/site.js"></script>
+<script src="js/members.js"></script>
+<script src="js/auditions.js"></script>
+<script>
+SGJudge();
+</script>
+</body>
+</html>

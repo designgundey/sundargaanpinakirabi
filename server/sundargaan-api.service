@@ -1,0 +1,18 @@
+[Unit]
+Description=Sundargaan API (sign-in, auditions, judging)
+After=network.target
+
+[Service]
+User=sundargaan
+WorkingDirectory=/opt/sundargaan
+EnvironmentFile=/etc/sundargaan/api.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/sundargaan/server.js
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/sundargaan
+
+[Install]
+WantedBy=multi-user.target

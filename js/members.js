@@ -1,50 +1,69 @@
 /* Members and donations on the home page (#join). index.html calls SGMembers() on every arrival.
 
-   SET-UP: fill in CONFIG below. While a value is empty, that part shows an "opens soon" message
-   and nothing is sent anywhere.
+   Sign-in runs on Sundargaan's own server (server/ in this folder, deployed to the VPS).
+   CONFIG.apiUrl is that server's address. While it is empty, sign-in shows an "opens soon" message
+   and nothing is sent anywhere. On this computer it points at the local test server (node server/server.js).
 
-   Member accounts use Supabase (supabase.com), which covers all three ways in:
-     - email and password
-     - Google: Supabase dashboard → Authentication → Providers → Google (needs a Google Cloud OAuth client)
-     - WhatsApp: Authentication → Providers → Phone, with Twilio and the WhatsApp channel switched on
-   Add the site's address under Authentication → URL Configuration → Redirect URLs.
-   supabaseKey is the project's public "anon" key, which is safe to publish; never put the service key here.
+   Google is the way in for now. Email and WhatsApp sign-in stay as "opens soon" until a mail and
+   WhatsApp sender are chosen.
 
    Donations: a UPI ID opens the payer's UPI app on phones; a payment page link (Razorpay, Instamojo…)
    is used on computers, or everywhere when there is no UPI ID. The amount is passed to both. */
 (function () {
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var CONFIG = {
-    supabaseUrl: '',          // e.g. https://abcdefgh.supabase.co
-    supabaseKey: '',          // the public anon key
-    upiId: '',                // e.g. sundargaan@okaxis
+    apiUrl: local ? 'http://localhost:8787' : '',   // live: e.g. https://api.sundargaan.in, once the VPS is set up
+    upiId: '',                                      // e.g. sundargaan@okaxis
     upiName: 'Sundargaan',
-    donateLink: ''            // e.g. https://rzp.io/l/sundargaan
+    donateLink: ''                                  // e.g. https://rzp.io/l/sundargaan
   };
-  var LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
-  var client, loading;
 
-  function db() {                                   // the Supabase client, loaded only when needed
-    if (client) return Promise.resolve(client);
-    if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) return Promise.reject(new Error('off'));
-    loading = loading || new Promise(function (ok, fail) {
-      var s = document.createElement('script');
-      s.src = LIB; s.onload = ok; s.onerror = fail;
-      document.head.appendChild(s);
-    }).then(function () {
-      client = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, { auth: { flowType: 'pkce' } });
-      return client;
-    });
-    return loading;
+  // Calls to the Sundargaan server. Rejects with a readable message.
+  function api(path, opts) {
+    opts = opts || {};
+    if (!CONFIG.apiUrl) return Promise.reject(new Error('off'));
+    var headers = {};
+    if (opts.json) headers['Content-Type'] = 'application/json';
+    if (opts.type) headers['Content-Type'] = opts.type;
+    return fetch(CONFIG.apiUrl + path, {
+      method: opts.method || 'GET', credentials: 'include', headers: headers,
+      body: opts.json ? JSON.stringify(opts.json) : opts.body
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+        return d;
+      });
+    }, function () { throw new Error('Could not reach Sundargaan. Please check your internet and try again.'); });
   }
+
+  // Shared with the audition and judge pages (js/auditions.js)
+  window.SGAuth = {
+    on: function () { return !!CONFIG.apiUrl; },
+    api: api,
+    url: function (path) { return CONFIG.apiUrl + path; },
+    me: function () { return api('/me'); },               // { user: {name, email, picture} | null, judge }
+    google: function () {                                 // leaves the page; Google sends the person back here
+      if (!CONFIG.apiUrl) return false;
+      location.href = CONFIG.apiUrl + '/auth/google?next=' + encodeURIComponent(location.href.split('#')[0]);
+      return true;
+    },
+    logout: function () { return api('/auth/logout', { method: 'POST' }); },
+    // What Google sign-in left in the address: a message to show, or ''
+    result: function () {
+      var h = location.hash, t = h === '#signin-failed' ? 'Google sign-in did not finish. Please try again.'
+        : h === '#signin-off' ? 'Google sign-in opens soon. Nothing has been sent or saved.' : '';
+      if (t) history.replaceState(null, '', location.pathname + location.search);
+      return t;
+    }
+  };
 
   window.SGMembers = function () {
     var $ = function (id) { return document.getElementById(id); };
     var form = $('loginForm');
     if (!form) return;
-    var msg = $('loginMsg'), mode = 'login', phone = '';
+    var msg = $('loginMsg'), mode = 'login';
     function say(el, t) { el.textContent = t || ''; }
-    function soon(what) { say(msg, what + ' opens soon. Nothing has been sent or saved.'); }
-    function oops(e) { say(msg, (e && e.message) || 'Something went wrong. Please try again.'); }
+    function soon(what) { say(msg, what + ' opens soon. Nothing has been sent or saved. You can use Google for now.'); }
     function step(id) {
       ['stepEmail', 'stepPhone'].forEach(function (s) { $(s).hidden = s !== id; });
       $('joinAlt').hidden = id !== 'stepEmail';
@@ -58,21 +77,13 @@
       $('memberOn').hidden = !on;
       $('stepEmail').hidden = on; $('stepPhone').hidden = true; $('joinAlt').hidden = on;
       $('loginTitle').textContent = on ? 'Welcome back' : (mode === 'signup' ? 'Become a member' : 'Member login');
-      if (on) {
-        var m = user.user_metadata || {};
-        $('memberName').textContent = m.full_name || m.name || user.email || user.phone || 'member';
-        say(msg);
-      }
+      if (on) { $('memberName').textContent = user.name || user.email || 'member'; say(msg); }
     }
-    db().then(function (c) {
-      c.auth.getSession().then(function (r) { show(r.data.session && r.data.session.user); });
-      var sub = c.auth.onAuthStateChange(function (_, s) {
-        if (!form.isConnected) { sub.data.subscription.unsubscribe(); return; }
-        show(s && s.user);
-      });
-    }, function () {});
+    var back = SGAuth.result();
+    if (back) { say(msg, back); $('join').scrollIntoView(); }
+    SGAuth.me().then(function (r) { show(r.user); }, function () {});
 
-    // ---- email and password
+    // ---- email and password (not yet)
     $('joinNew').addEventListener('click', function (e) {
       e.preventDefault();
       mode = mode === 'login' ? 'signup' : 'login';
@@ -85,63 +96,21 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if ($('stepEmail').hidden) return;
-      var email = form.email.value.trim(), pass = form.password.value;
-      if (!form.email.validity.valid || !email) return say(msg, 'Please enter your email.');
-      if (pass.length < 8) return say(msg, 'The password needs at least 8 characters.');
-      db().then(function (c) {
-        say(msg, mode === 'signup' ? 'Creating your account…' : 'Logging in…');
-        var go = mode === 'signup'
-          ? c.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + location.pathname } })
-          : c.auth.signInWithPassword({ email: email, password: pass });
-        return go.then(function (r) {
-          if (r.error) return oops(r.error);
-          form.password.value = '';
-          if (mode === 'signup' && !r.data.session) say(msg, 'Almost there: open the link we sent to ' + email + '.');
-        });
-      }, function () { form.password.value = ''; soon('Member login'); }).catch(oops);
+      form.password.value = '';
+      soon('Email login');
     });
 
-    // ---- Google and WhatsApp
+    // ---- Google, and WhatsApp (not yet)
     form.querySelectorAll('[data-via]').forEach(function (b) {
       b.addEventListener('click', function () {
         if (b.dataset.via === 'WhatsApp') { step('stepPhone'); form.phone.focus(); return; }
-        db().then(function (c) {
-          say(msg, 'Opening Google…');
-          return c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } })
-            .then(function (r) { if (r.error) oops(r.error); });
-        }, function () { soon('Google sign-in'); }).catch(oops);
+        if (SGAuth.google()) say(msg, 'Opening Google…'); else soon('Google sign-in');
       });
     });
-    $('backEmail').addEventListener('click', function (e) {
-      e.preventDefault(); phone = ''; $('codeRow').hidden = true; $('phoneBtn').textContent = 'Send code'; step('stepEmail');
-    });
-    $('phoneBtn').addEventListener('click', function () {
-      if (!phone) {                                   // first press: send the code
-        var n = form.phone.value.replace(/[\s()-]/g, '');
-        if (/^\d{10}$/.test(n)) n = '+91' + n;        // a plain Indian mobile number
-        if (!/^\+\d{10,15}$/.test(n)) return say(msg, 'Please enter your WhatsApp number with the country code, like +91 98765 43210.');
-        db().then(function (c) {
-          say(msg, 'Sending a code to your WhatsApp…');
-          return c.auth.signInWithOtp({ phone: n, options: { channel: 'whatsapp' } }).then(function (r) {
-            if (r.error) return oops(r.error);
-            phone = n; $('codeRow').hidden = false; $('phoneBtn').textContent = 'Verify';
-            form.code.focus(); say(msg, 'Code sent to ' + n + ' on WhatsApp.');
-          });
-        }, function () { soon('WhatsApp sign-in'); }).catch(oops);
-        return;
-      }
-      var code = form.code.value.trim();               // second press: check the code
-      if (!/^\d{6}$/.test(code)) return say(msg, 'Please enter the 6-digit code.');
-      db().then(function (c) {
-        say(msg, 'Checking…');
-        return c.auth.verifyOtp({ phone: phone, token: code, type: 'sms' }).then(function (r) {
-          if (r.error) return oops(r.error);
-          form.code.value = ''; phone = ''; $('codeRow').hidden = true; $('phoneBtn').textContent = 'Send code';
-        });
-      }).catch(oops);
-    });
+    $('backEmail').addEventListener('click', function (e) { e.preventDefault(); step('stepEmail'); });
+    $('phoneBtn').addEventListener('click', function () { soon('WhatsApp sign-in'); });
     $('logout').addEventListener('click', function () {
-      db().then(function (c) { return c.auth.signOut(); }).then(function () { show(null); step('stepEmail'); }, oops);
+      SGAuth.logout().then(function () { show(null); step('stepEmail'); }, function (e) { say(msg, e.message); });
     });
 
     // ---- donations

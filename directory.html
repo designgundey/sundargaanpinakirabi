@@ -39,6 +39,7 @@
       <dl class="foot-stats dir-stats" id="stats"></dl>
       <div class="tools" style="margin-top:34px">
         <input id="q" type="search" placeholder="Search a block or a panchayat" aria-label="Search the directory">
+        <button class="btn ghost" type="button" id="surprise">Take me to a block</button>
       </div>
       <p class="count" id="count">Loading the directory…</p>
       <div id="districts"></div>
@@ -94,7 +95,10 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
           var rec = b.panchayats.reduce(function (n, p) { return n + (records[p] || 0); }, 0);
           return '<details class="glass block" id="' + slug(b.block) + '"' + (term ? ' open' : '') + '>' +
             '<summary>' +
-              '<span class="block-name">' + esc(b.block) + '<small>Block</small></span>' +
+              '<span class="block-no">' + String(blocks.indexOf(b) + 1).padStart(2, '0') + '</span>' +
+              '<span class="block-name">' + esc(b.block) + (artists[b.block] ? '<small class="has">Artists here</small>' : '<small>Block</small>') + '</span>' +
+              (b.note ? '<span class="block-note">' + esc(b.note) + '</span>' : '') +
+              '<span class="block-dots" aria-hidden="true">' + b.panchayats.map(function () { return '<i></i>'; }).join('') + '</span>' +
               '<span class="block-meta">' + b.panchayats.length + ' panchayats' +
                 (artists[b.block] ? ' · ' + artists[b.block] + ' artists' : '') +
                 (rec ? ' · ' + rec + ' archive records' : '') + '</span>' +
@@ -104,7 +108,10 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
               var n = records[p];
               return '<li>' + (n ? '<a href="archive.html?q=' + encodeURIComponent(p === 'Durgamandop' ? 'Durgamandap' : p) + '">' + esc(p) + ' <small>' + n + ' records</small></a>' : esc(p)) + '</li>';
             }).join('') + '</ol>' +
-            (artists[b.block] ? '<p class="block-links"><a class="btn ghost" href="artists.html">Meet the ' + artists[b.block] + ' artists of ' + esc(b.block) + ' →</a></p>' : '') +
+            '<p class="block-links">' +
+              (artists[b.block] ? '<a class="btn" href="artists.html">Meet the ' + artists[b.block] + ' artists of ' + esc(b.block) + ' →</a>' : '<span class="block-empty">No artists from ' + esc(b.block) + ' yet.</span>') +
+              '<a class="btn ghost" href="audition.html?block=' + encodeURIComponent(b.block) + '">Sing from ' + esc(b.block) + '? Apply for an audition</a>' +
+            '</p>' +
             '</details>';
         }).join('');
         if (!cards) return '';
@@ -122,6 +129,12 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
       if (el && el.tagName === 'DETAILS') { el.open = true; el.classList.add('arrived'); el.scrollIntoView({ block: 'center' }); }
     }
     q.addEventListener('input', draw);
+    $('surprise').addEventListener('click', function () {        // opens a random block
+      q.value = ''; draw();
+      var all = box.querySelectorAll('details.block'), el = all[Math.floor(Math.random() * all.length)];
+      box.querySelectorAll('.arrived').forEach(function (x) { x.classList.remove('arrived'); });
+      el.open = true; el.classList.add('arrived'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
     addEventListener('hashchange', function () { if (box.isConnected) openFromHash(); });
     draw(); openFromHash();
   }).catch(function () { count.textContent = 'Could not load the directory. Please refresh.'; });

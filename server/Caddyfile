@@ -1,0 +1,7 @@
+# /etc/caddy/Caddyfile — Caddy gets and renews the HTTPS certificate by itself.
+api.sundargaan.in {
+	request_body {
+		max_size 26MB
+	}
+	reverse_proxy 127.0.0.1:8787
+}

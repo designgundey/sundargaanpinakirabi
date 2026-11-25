@@ -11,6 +11,24 @@
     arrow: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     eq: '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>'
   };
+  /* Where to follow and listen. Paste each page's address; an empty one shows as "soon" and is not a link. */
+  var SOCIAL = [
+    ['Instagram', 'https://www.instagram.com/sundargaan2025/'],
+    ['YouTube', ''],
+    ['Facebook', ''],
+    ['Spotify', ''],
+    ['Apple Music', ''],
+    ['YouTube Music', ''],
+    ['JioSaavn', ''],
+    ['Amazon Music', '']
+  ];
+  function socialLinks(cls) {
+    return SOCIAL.map(function (x) {
+      return x[1] ? '<a class="' + cls + '" href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>'
+                  : '<span class="' + cls + ' soon" title="Coming soon">' + x[0] + ' <small>soon</small></span>';
+    }).join('');
+  }
+
   var MENU = [
     ['about.html', 'About', 'সুন্দরগান'],
     ['artists.html', 'Artists', 'সুন্দরগানের শিল্পী'],
@@ -108,12 +126,13 @@
     // Search covers the whole site: pages, singers, songs and the archive
     var PAGES = [
       ['index.html', 'Home', 'Sundargaan songs of the Sundarbans mangroves rivers tide'],
-      ['about.html', 'About', 'who we are living archive cultural platform team people partners Pinaki Roy Eco Logical Foundation ELF Rabiul Islam Studio 1947 Iman Chakraborty Palash Mondal Sundarbaan Unayan Bhavan Abir Chakroborty mission সুন্দরগান'],
+      ['about.html', 'About', 'who we are living archive cultural platform team people partners Pinaki Roy Eco Logical Foundation ELF Rabiul Islam Studio 1947 Iman Chakraborty Palash Mondal Sundarbaan Unayan Bhavan Abir Chakroborty mission Embee partners supporters hosted managed team সুন্দরগান'],
       ['artists.html', 'Artists', 'singers musicians folk artists bhatiyali baul lokgeet palagaan voices সুন্দরগানের শিল্পী'],
       ['archive.html', 'Archive', 'art forms artefacts instruments dhol khanjani dotara villages records documentation আখড়া'],
-      ['impact.html', 'U & Impact', 'money funds donate support contribution transparency 60% artist support community culture Chorcha Kendra music festival Gurukul Academy insurance health streaming YouTube booking আমার গান আপনার গান'],
+      ['impact.html', 'U & Impact', 'money funds donate support contribution transparency CSR corporate social responsibility emergency fund learning space panchayat festival artist retreat dotara voting awards pin code donor circle membership rates at cost overheads 60% artist support community culture Chorcha Kendra music festival Gurukul Academy insurance health streaming YouTube booking আমার গান আপনার গান'],
       ['listen.html', 'Listen', 'songs music play player all songs গান শুনুন'],
-      ['directory.html', 'Directory', 'blocks panchayats gram panchayat GP districts North South 24 Parganas villages places map']
+      ['directory.html', 'Directory', 'blocks panchayats gram panchayat GP districts North South 24 Parganas villages places map'],
+      ['audition.html', 'Audition', 'apply audition join new artist singer sign up register Google judges selection গান শোনান']
     ];
     var archiveP = null;
     function archive() {
@@ -215,12 +234,7 @@
           '<a href="archive.html?cat=Artists">Artists</a>' +
           '<a href="archive.html?cat=Artefacts">Artefacts</a>' +
         '</div>' +
-        '<div class="foot-col"><h4>Made with</h4>' +
-          '<a href="about.html">Eco Logical Foundation</a>' +
-          '<a href="about.html">Sundarbaan Unayan Bhavan</a>' +
-          '<a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a>' +
-          '<a href="https://www.instagram.com/sundargaan2025/" target="_blank" rel="noopener">Instagram</a>' +
-        '</div>' +
+        '<div class="foot-col"><h4>Join us</h4>' + socialLinks('') + '</div>' +
       '</div>' +
       '<dl class="foot-stats">' +
         '<div><dt>38</dt><dd>singers</dd></div>' +
@@ -229,6 +243,11 @@
         '<div><dt>10</dt><dd>villages documented</dd></div>' +
         '<div><dt>60%</dt><dd>of funds go to artists</dd></div>' +
       '</dl>' +
+      '<div class="foot-credits">' +
+        '<span>Hosted by <a href="about.html#team">Eco Logical Foundation (ELF)</a></span>' +
+        '<span>Managed by <a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a></span>' +
+        '<span>Partnered and supported by <a href="about.html#partners">Embee and others</a></span>' +
+      '</div>' +
       '<a class="foot-word bn" lang="bn" href="index.html" aria-label="Sundargaan home">সুন্দরগান</a>' +
       '<div class="foot-base">' +
         '<span>© 2026 Sundargaan. All rights reserved.</span>' +
@@ -731,6 +750,6 @@
     know($('know').dataset.first);
   }
 
-  window.SG = { load: load, people: people, row: row, card: card, label: label, photo: photo, esc: esc, icons: ICON, paint: paint,
+  window.SG = { social: socialLinks, load: load, people: people, row: row, card: card, label: label, photo: photo, esc: esc, icons: ICON, paint: paint,
     on: function (fn) { listeners.push(fn); } };
 })();

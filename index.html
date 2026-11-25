@@ -32,6 +32,20 @@
     </div>
   </section>
 
+  <!-- Philosophy and art: kept short on purpose -->
+  <section class="section ethos" id="ethos">
+    <div class="wrap">
+      <div class="eyebrow">Our philosophy</div>
+      <h2 class="ethos-title">The song belongs to the people who sing it.</h2>
+      <div class="ethos-grid">
+        <div><b>Art</b><p>Bhatiyali, Baul, Lokgeet, Palagaan: the songs of the tide, the boat and the field, sung as they have always been sung.</p></div>
+        <div><b>Livelihood</b><p>A song should feed the singer. Most of what Sundargaan earns goes straight to the artists.</p></div>
+        <div><b>Community</b><p>Villages choose, learn and celebrate together, in their own panchayats.</p></div>
+        <div><b>At cost</b><p>We run at cost and show every rupee. No profit is taken from the music.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="voices" id="voices">
     <div class="wrap">
       <div class="eyebrow" style="margin-bottom:24px">Voices of the delta</div>
@@ -96,13 +110,22 @@
     </div>
   </section>
 
+  <!-- Join: where to follow and listen (the list lives in js/site.js, SOCIAL) -->
+  <section class="section join-strip" id="follow">
+    <div class="wrap">
+      <div class="eyebrow">Join us</div>
+      <h2>Follow and listen everywhere</h2>
+      <div class="join-social-row" id="socialRow"></div>
+    </div>
+  </section>
+
   <!-- Members and donations. The services they use are set at the top of js/members.js. -->
   <section class="section join" id="join">
     <div class="wrap join-grid">
       <form class="join-card" id="loginForm" novalidate>
         <div class="eyebrow">Members</div>
         <h2 id="loginTitle">Member login</h2>
-        <p class="join-lede">Members follow the artists they support, and hear new recordings first.</p>
+        <p class="join-lede">Members follow the artists they support, and hear new recordings first. Are you a singer? <a href="audition.html">Apply for an audition →</a></p>
 
         <!-- signed in -->
         <div class="join-on" id="memberOn" hidden>
@@ -272,6 +295,7 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
   });
 })();
 
+document.getElementById('socialRow').innerHTML = SG.social('chip');
 SGMembers();   // member login (email, Google, WhatsApp) and donations: js/members.js
 </script>
 </body>
