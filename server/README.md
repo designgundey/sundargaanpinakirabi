@@ -98,3 +98,6 @@ GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… JUDGES=you@gmail.com node server/s
 ```
 
 Then open http://localhost:8083. On localhost, the site talks to `http://localhost:8787` automatically.
+
+nano /etc/sundargaan/api.env
+systemctl restart sundargaan-api
