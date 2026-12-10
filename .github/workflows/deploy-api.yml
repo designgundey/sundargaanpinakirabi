@@ -41,10 +41,15 @@ jobs:
           KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
           install -d -m 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+          if ! ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null 2>&1; then
+            echo "::error::VPS_SSH_KEY is not a valid unencrypted OpenSSH private key. Re-copy the contents of the local sgdeploy file, not sgdeploy.pub or known_hosts."
+            exit 1
+          fi
+          echo "✅ SSH deploy key and trusted-host configuration are valid."
       - name: Upload release
         env:
           HOST: ${{ secrets.VPS_HOST }}
