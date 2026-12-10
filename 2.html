@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-<title>Sundargaan · সুন্দরগান (brown theme)</title>
+<title>Sundargaan · সুন্দরগান (option 2)</title>
 <meta name="description" content="Sundargaan: songs and stories from the tidal mangroves of the Sundarbans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,10 +12,14 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
-<!-- The home page in the brown (footer-colour) theme, at /2. Make it from index.html: copy, then add data-default-theme="clay" to <html>. -->
+<!-- /2: made from index.html by tools/make_home2.py. Do not edit by hand. -->
 <body>
 
-<header class="page-head home-hero">
+<header class="page-head home-hero hero-center">
+  <!-- Moving water behind the hero: black and white, 20% (still image for reduced motion) -->
+  <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="media/hero-water.jpg" aria-hidden="true" tabindex="-1">
+    <source src="media/hero-water.mp4" type="video/mp4">
+  </video>
   <nav class="nav" id="nav"></nav>
   <div class="wrap home-grid">
     <div class="home-text">
@@ -159,7 +163,7 @@
             <img src="img/team/palash-mondal.jpg" alt="Palash Mondal" loading="lazy">
             <img src="img/team/pinaki.webp" alt="Pinaki Roy" loading="lazy">
             <img src="img/team/rabi.webp" alt="Rabiul Islam" loading="lazy">
-            <img src="img/team/soumic.webp" alt="Soumic" loading="lazy">
+            <img src="img/team/soumic.webp" alt="Soumic Sarkar" loading="lazy">
             <img src="img/team/rahul.webp" alt="Rahul" loading="lazy">
             <img src="img/team/dipanjan.webp" alt="Dipanjan" loading="lazy">
           </div>
@@ -185,6 +189,12 @@
 <script src="js/site.js"></script>
 <script src="js/members.js"></script>
 <script>
+/* Hero water: stays still for visitors who prefer reduced motion */
+(function () {
+  var v = document.querySelector('.hero-bg');
+  if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();
+
 /* Watch: the music stops while the film plays */
 (function () {
   var v = document.querySelector('#watch video');
@@ -226,7 +236,7 @@
 (function () {
   var VIDEOS = [
     { file: 'media/bishnupada-sarkar.mp4', title: 'Bishnupada Sarkar', artist: 'A film from Kalitala' },   // shows his portrait; plays the film in the tile
-    { id: '', title: '', artist: '' }
+    { file: 'media/atiyar-gazi.mp4', title: 'Atiyar Gazi', artist: 'A film from Kanchanpur' }   // shows his portrait; plays the film in the tile
   ];
   var box = document.getElementById('tiles');
   var e = SG.esc;
@@ -250,7 +260,7 @@
   }
   SG.load().then(function (songs) {
     // The same tiles on every visit: the first song by each of these artists (two songs, then two video photos)
-    var FEATURED = ['Atiyar Gazi', 'Sabita Baidya', 'Bishnupada Sarkar', 'Aparna Sarkar Baidya'];   // songs: Atiyar, Sabita · videos: Bishnupada, Aparna
+    var FEATURED = ['Aparna Sarkar Baidya', 'Sabita Baidya', 'Bishnupada Sarkar', 'Atiyar Gazi'];   // songs: Aparna, Sabita · videos: Bishnupada, Atiyar
     var seen = {}, picks = [];
     FEATURED.concat(songs.map(function (s) { return s.artist; })).forEach(function (name) {
       if (seen[name]) return;

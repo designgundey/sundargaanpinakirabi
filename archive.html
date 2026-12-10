@@ -30,6 +30,7 @@
       <div class="bn bn-title" lang="bn">আখড়া</div>
       <h1>Artist Directory</h1>
       <p class="lede">The Sundarbans block by block, and the artists, art forms and artefacts documented in each village.</p>
+      <p class="search-note" id="searchNote" hidden>Results for <b></b> in the blocks and records below. <a href="archive.html">Show everything →</a></p>
     </div>
   </section>
 
@@ -220,6 +221,27 @@
 <script>
 SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/hero.js)
 
+/* Arriving from a search (archive.html?q=…): a line saying what was searched, with a way back to everything,
+   and the page moves to the results instead of opening at the top of the hero. */
+window.SGSearchLanded = function () {
+  var term = new URLSearchParams(location.search).get('q') || new URLSearchParams(location.search).get('cat') || '';
+  var box = document.getElementById('searchNote');
+  if (box && term) { box.hidden = false; box.querySelector('b').textContent = '“' + term + '”'; }
+  if (!location.hash) {
+    var to = document.getElementById('dir');
+    if (to) setTimeout(function () { to.scrollIntoView({ behavior: 'smooth' }); }, 150);
+  }
+};
+
+/* Round thumbnails for the Directory: a real photo when there is one, otherwise a simple person outline
+   whose colour is picked from the name, so the list does not look like one repeated picture. */
+window.SGAvatar = function (name, img, cls) {
+  if (img) return '<span class="av ' + (cls || '') + '"><img loading="lazy" src="' + SG.esc(img) + '" alt=""></span>';
+  var h = 0; String(name || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
+  return '<span class="av av-' + (h % 6) + ' ' + (cls || '') + '" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="7" fill="currentColor"/>' +
+    '<path d="M6.5 36c1.6-8 7-12.5 13.5-12.5S31.9 28 33.5 36z" fill="currentColor"/></svg></span>';
+};
+
 /* Directory map: the 19 blocks as numbered pins; pressing one opens that block in the list beside it */
 (function () {
   var stage = document.getElementById('dirMap'); if (!stage) return;
@@ -267,19 +289,31 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
   ]).then(function (r) {
     var blocks = r[0], records = {}, artists = {};
     r[1].forEach(function (x) { var p = ALIAS[x.l] || x.l; records[p] = (records[p] || 0) + 1; });
-    r[2].forEach(function (a) { artists[a.block] = (artists[a.block] || 0) + 1; });
+    var face = {};
+    r[2].forEach(function (a) { artists[a.block] = (artists[a.block] || 0) + 1; if (!face[a.block] && a.image) face[a.block] = SG.photo(a.image, 160, 160); });
 
     var districts = [];
     blocks.forEach(function (b) { if (districts.indexOf(b.district) < 0) districts.push(b.district); });
     var total = blocks.reduce(function (n, b) { return n + b.panchayats.length; }, 0);
 
+    // The key numbers, each in its own card with an icon
+    var ICO = {
+      map: 'M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20',
+      grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+      home: 'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5',
+      pin: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'
+    };
+    function stat(icon, n, label) {
+      return '<div class="dstat"><span class="dstat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="' + ICO[icon] +
+        '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>' + n + '</dt><dd>' + label + '</dd></div>';
+    }
     $('stats').innerHTML =
-      '<div><dt>' + districts.length + '</dt><dd>districts</dd></div>' +
-      '<div><dt>' + blocks.length + '</dt><dd>blocks</dd></div>' +
-      '<div><dt>' + total + '</dt><dd>gram panchayats</dd></div>' +
+      stat('map', districts.length, 'districts') +
+      stat('grid', blocks.length, 'blocks') +
+      stat('home', total, 'gram panchayats') +
       districts.map(function (d) {
         var mine = blocks.filter(function (b) { return b.district === d; });
-        return '<div><dt>' + mine.reduce(function (n, b) { return n + b.panchayats.length; }, 0) + '</dt><dd>panchayats in ' + esc(d) + ', across ' + mine.length + ' blocks</dd></div>';
+        return stat('pin', mine.reduce(function (n, b) { return n + b.panchayats.length; }, 0), 'panchayats in ' + esc(d) + ', across ' + mine.length + ' blocks');
       }).join('');
 
     function draw() {
@@ -293,7 +327,7 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
           var rec = b.panchayats.reduce(function (n, p) { return n + (records[p] || 0); }, 0);
           return '<details class="glass block" id="' + slug(b.block) + '"' + (term ? ' open' : '') + '>' +
             '<summary>' +
-              '<span class="block-no">' + String(blocks.indexOf(b) + 1).padStart(2, '0') + '</span>' +
+              SGAvatar(b.block, face[b.block], 'block-av') +
               '<span class="block-name">' + esc(b.block) + (artists[b.block] ? '<small class="has">Artists here</small>' : '<small>Block</small>') + '</span>' +
               (b.note ? '<span class="block-note">' + esc(b.note) + '</span>' : '') +
               '<span class="block-dots" aria-hidden="true">' + b.panchayats.map(function () { return '<i></i>'; }).join('') + '</span>' +
@@ -327,6 +361,11 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
       if (el && el.tagName === 'DETAILS') { el.open = true; el.classList.add('arrived'); el.scrollIntoView({ block: 'center' }); }
     }
     q.addEventListener('input', draw);
+    var asked = new URLSearchParams(location.search).get('q') || '';
+    if (asked && !location.hash) {                                    // the site search: filter the blocks too, if the word is a block or panchayat
+      var hit = blocks.some(function (b) { return b.block.toLowerCase().indexOf(asked.toLowerCase()) > -1 || b.panchayats.some(function (p) { return p.toLowerCase().indexOf(asked.toLowerCase()) > -1; }); });
+      if (hit) q.value = asked;
+    }
     $('surprise').addEventListener('click', function () {        // opens a random block
       q.value = ''; draw();
       var all = box.querySelectorAll('details.block'), el = all[Math.floor(Math.random() * all.length)];
@@ -339,7 +378,17 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
 })();
 
 (function () {
-  var STEP = 40, items = [], cat = '', limit = STEP;
+  var STEP = 40, items = [], cat = '', limit = STEP, faces = {}, blockOf = {};
+  var ALIAS = { 'Durgamandap': 'Durgamandop' };           // records spell this panchayat differently
+  fetch('data/blocks.json').then(function (r) { return r.json(); }).then(function (b) {
+    b.forEach(function (x) { blockOf[x.block] = x.block; x.panchayats.forEach(function (p) { blockOf[p] = x.block; }); });
+    if (items.length) draw();
+  });
+  function block(place) { return blockOf[ALIAS[place] || place] || ''; }
+  SG.people().then(function (list) {                       // photos of artists, matched to records by name
+    list.forEach(function (a) { if (a.image) faces[a.name.toLowerCase()] = SG.photo(a.image, 120, 120); });
+    if (items.length) draw();
+  });
   var rows = document.getElementById('rows'), chips = document.getElementById('chips'), count = document.getElementById('count');
   var q = document.getElementById('q'), loc = document.getElementById('loc'), more = document.getElementById('more');
 
@@ -349,13 +398,14 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
     var term = q.value.trim().toLowerCase(), place = loc.value;
     var list = items.filter(function (x) {
       return (!cat || x.c === cat) && (!place || x.l === place) &&
-        (!term || (x.t + ' ' + x.s + ' ' + x.l).toLowerCase().indexOf(term) > -1);
+        (!term || (x.t + ' ' + x.s + ' ' + x.l + ' ' + block(x.l)).toLowerCase().indexOf(term) > -1);   // a block name finds its villages too
     });
     rows.innerHTML = list.slice(0, limit).map(function (x) {
-      return '<li><b>' + esc(x.t) + '</b><span class="sub">' + esc(x.s) + '</span><span class="loc">' + esc(x.l) + '</span><span class="cat">' + esc(x.c) + '</span></li>';
+      return '<li>' + SGAvatar(x.t, faces[x.t.toLowerCase()], 'row-av') + '<b>' + esc(x.t) + '</b><span class="sub">' + esc(x.s) + '</span><span class="loc">' + esc(x.l) + (block(x.l) && block(x.l) !== x.l ? ' <small>· ' + esc(block(x.l)) + '</small>' : '') + '</span><span class="cat">' + esc(x.c) + '</span></li>';
     }).join('');
-    count.textContent = list.length + (list.length === 1 ? ' entry' : ' entries') +
-      (list.length > limit ? ' · showing ' + limit : '');
+    count.textContent = (list.length + (list.length === 1 ? ' entry' : ' entries') + (term ? ' for “' + q.value.trim() + '”' : '') +
+      (list.length > limit ? ' · showing ' + limit : ''));
+    if (!list.length) rows.innerHTML = '<li class="rows-empty">No records match “' + esc(q.value.trim()) + '”. Try a village, a block or an art form, or <button type="button" class="link-btn" data-clear>show all records</button>.</li>';
     more.hidden = list.length <= limit;
     chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.cat === cat); });
   }
@@ -365,6 +415,7 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
   loc.addEventListener('change', reset);
   chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) { cat = c.dataset.cat; reset(); } });
   more.addEventListener('click', function () { limit += STEP; draw(); });
+  rows.addEventListener('click', function (e) { if (e.target.closest('[data-clear]')) { q.value = ''; cat = ''; loc.value = ''; reset(); } });
 
   fetch('data/archive-public.json').then(function (r) { return r.json(); }).then(function (data) {
     items = data;
@@ -381,6 +432,7 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
     q.value = params.get('q') || '';
     if (n[params.get('cat')]) cat = params.get('cat');
     draw();
+    if (q.value || params.get('cat')) SGSearchLanded();               // a search brought us here: show where the results are
   }).catch(function () { count.textContent = 'Could not load the archive. Please refresh.'; });
 })();
 

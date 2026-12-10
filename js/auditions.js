@@ -50,7 +50,7 @@
     });
     form.block.addEventListener('change', function () {
       var b = blocks.filter(function (x) { return x.block === form.block.value; })[0];
-      form.panchayat.innerHTML = '<option value="">' + (b ? 'Choose your panchayat' : '—') + '</option>' +
+      form.panchayat.innerHTML = '<option value="">' + (b ? 'Choose your panchayat' : 'Choose your block first') + '</option>' +
         (b ? b.panchayats.map(function (p) { return '<option>' + esc(p) + '</option>'; }).join('') : '');
       form.panchayat.disabled = !b;
     });
@@ -141,7 +141,7 @@
       list.innerHTML = shown.map(function (a) {
         var mine = scores.filter(function (s) { return s.audition_id === a.id && s.judge_email === me(); })[0] || {};
         var all = scores.filter(function (s) { return s.audition_id === a.id && s.score; });
-        var avg = all.length ? (all.reduce(function (n, s) { return n + s.score; }, 0) / all.length).toFixed(1) : '–';
+        var avg = all.length ? (all.reduce(function (n, s) { return n + s.score; }, 0) / all.length).toFixed(1) : 'n/a';
         var others = all.filter(function (s) { return s.judge_email !== me(); });
         return '<article class="glass judge-card" data-id="' + a.id + '">' +
           '<div class="judge-top"><div>' +
@@ -170,7 +170,7 @@
               '<span class="join-msg" data-msg></span></div>' +
           '</div>' +
           (others.length ? '<ul class="judge-others">' + others.map(function (s) {
-            return '<li><b>' + esc(s.judge_name || 'Judge') + '</b> ' + s.score + '/10' + (s.decision ? ' · ' + s.decision : '') + (s.note ? ' — ' + esc(s.note) : '') + '</li>'; }).join('') + '</ul>' : '') +
+            return '<li><b>' + esc(s.judge_name || 'Judge') + '</b> ' + s.score + '/10' + (s.decision ? ' · ' + s.decision : '') + (s.note ? ': ' + esc(s.note) : '') + '</li>'; }).join('') + '</ul>' : '') +
         '</article>';
       }).join('') || '<p class="count">Nothing here yet.</p>';
     }

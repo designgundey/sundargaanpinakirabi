@@ -140,8 +140,8 @@
         return '<li><a href="' + m[0] + '"' + (m[0] === here ? ' aria-current="page"' : '') + '>' +
           m[1] + ' <span class="bn" lang="bn">' + m[2] + '</span></a></li>';
       }).join('') +
-        '<li class="menu-login"><a href="archive.html#join">Log in <span class="bn" lang="bn">লগ ইন</span></a></li>' +   // both open the Sign in window (js/members.js)
-        '<li class="menu-login"><a href="audition.html">Sign up <span class="bn" lang="bn">সাইন আপ</span></a></li>' +
+        // One menu item for both; it opens the Sign in window (js/members.js)
+        '<li class="menu-login"><a href="archive.html#join">Login &amp; Signup <span class="bn" lang="bn">লগইন ও সাইন আপ</span></a></li>' +
       '</ul>' +
       '<div class="search-panel" id="search">' +
         '<input id="sgQ" type="search" placeholder="Search Sundargaan" aria-label="Search the whole site" autocomplete="off">' +
@@ -348,6 +348,7 @@
       '</dl>' +
       // The three partners: logo on the left; their role on the first line, the name on the second.
       // ELF and Embee show a lettered badge until their logo files are added to img/partners/.
+      '<div class="foot-cta" id="footCta" hidden></div>' +           // a page can put its closing call here (the Impact page does)
       '<div class="foot-credits">' +
         credit('about.html#team', '', 'ELF', 'Managed by', 'Eco Logical Foundation (ELF)') +
         credit('https://1947.io', 'img/partners/studio-1947.svg', '', 'Technology &amp; digital infrastructure by', 'Studio 1947') +
@@ -629,6 +630,7 @@
         }
       });
       if (push) history.pushState({}, '', url);
+      var fc = $('footCta'); if (fc) { fc.innerHTML = ''; fc.hidden = true; }   // the new page fills the footer slot itself, if it wants to
       // Run the new page's own script. If that page uses a script file this page never loaded
       // (js/hero.js, say), fetch that file first, then run.
       var runInline = function () {
