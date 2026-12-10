@@ -257,7 +257,7 @@
       var facts = [['Village', a.village, 'pin'], ['Block', a.block, 'grid'], ['Singing for', a.years ? a.years + ' years' : '', 'note']];   // instruments ("Plays") left out for now
       var mine = '';
       var shown = 0;
-      r[1].forEach(function (s, n) { if (s.artist === a.name && shown < 4) { mine += SG.row(s, n); shown++; } });   // up to four songs, so every card is about the same height
+      r[1].forEach(function (s, n) { if (s.artist === a.name && shown < 3) { mine += SG.row(s, n); shown++; } });   // up to three songs, so every card is about the same height
       return '<div class="meet-panel' + (i ? '' : ' on') + '">' +
         '<div class="know">' +
           '<a class="glass know-photo" href="artists.html?artist=' + encodeURIComponent(a.name) + '"><div class="thumb"><img loading="lazy" src="' + SG.esc(SG.photo(a.image, 720, 900)) + '" alt="' + SG.esc(a.name) + '"></div></a>' +
