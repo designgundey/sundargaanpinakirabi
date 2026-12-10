@@ -399,6 +399,19 @@
           '<img loading="lazy" src="' + esc(photo(a.image, 120, 120)) + '" alt=""></a>';
       };
       row.innerHTML = faces.map(function (a) { return face(a, true); }).join('') + faces.map(function (a) { return face(a, false); }).join('') + faces.map(function (a) { return face(a, true); }).join('');
+      // Biggest in the middle of the screen, getting smaller towards both edges
+      var all = row.children, sizeFaces = function () {
+        if (!row.isConnected) { removeEventListener('resize', sizeFaces); return; }
+        var big = innerWidth > 600 ? 56 : 42, small = innerWidth > 600 ? 22 : 18, half = innerWidth / 2;
+        var c = (all.length - 1) / 2, step = (big + small) / 2 - 10, reach = half / step;   // how many faces fit from the centre to an edge
+        for (var i = 0; i < all.length; i++) {
+          var t = Math.min(1, Math.abs(i - c) / reach), sz = Math.round(big - (big - small) * t * t * (3 - 2 * t));
+          all[i].style.width = all[i].style.height = sz + 'px';
+          all[i].style.marginLeft = i ? -Math.round(sz * .2) + 'px' : '0';
+          all[i].style.zIndex = Math.round(100 - t * 100);
+        }
+      };
+      sizeFaces(); addEventListener('resize', sizeFaces);
     }).catch(function () {});
     var fv = footer.querySelector('.foot-video');
     if (fv && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
