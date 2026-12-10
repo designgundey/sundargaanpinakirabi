@@ -111,6 +111,16 @@
       setTimeout(function () { wi = (wi + 1) % WORDS.length; word.textContent = WORDS[wi]; word.classList.remove('off'); }, 380);
     }, 2400);
 
+    // "Log in" in the menu opens the same Sign in window as the top-bar button (added by js/members.js)
+    var ml = nav.querySelector('.menu-login a');
+    if (ml) ml.addEventListener('click', function (e) {
+      var acc = document.getElementById('accountBtn');
+      if (!acc) return;                                   // no sign-in script on this page: follow the link
+      e.preventDefault();
+      if ($('burger').getAttribute('aria-expanded') === 'true') $('burger').click();
+      acc.click();
+    });
+
     // Donate popup from the top bar. The payment part comes from js/members.js (SGDonate), loaded on first use.
     $('donateTop').addEventListener('click', function () {
       var dlg = $('donatePop');
