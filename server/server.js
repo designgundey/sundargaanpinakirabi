@@ -79,7 +79,11 @@ function cookies(req) {
   return out;
 }
 function cookie(name, value, maxAge, where) {
-  return name + '=' + value + '; Path=' + (where || '/') + '; Max-Age=' + maxAge + '; HttpOnly; SameSite=Lax' + (SECURE ? '; Secure' : '');
+  // The public site calls this API from a different origin.  A Lax cookie is
+  // set after the OAuth redirect, but is then withheld from fetch('/me'), which
+  // makes a successfully signed-in person look anonymous.  Cross-origin API
+  // sessions require SameSite=None and, as required by browsers, Secure.
+  return name + '=' + value + '; Path=' + (where || '/') + '; Max-Age=' + maxAge + '; HttpOnly; SameSite=' + (SECURE ? 'None' : 'Lax') + (SECURE ? '; Secure' : '');
 }
 function readJson(req, limit) {
   return new Promise((ok, fail) => {

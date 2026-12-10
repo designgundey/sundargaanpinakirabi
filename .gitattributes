@@ -1,0 +1,2 @@
+# Shell scripts run on Linux hosts and must never be checked out with CRLF endings.
+*.sh text eol=lf
