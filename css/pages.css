@@ -238,7 +238,7 @@ body.account-open { overflow: hidden; }
 .account-loading { color: var(--muted); font-size: 17px; }
 .account-page { display: grid; gap: 18px; }
 .account-profile { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: clamp(22px, 4vw, 42px); border: 1px solid var(--line); background: linear-gradient(120deg, rgba(63, 167, 163, .2), rgba(255, 248, 236, .05)); }
-.account-avatar { width: 92px; height: 92px; object-fit: cover; border-radius: 50%; border: 2px solid var(--orange); background: var(--mud); }
+.account-avatar { width: 92px; height: 92px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; border: 2px solid var(--orange); background-color: var(--mud); background-position: center; background-size: cover; color: var(--paper); font-size: 27px; font-weight: 600; }
 .account-profile h2 { margin: 7px 0 4px; font-size: clamp(30px, 4vw, 50px); line-height: 1; text-transform: none; }
 .account-profile p { color: var(--muted); overflow-wrap: anywhere; }
 .account-signout { justify-self: end; }

@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up Sundargaan application data
+After=sundargaan-api.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/sundargaan/api.env
+ExecStart=/usr/local/sbin/sundargaan-backup

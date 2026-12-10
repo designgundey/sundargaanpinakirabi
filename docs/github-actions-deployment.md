@@ -37,7 +37,7 @@ Keep `/etc/sundargaan/api.env` as the only production location for `GOOGLE_CLIEN
 
 | Secret | Value |
 | --- | --- |
-| `VPS_HOST` | VPS IP address or `api.sundargaan.in` |
+| `VPS_HOST` | VPS IP address or `sundargaan-api.duckdns.org` |
 | `VPS_USER` | `sgdeploy` |
 | `VPS_SSH_KEY` | Private half of the dedicated GitHub Actions deploy key |
 | `VPS_KNOWN_HOSTS` | Exact line for the server from the trusted administrator’s `ssh-keyscan -H <host>` result, reviewed before saving |
@@ -69,7 +69,7 @@ Revert the production commit in GitHub, merge the revert to `main`, and let the 
 
 ```sh
 systemctl restart sundargaan-api
-curl --fail https://api.sundargaan.in/health
+curl --fail https://sundargaan-api.duckdns.org/health
 ```
 
 Do not restore database files as part of a code rollback unless data recovery is explicitly required and a backup has been verified.

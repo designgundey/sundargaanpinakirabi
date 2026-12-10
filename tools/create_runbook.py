@@ -81,7 +81,7 @@ para('Deployment, access, day-to-day operations, and incident response for the S
 table(['Document status', 'Operational details'], [
     ['Audience', 'Interns, engineering, operations, and project leads'],
     ['VPS platform', 'Hostinger KVM 2, Debian 13'],
-    ['API endpoint', 'https://api.sundargaan.in'],
+    ['API endpoint', 'https://sundargaan-api.duckdns.org'],
     ['Application service', 'sundargaan-api.service'],
     ['Last reviewed', '10 December 2026'],
 ], [1.55, 5.6])
@@ -91,7 +91,7 @@ doc.add_heading('1. What is running', level=1)
 para('The public site is served separately from the API. The API runs on the VPS and provides Google sign-in, persistent sessions, artist audition submissions, secure recording uploads, and the judge review area. The global Sign in button lets people choose an Artist or Judge path before Google sign-in.')
 table(['Component', 'Location or service', 'Purpose'], [
     ['Public website', 'Vercel', 'Static Sundargaan site and login user interface.'],
-    ['API', 'Hostinger VPS, api.sundargaan.in', 'OAuth callbacks, sessions, auditions, uploads, and judge routes.'],
+    ['API', 'Hostinger VPS, sundargaan-api.duckdns.org', 'OAuth callbacks, sessions, auditions, uploads, and judge routes.'],
     ['Reverse proxy', 'Caddy', 'TLS certificates and forwarding public HTTPS traffic to Node.'],
     ['Application', '/opt/sundargaan/server.js', 'Node 22 API process managed by systemd.'],
     ['Database and uploads', '/var/lib/sundargaan', 'SQLite database and private audition recordings.'],
@@ -118,9 +118,9 @@ doc.add_heading('3. First-time production setup', level=1)
 para('Complete this section only with an engineering owner present. The server overview supplied by Hostinger identifies a Debian 13 KVM VPS. Obtain the current IP address and SSH method from the VPS owner rather than relying on a copied screenshot.')
 doc.add_heading('3.1 DNS and Google configuration', level=2)
 numbered([
-    'Create or confirm the DNS A record for api.sundargaan.in points to the current VPS IP address.',
+    'Keep the live DuckDNS API address configured, or complete the documented DNS and OAuth migration before switching to a custom API domain.',
     'In Google Cloud, create an External OAuth consent screen for Sundargaan, using the standard openid, email, and profile scopes.',
-    'Create a Web application OAuth client and add https://api.sundargaan.in/auth/google/callback as an authorised redirect URI.',
+    'Create a Web application OAuth client and add https://sundargaan-api.duckdns.org/auth/google/callback as an authorised redirect URI.',
     'Copy the client ID and client secret directly into the production environment file. Do not add either value to JavaScript, Git, or Vercel environment variables.',
     'Publish the consent screen when production access is ready. Until then, add specific testers in Google Cloud.'
 ])
@@ -130,14 +130,14 @@ table(['Check', 'Expected result'], [
     ['node --version', 'Node 22.13 or newer.'],
     ['systemctl status caddy', 'Active and running.'],
     ['systemctl status sundargaan-api', 'Active and running after deployment.'],
-    ['curl https://api.sundargaan.in/health', 'Returns ok: true and google: true once OAuth variables are set.'],
+    ['curl https://sundargaan-api.duckdns.org/health', 'Returns ok: true and google: true once OAuth variables are set.'],
     ['ufw status', 'Only SSH, HTTP, and HTTPS are allowed as required.'],
 ], [2.7, 4.4])
 
 doc.add_heading('4. Configuration reference', level=1)
 para('The production configuration file is /etc/sundargaan/api.env. Copy server/.env.example to that path on first deployment, then fill in values through the secure administrator session.')
 table(['Variable', 'What to set', 'Sensitivity'], [
-    ['API_URL', 'https://api.sundargaan.in', 'Operational configuration'],
+    ['API_URL', 'https://sundargaan-api.duckdns.org', 'Operational configuration'],
     ['SITE_ORIGINS', 'Approved public website origins, comma-separated.', 'Operational configuration'],
     ['GOOGLE_CLIENT_ID', 'Web OAuth client ID from Google Cloud.', 'Share only with engineering as needed'],
     ['GOOGLE_CLIENT_SECRET', 'Web OAuth client secret from Google Cloud.', 'Secret'],
@@ -158,7 +158,7 @@ numbered([
     'Verify the health endpoint and complete the smoke test below before announcing the release.'
 ])
 doc.add_heading('5.2 Deploy a front-end update', level=2)
-para('Publish the static site through the normal Vercel workflow. The front-end is configured to call https://api.sundargaan.in in production and localhost:8787 on a local machine. Verify the deployed domain is listed in SITE_ORIGINS before testing login.')
+para('Publish the static site through the normal Vercel workflow. The front-end is configured to call https://sundargaan-api.duckdns.org in production and localhost:8787 on a local machine. Verify the deployed domain is listed in SITE_ORIGINS before testing login.')
 doc.add_heading('5.3 Release smoke test', level=2)
 bullets([
     'Open the public site in a private browser window and confirm the top-right Sign in button is visible.',
@@ -176,7 +176,7 @@ para('Run these commands as root on the VPS once. They create a dedicated deploy
 para('useradd --system --create-home --shell /bin/bash sgdeploy\ninstall -d -o sgdeploy -g sgdeploy -m 700 /home/sgdeploy/.ssh\ninstall -o root -g root -m 755 /path/to/repository/server/deploy.sh /usr/local/sbin/sundargaan-deploy\nprintf \'sgdeploy ALL=(root) NOPASSWD: /usr/local/sbin/sundargaan-deploy /tmp/sundargaan-*\\n\' > /etc/sudoers.d/sundargaan-deploy\nchmod 440 /etc/sudoers.d/sundargaan-deploy\nvisudo -cf /etc/sudoers.d/sundargaan-deploy')
 doc.add_heading('6.2 GitHub secrets and protections', level=2)
 table(['GitHub secret', 'Value', 'Handling rule'], [
-    ['VPS_HOST', 'Current VPS IP address or api.sundargaan.in.', 'Environment secret.'],
+    ['VPS_HOST', 'Current VPS IP address or sundargaan-api.duckdns.org.', 'Environment secret.'],
     ['VPS_USER', 'sgdeploy.', 'Environment secret.'],
     ['VPS_SSH_KEY', 'Private half of the dedicated GitHub Actions deploy key.', 'Secret. Never reuse a personal key.'],
     ['VPS_KNOWN_HOSTS', 'Trusted known_hosts entry for the VPS, captured and reviewed by an administrator.', 'Secret. Do not fetch it unchecked during deployment.'],
