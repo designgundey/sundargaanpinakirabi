@@ -94,30 +94,13 @@
   }
 
   /* ---------- Menu and search ---------- */
-  // Colour themes, chosen from the picker in the top bar and remembered in this browser.
-  // Teal is the site's own colours; the others are defined in css/pages.css (html[data-theme="…"]).
-  // ?theme=clay (or teal, mehendi, mitti, neel, jamun, kalo) in an address also picks one. A page can suggest its own with
-  // <html data-default-theme="clay"> (2.html); a visitor's saved choice still wins.
-  var THEMES = [['teal', 'Teal', '#0f2c2d'], ['clay', 'Brown', '#8f3008'], ['mehendi', 'Mehendi green', '#4f5d2f'], ['mitti', 'Mitti red', '#5e1f1a'],
-    ['neel', 'Neel indigo', '#22305a'], ['jamun', 'Jamun purple', '#4a2346'], ['kalo', 'Kalo charcoal', '#25221f']];
-  function setTheme(t, save) {
-    if (!THEMES.some(function (x) { return x[0] === t; })) t = 'teal';
+  // The site has one colour theme: Kalo charcoal (css/pages.css, html[data-theme="kalo"]).
+  function theme() {
     var root = document.documentElement;
-    root.dataset.theme = t;
-    root.classList.toggle('theme-alt', t !== 'teal');
-    if (save) try { localStorage.setItem('sgTheme', t); } catch (e) {}
-    document.querySelectorAll('.theme-menu button').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.theme === t)); });
+    root.dataset.theme = 'kalo';
+    root.classList.add('theme-alt');
   }
-  function theme(pageHtml) {
-    var saved = null;
-    try {
-      var want = new URLSearchParams(location.search).get('theme');
-      if (want) localStorage.setItem('sgTheme', want);
-      saved = localStorage.getItem('sgTheme');
-    } catch (e) {}
-    setTheme(saved || (pageHtml && pageHtml.getAttribute('data-default-theme')) || 'teal');
-  }
-  theme(document.documentElement);
+  theme();
 
   var nav = $('nav');
   if (nav) {
@@ -129,10 +112,6 @@
       '</div>' +
       '<div class="right">' +
         '<button class="now-min" id="nowMin">Minimise' + ICON.back + '</button>' +
-        '<div class="theme-pick"><button class="theme-btn" type="button" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Colour theme" title="Colour theme"><i></i></button>' +
-          '<div class="theme-menu" id="themeMenu" role="menu" hidden>' + THEMES.map(function (t) {
-            return '<button type="button" role="menuitemradio" aria-checked="false" data-theme="' + t[0] + '"><span class="sw" style="background:' + t[2] + '"></span>' + t[1] + '</button>';
-          }).join('') + '</div></div>' +
         '<button class="login" type="button" id="donateTop" aria-haspopup="dialog">Donate</button>' +   // opens the donate popup; Log in is inside the menu
         '<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>' +
       '</div>' +
@@ -164,14 +143,6 @@
       if ($('burger').getAttribute('aria-expanded') === 'true') $('burger').click();
       acc.click();
     }); });
-
-    // Colour theme picker
-    var tb = $('themeBtn'), tm = $('themeMenu');
-    setTheme(document.documentElement.dataset.theme);               // tick the current theme
-    tb.addEventListener('click', function (e) { e.stopPropagation(); tm.hidden = !tm.hidden; tb.setAttribute('aria-expanded', String(!tm.hidden)); });
-    tm.addEventListener('click', function (e) { var b = e.target.closest('[data-theme]'); if (!b) return; setTheme(b.dataset.theme, true); tm.hidden = true; tb.setAttribute('aria-expanded', 'false'); });
-    document.addEventListener('click', function (e) { if (!tm.hidden && !e.target.closest('.theme-pick')) { tm.hidden = true; tb.setAttribute('aria-expanded', 'false'); } });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tm.hidden) { tm.hidden = true; tb.focus(); } });
 
     // Donate popup from the top bar. The payment part comes from js/members.js (SGDonate), loaded on first use.
     $('donateTop').addEventListener('click', function () {
@@ -622,7 +593,6 @@
       document.querySelector('header').replaceWith(head);
       document.querySelector('main').replaceWith(body);
       document.title = doc.title;
-      theme(doc.documentElement);   // the new page's colours
       doc.querySelectorAll('link[rel="stylesheet"]').forEach(function (l) {      // a stylesheet only the new page uses (css/pins.css)
         var href = l.getAttribute('href');
         if (!document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) {

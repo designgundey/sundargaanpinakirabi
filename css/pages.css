@@ -1651,51 +1651,17 @@ html.theme-alt .is-video .bento-play { top: auto; left: auto; right: 16px; botto
 @media (max-width: 900px) { .dir-layout { grid-template-columns: 1fr; } .dir-map { position: static; max-width: 420px; } }
 
 
-/* ---------- Colour themes (picker in the top bar). Teal is the site's own colours; the others set these values. ---------- */
-html[data-theme="clay"] {      /* Brown: the footer's burnt orange */
-  --t-bg: #8f3008; --t-bg2: #6a2205; --t-ink: #3a1204; --t-ink2: #2a0c02; --t-deep: #4a1806; --t-card: #5a1c05;
-  --t-accent: #ffc98a; --t-accent2: #ffe2c4; --t-accent3: #ffd9a8; --t-muted: #f3d3bd; --t-paper: #fff4e8; --t-photo: #f3dcc4; --t-sub: #6b2a0c;
-}
-html[data-theme="mehendi"] {   /* Mehendi green: olive leaf, with turmeric highlights */
-  --t-bg: #4f5d2f; --t-bg2: #3b4622; --t-ink: #1e250f; --t-ink2: #141a09; --t-deep: #2b3418; --t-card: #36411d;
-  --t-accent: #e8d27a; --t-accent2: #f1e6b8; --t-accent3: #e9df9f; --t-muted: #dcdfc3; --t-paper: #fbf7e6; --t-photo: #ece6c8; --t-sub: #4a5524;
-}
-html[data-theme="mitti"] {     /* Mitti red: dark earthen red, like river clay */
-  --t-bg: #5e1f1a; --t-bg2: #481612; --t-ink: #240907; --t-ink2: #1a0504; --t-deep: #33100c; --t-card: #42150f;
-  --t-accent: #f0b48a; --t-accent2: #f6d6c0; --t-accent3: #f2c7a6; --t-muted: #e8c9bb; --t-paper: #fdf1ea; --t-photo: #efd9cc; --t-sub: #6a2a22;
-}
+/* ---------- The site theme: Kalo charcoal. html.theme-alt[data-theme="kalo"] is set on every page. ---------- */
 
-/* The picker: a round button in the top bar, opening four colour swatches */
-.theme-pick { position: relative; }
-.theme-btn { width: var(--bar); height: var(--bar); display: grid; place-items: center; cursor: pointer; border-radius: 50%; border: 1px solid rgba(255, 248, 236, .3); background: rgba(255, 248, 236, .08); color: var(--paper); }
-.theme-btn i { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#0f2c2d 0 25%, #8f3008 0 50%, #4f5d2f 0 75%, #5e1f1a 0); border: 2px solid rgba(255, 255, 255, .8); }
-.theme-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 30; display: grid; gap: 4px; min-width: 190px; padding: 8px; border-radius: 16px; background: #12302f; border: 1px solid rgba(255, 248, 236, .22); box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
-html.theme-alt .theme-menu { background: var(--t-card); }
-.theme-menu[hidden] { display: none; }
-.theme-menu button { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--paper); font: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
-.theme-menu button:hover { background: rgba(255, 248, 236, .1); }
-.theme-menu button[aria-checked="true"] { background: rgba(255, 248, 236, .14); }
-.theme-menu button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
-.theme-menu .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); flex: none; }
-@media (max-width: 600px) { .theme-btn { width: 44px; height: 44px; } }
-
+html.theme-alt 
 /* Home: Watch, a large film player */
 .watch-frame { position: relative; overflow: hidden; border-radius: 24px; border: 1px solid rgba(255, 248, 236, .2); background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .4); aspect-ratio: 16 / 9; }
 .watch-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
 .watch-note { margin-top: 14px; max-width: 70ch; font-size: 14px; color: var(--muted); }
-html[data-theme="neel"] {      /* Neel indigo: river at dusk */
-  --t-bg: #22305a; --t-bg2: #1a2546; --t-ink: #0d1326; --t-ink2: #080c19; --t-deep: #141c36; --t-card: #1c2849;
-  --t-accent: #9fd3ff; --t-accent2: #d6ebff; --t-accent3: #bfe0ff; --t-muted: #c9d3ea; --t-paper: #f1f5ff; --t-photo: #dfe6f5; --t-sub: #2e3e6e;
-}
-html[data-theme="jamun"] {     /* Jamun purple: the ripe fruit */
-  --t-bg: #4a2346; --t-bg2: #391a36; --t-ink: #1c0b1a; --t-ink2: #120711; --t-deep: #2b1229; --t-card: #3a1a37;
-  --t-accent: #f5b8d8; --t-accent2: #f9dceb; --t-accent3: #f3c9df; --t-muted: #e3c8de; --t-paper: #fdf2f8; --t-photo: #efdbe8; --t-sub: #5b2c57;
-}
 html[data-theme="kalo"] {      /* Kalo charcoal: soot of the clay stove */
   --t-bg: #25221f; --t-bg2: #1b1917; --t-ink: #0c0b0a; --t-ink2: #060505; --t-deep: #141210; --t-card: #1f1c19;
   --t-accent: #f2b45c; --t-accent2: #f7dcb0; --t-accent3: #f4c987; --t-muted: #d6cfc4; --t-paper: #f7f2ea; --t-photo: #e9e2d6; --t-sub: #3a3530;
 }
-.theme-btn i { background: conic-gradient(#0f2c2d 0 14.3%, #8f3008 0 28.6%, #4f5d2f 0 42.9%, #5e1f1a 0 57.2%, #22305a 0 71.5%, #4a2346 0 85.8%, #25221f 0); }
 
 /* Hero thumbnails: no background behind the cut-out portraits; they sit straight on the page colour */
 .bento-tile, html.theme-alt .bento-tile { background: transparent; }
@@ -2034,3 +2000,161 @@ html.theme-alt .line-map figcaption { background: var(--t-card); }
   .profile .profile-body { order: 2; }
   .profile .profile-story { order: 3; margin-top: 8px; }
 }
+
+/* Home hero: the Sundargaan logo above the heading (in place of the Bengali word) */
+.hero-logo { display: block; width: auto; height: clamp(84px, 9vw, 130px); margin-bottom: clamp(12px, 1.6vw, 20px); }
+.hero-center .hero-logo { margin-left: auto; margin-right: auto; }
+html.theme-alt .hero-logo { filter: brightness(0) invert(1); }   /* white on the coloured themes, where the orange logo would blend in */
+
+.hero-logo, html.theme-alt .hero-logo { filter: none; }   /* the logo keeps its own orange on charcoal */
+
+/* ---------- Charcoal: the old teal and lilac glows warmed to amber, ember and sand ---------- */
+html[data-theme="kalo"] .glass { --halo: 242, 180, 92; }
+html[data-theme="kalo"] .glass-grid .glass:nth-child(3n+1) { --halo: 242, 180, 92; }
+html[data-theme="kalo"] .glass-grid .glass:nth-child(3n+2) { --halo: 214, 120, 70; }
+html[data-theme="kalo"] .glass-grid .glass:nth-child(3n) { --halo: 230, 205, 170; }
+html[data-theme="kalo"] .glass.know-photo { --halo: 242, 180, 92; }
+html[data-theme="kalo"] .voices::before {
+  background:
+    radial-gradient(38% 46% at 16% 40%, rgba(242, 180, 92, .16), transparent 70%),
+    radial-gradient(34% 44% at 52% 70%, rgba(214, 120, 70, .14), transparent 70%),
+    radial-gradient(36% 46% at 88% 34%, rgba(230, 205, 170, .12), transparent 70%);
+}
+html[data-theme="kalo"] .page-head::before {
+  background:
+    radial-gradient(30% 50% at 12% 100%, rgba(242, 180, 92, .18), transparent 70%),
+    radial-gradient(28% 46% at 60% 110%, rgba(214, 120, 70, .16), transparent 70%),
+    radial-gradient(26% 44% at 92% 96%, rgba(230, 205, 170, .12), transparent 70%);
+}
+html[data-theme="kalo"] .now {
+  background:
+    radial-gradient(50% 60% at 12% 100%, rgba(242, 180, 92, .16), transparent 70%),
+    radial-gradient(46% 56% at 88% 0%, rgba(214, 120, 70, .16), transparent 70%),
+    var(--t-ink);
+}
+html[data-theme="kalo"] .profile-photo img, html[data-theme="kalo"] .know > img, html[data-theme="kalo"] .now-art img {
+  background: radial-gradient(closest-side at 50% 46%, rgba(242, 180, 92, .38), rgba(214, 120, 70, .14) 55%, rgba(214, 120, 70, 0) 100%);
+}
+html[data-theme="kalo"] .songs img, html[data-theme="kalo"] .player.top .cover.photo { background: rgba(242, 180, 92, .14); }
+html[data-theme="kalo"] .person .thumb { background: linear-gradient(160deg, rgba(242, 180, 92, .22), rgba(214, 120, 70, .14) 60%, rgba(230, 205, 170, .12)); }
+html[data-theme="kalo"] .nav::before { background: linear-gradient(100deg, rgba(242, 180, 92, .12), rgba(255, 248, 236, .08) 40%, rgba(214, 120, 70, .12)); }
+html[data-theme="kalo"] .ab-lg { background: linear-gradient(160deg, rgba(242, 180, 92, .2), rgba(214, 120, 70, .1) 60%, rgba(230, 205, 170, .08)); }
+html[data-theme="kalo"] .personal-photo img { background: linear-gradient(160deg, rgba(242, 180, 92, .24), rgba(214, 120, 70, .12) 60%, rgba(230, 205, 170, .1)); }
+html[data-theme="kalo"] .block-dots i { background: rgba(242, 180, 92, .45); }
+html[data-theme="kalo"] .account-sheet { background: linear-gradient(145deg, #2a2622, #171512 58%, #2e2218); }
+html[data-theme="kalo"] .page-head .bn-title, html[data-theme="kalo"] .dir-intro .bn-title { color: var(--t-accent2); }
+.hero-logo, html.theme-alt .hero-logo { filter: brightness(0) invert(1); }   /* home hero logo in white */
+
+/* ---------- Phones: the music player sits inside the one top bar, between search and Donate ---------- */
+@media (max-width: 600px) {
+  :root { --mbar: 44px; }
+  .nav .find, .nav .home, .nav .burger { width: var(--mbar); height: var(--mbar); min-width: 0; padding: 0; justify-content: center; }
+  .nav .login { width: 72px; height: var(--mbar); padding: 0; justify-content: center; font-size: 13px; }
+  .nav .right { gap: 6px; }
+  .nav .left { gap: 6px; }
+  /* the player fills the gap: left of it the search (and home, on inner pages), right of it Donate and the menu */
+  .player.top, body.scrolled .player.top {
+    top: 22px; bottom: auto; height: var(--mbar); width: auto; max-width: none; transform: none !important;
+    left: calc(var(--gutter) + var(--mbar) + 6px); right: calc(var(--gutter) + var(--mbar) + 6px + 72px + 6px);
+    padding-right: 8px; border-radius: 12px;
+  }
+  body.away .player.top, body.scrolled .player.top { left: calc(var(--gutter) + 2 * var(--mbar) + 12px); }
+  body.scrolled .player.top { top: 20px; }
+  .player.top button { width: 38px; }
+  .player.top #sgPrev, .player.top #sgNext, .player.top .cover, .player.top .links, .player.top .time, .player.top .line span, .player.top .line a { display: none !important; }
+  .player.top #sgToggle { border-radius: 11px 0 0 11px; }
+  .player.top .meta { margin-left: 8px; }
+  .player.top .line b { font-size: 13px; }
+  /* one bar now, so page headings no longer need room for a second row */
+  .page-head { padding-top: calc(22px + var(--mbar) + 40px); }
+}
+
+/* Voices of the delta: two still rows, scrolled with the arrows at the sides (or by swiping) */
+.drift { position: relative; margin-inline: 0; -webkit-mask-image: none; mask-image: none; overflow: visible; }
+.drift-row.still { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding: 0 2px; }
+.drift-row.still::-webkit-scrollbar { display: none; }
+.drift-row.still .drift-track { animation: none !important; transform: none !important; }
+.drift-row.still .mini-person { scroll-snap-align: start; }
+.drift-arrow { position: absolute; top: 50%; z-index: 3; transform: translateY(-50%); width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 248, 236, .35); background: rgba(20, 18, 16, .75); color: var(--paper); font-size: 28px; line-height: 1; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background .2s, opacity .2s; }
+.drift-arrow:hover:not(:disabled) { background: var(--orange); color: #14201f; }
+.drift-arrow:disabled { opacity: .3; cursor: default; }
+.drift-arrow.prev { left: -24px; }
+.drift-arrow.next { right: -24px; }
+@media (max-width: 760px) { .drift-arrow { width: 40px; height: 40px; font-size: 24px; } .drift-arrow.prev { left: -6px; } .drift-arrow.next { right: -6px; } }
+/* each row with its own arrows, set well clear of the cards */
+.drift-line { position: relative; }
+.drift-line .drift-arrow { top: 50%; }
+.drift-line .drift-arrow.prev { left: -72px; }
+.drift-line .drift-arrow.next { right: -72px; }
+@media (max-width: 1320px) { .drift-line .drift-arrow.prev { left: -58px; } .drift-line .drift-arrow.next { right: -58px; } }
+@media (max-width: 1180px) { .drift-line { padding: 0 54px; } .drift-line .drift-arrow.prev { left: 0; } .drift-line .drift-arrow.next { right: 0; } }
+@media (max-width: 760px) { .drift-line { padding: 0 44px; } }
+.drift { grid-template-columns: minmax(0, 1fr); }      /* rows stay the page width; the extra cards scroll inside */
+.drift-line, .drift-row.still { min-width: 0; max-width: 100%; }
+.drift-arrow:disabled { opacity: .55; }   /* left and right arrows always clearly visible on both rows, even at a row's start or end */
+/* Voices of the delta: exactly four cards across a row (two on phones); the arrows show the rest */
+.drift-row.still { container-type: inline-size; }
+.drift-row.still .drift-track { gap: 18px; }
+.drift .drift-row.still .mini-person.sq { width: calc((100cqw - 3 * 18px) / 4); }
+@media (max-width: 760px) { .drift .drift-row.still .mini-person.sq { width: calc((100cqw - 18px) / 2); } }
+/* a block button that carries its artist count */
+.chip.chip-count { border-color: var(--orange); color: var(--paper); background: color-mix(in srgb, var(--orange) 18%, transparent); }
+.chip.chip-count small { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--orange); }
+
+/* Hero map dots (Directory page): every block's name shown above its dot */
+.pin .pin-name {
+  position: absolute; left: 0; bottom: calc(var(--h) + 10px); transform: translateX(-50%); z-index: 1;
+  padding: 3px 8px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  font-size: 11px; font-weight: 600; letter-spacing: .02em; color: #fff;
+  background: rgba(12, 11, 10, .62); border: 1px solid rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: pin-dot .5s ease calc(var(--d) + .8s) both;
+}
+.pin:not(.empty) .pin-name { background: color-mix(in srgb, var(--orange) 80%, transparent); color: #1a1410; border-color: transparent; }   /* blocks with artists */
+.pin:hover .pin-name, .pin:focus-within .pin-name { opacity: 0; }   /* the open card already names the block */
+@media (max-width: 700px) { .pin .pin-name { font-size: 9px; padding: 2px 6px; bottom: calc(var(--h) + 8px); } }
+
+/* ---------- Directory hero: district / block filter, and a block's panchayats as dots ---------- */
+.hero-filter {
+  position: absolute; z-index: 6; top: calc(22px + var(--bar) + 18px); left: 50%; transform: translateX(-50%);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px;
+  background: rgba(14, 12, 10, .62); border: 1px solid rgba(255, 248, 236, .22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.hero-filter label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.hero-filter select { height: 40px; min-width: 170px; padding: 0 40px 0 14px; border-radius: 12px; border: 1px solid rgba(255, 248, 236, .3); background-color: rgba(255, 248, 236, .08); color: var(--paper); font: inherit; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.hero-filter-reset { height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: var(--orange); color: #1a1410; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.hero-filter-reset[hidden] { display: none; }
+.pin.pin-off { opacity: 0; pointer-events: none; transition: opacity .35s; }
+.pin { transition: opacity .35s; }
+.gp-lines { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.gp-lines line { stroke: rgba(255, 255, 255, .45); stroke-width: 1; stroke-dasharray: 3 5; animation: gp-in .5s ease calc(var(--i) * .03s) both; }
+.gp-dots { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.gp-centre, .gp-dot { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; text-decoration: none; }
+.gp-centre { display: grid; place-items: center; gap: 2px; padding: 10px 16px; border-radius: 16px; text-align: center; color: #1a1410; background: var(--orange); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); animation: gp-in .4s ease both; }
+.gp-centre b { font-size: 16px; } .gp-centre small { font-size: 11px; font-weight: 600; opacity: .8; }
+.gp-dot { display: flex; flex-direction: column; align-items: center; gap: 6px; animation: gp-in .5s ease calc(.1s + var(--i) * .04s) both; }
+.gp-dot.up { flex-direction: column-reverse; }
+.gp-dot i { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .22); transition: transform .2s, background .2s; }
+.gp-dot span { padding: 3px 9px; border-radius: 999px; white-space: nowrap; font-size: 12px; font-weight: 600; color: #fff; background: rgba(12, 11, 10, .7); border: 1px solid rgba(255, 255, 255, .2); }
+.gp-dot:hover i { transform: scale(1.4); background: var(--orange); }
+.gp-dot:hover span { background: var(--orange); color: #1a1410; }
+@keyframes gp-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } }
+.gp-lines line { animation-name: gp-line; } @keyframes gp-line { from { opacity: 0; } }
+@media (max-width: 700px) {
+  .hero-filter { top: calc(22px + var(--mbar, 44px) + 12px); left: 12px; right: 12px; transform: none; justify-content: center; }
+  .hero-filter label span { display: none; }
+  .hero-filter select { min-width: 0; width: 42vw; font-size: 13px; }
+  .gp-dot span { font-size: 10px; padding: 2px 6px; }
+}
+/* About: the five people in one row on wide screens */
+.people { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .people { grid-template-columns: 1fr; } }
+/* About: Abir Da alone on the first row (photo left, words right), the other four in one row below */
+.people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.people .person-lead { grid-column: 1 / -1; }
+.people .person-lead > .thumb { max-width: 340px; }
+.people .person-lead .li-btn { grid-column: 2; grid-row: 6; justify-self: start; margin: 14px 14px 0; }
+@media (max-width: 1100px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .people { grid-template-columns: 1fr; } }

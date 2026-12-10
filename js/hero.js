@@ -172,6 +172,7 @@ window.SGHero = function () {
       var sp = grp.spot;
       return '<div class="pin' + (grp.list.length ? '' : ' empty') + '" tabindex="0" data-x="' + sp[0] + '" data-y="' + sp[1] + '" style="--h:' + sp[2] + 'px;--d:' + (i * .07).toFixed(2) + 's" aria-label="' + SG.esc(grp.title) + '">' +
         '<a class="dot" href="' + dir(grp.title) + '" aria-label="' + SG.esc(grp.title) + ' block in the Directory"></a>' +     // the dot itself opens this block in the Directory
+        '<span class="pin-name" aria-hidden="true">' + SG.esc(grp.title) + '</span>' +     // the block's name, always shown just above its dot
         '<span class="pin-now">' + SG.icons.eq + '<b class="pin-place">' + SG.esc(grp.title) + '</b><span>playing now</span></span>' +     // shown while an artist from this village is playing
         // one card per artist; a village with many artists shows them in two columns
         // one card at a time; with several people, arrows at the top left step through them

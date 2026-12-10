@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="theme-alt" data-theme="kalo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,6 +21,14 @@
   <canvas id="water" aria-hidden="true"></canvas>
   <!-- Trial: artists pinned to the mangrove islands. A thin line rises to a dot; hovering the dot names the artist. -->
   <div class="pins" id="pins"></div>
+  <!-- Filter: pick a district and a block; a block's panchayats then appear as dots around it -->
+  <div class="hero-filter" role="group" aria-label="Show a district or block on the map">
+    <label><span>District</span><select id="fDistrict"><option value="">All districts</option></select></label>
+    <label><span>Block</span><select id="fBlock"><option value="">All blocks</option></select></label>
+    <button type="button" class="hero-filter-reset" id="fReset" hidden>Show all</button>
+  </div>
+  <svg class="gp-lines" id="gpLines" aria-hidden="true"></svg>
+  <div class="gp-dots" id="gpDots"></div>
   <a href="#about" class="scroll">Directory</a>
 </header>
 
@@ -232,6 +240,59 @@ window.SGSearchLanded = function () {
     if (to) setTimeout(function () { to.scrollIntoView({ behavior: 'smooth' }); }, 150);
   }
 };
+
+/* Hero filter: a district shows only its blocks; a block shows its gram panchayats as dots around it,
+   each joined to the block by a fine line. Pressing a panchayat opens its records below. */
+(function () {
+  var dSel = document.getElementById('fDistrict'), bSel = document.getElementById('fBlock'); if (!dSel) return;
+  var hero = document.querySelector('.hero'), gp = document.getElementById('gpDots'), lines = document.getElementById('gpLines'), reset = document.getElementById('fReset');
+  var esc = SG.esc, blocks = [];
+  var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  fetch('data/blocks.json').then(function (r) { return r.json(); }).then(function (b) {
+    blocks = b;
+    var ds = []; b.forEach(function (x) { if (ds.indexOf(x.district) < 0) ds.push(x.district); });
+    dSel.innerHTML += ds.map(function (d) { return '<option>' + esc(d) + '</option>'; }).join('');
+    fillBlocks();
+  });
+  function fillBlocks() {
+    var d = dSel.value;
+    bSel.innerHTML = '<option value="">All blocks</option>' + blocks.filter(function (x) { return !d || x.district === d; })
+      .map(function (x) { return '<option>' + esc(x.block) + '</option>'; }).join('');
+  }
+  function pins() { return document.querySelectorAll('#pins .pin'); }
+  function show() {
+    var d = dSel.value, bl = bSel.value;
+    reset.hidden = !d && !bl;
+    var inDistrict = {}; blocks.forEach(function (x) { if (!d || x.district === d) inDistrict[x.block] = 1; });
+    pins().forEach(function (p) { p.classList.toggle('pin-off', !!bl || !inDistrict[p.getAttribute('aria-label')]); });
+    gp.innerHTML = ''; lines.innerHTML = '';
+    hero.classList.toggle('gp-on', !!bl);
+    if (!bl) return;
+    var b = blocks.filter(function (x) { return x.block === bl; })[0], pin = [].filter.call(pins(), function (p) { return p.getAttribute('aria-label') === bl; })[0];
+    if (!b) return;
+    var W = hero.clientWidth, H = hero.clientHeight, n = b.panchayats.length;
+    var R = Math.min(Math.max(120, n * 15), W / 2 - 90, H / 2 - 70);
+    var cx = pin && pin.dotX ? pin.dotX : W / 2, cy = pin && pin.dotY ? pin.dotY : H * .6;
+    cx = Math.min(Math.max(cx, R + 90), W - R - 90); cy = Math.min(Math.max(cy, R + 130), H - R - 50);   // keep the whole ring inside the picture
+    lines.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var out = '<a class="gp-centre" href="#' + slug(bl) + '" style="left:' + cx + 'px;top:' + cy + 'px"><b>' + esc(bl) + '</b><small>' + n + ' panchayats</small></a>', ln = '';
+    b.panchayats.forEach(function (name, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n, x = cx + R * Math.cos(a), y = cy + R * .82 * Math.sin(a);
+      ln += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" style="--i:' + i + '"/>';
+      out += '<a class="gp-dot' + (y < cy ? ' up' : '') + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--i:' + i + '" href="archive.html?q=' + encodeURIComponent(name) + '#records">' +
+        '<i></i><span>' + esc(name) + '</span></a>';
+    });
+    lines.innerHTML = ln; gp.innerHTML = out;
+  }
+  dSel.addEventListener('change', function () { fillBlocks(); show(); });
+  bSel.addEventListener('change', function () {
+    var b = blocks.filter(function (x) { return x.block === bSel.value; })[0];
+    if (b && dSel.value !== b.district) { dSel.value = b.district; fillBlocks(); bSel.value = b.block; }
+    show();
+  });
+  reset.addEventListener('click', function () { dSel.value = ''; fillBlocks(); show(); });
+  addEventListener('resize', function () { if (hero.isConnected && bSel.value) show(); });
+})();
 
 /* Round thumbnails for the Directory: a real photo when there is one, otherwise a simple person outline
    whose colour is picked from the name, so the list does not look like one repeated picture. */

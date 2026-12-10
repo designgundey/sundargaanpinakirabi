@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="theme-alt" data-theme="kalo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-<header class="page-head home-hero">
+<header class="page-head home-hero hero-center">
   <!-- Moving water behind the hero: black and white, 20% (still image for reduced motion) -->
   <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="media/hero-water.jpg" aria-hidden="true" tabindex="-1">
     <source src="media/hero-water.mp4" type="video/mp4">
@@ -22,7 +22,7 @@
   <nav class="nav" id="nav"></nav>
   <div class="wrap home-grid">
     <div class="home-text">
-      <div class="bn bn-title" lang="bn">সুন্দরগান</div>
+      <img class="hero-logo" src="img/sundargaan-logo.svg" alt="Sundargaan সুন্দরগান" width="395" height="302">
       <h1>Songs of the<br><em>Sundarbans</em>.</h1>
       <div class="home-actions">
         <a class="btn" href="artists.html">Meet the artists</a>
@@ -59,8 +59,6 @@
         </video>
       </div>
       <p class="watch-note">A Sundargaan film by Studio 1947. Bishnupada Sarkar is a veteran Bhatiyali singer and guru from Kalitala, Hingalganj.</p>
-      <!-- Know the artist personally: the person in the film, from data/artists-public.json -->
-      <div class="personal" id="personal" data-artist="Bishnupada Sarkar"></div>
     </div>
   </section>
 
@@ -92,33 +90,11 @@
   </section>
 
 
-  <!-- U & Impact -->
-  <section class="section teaser" id="home-impact">
-    <div class="wrap">
-      <div class="teaser-head">
-        <div><div class="eyebrow">U &amp; Impact <span class="bn" lang="bn">আমার গান : আপনার গান</span></div><h2>Every rupee, shown</h2></div>
-        <a class="btn ghost" href="impact.html">See the impact →</a>
-      </div>
-      <div class="bar" role="img" aria-label="60% artist support, 20% community and culture, 15% operations at cost, 5% artist security">
-        <i style="flex:60;background:#d68a4f"></i><i style="flex:20;background:#cdbcf2"></i><i style="flex:15;background:#7fd0c8"></i><i style="flex:5;background:#f4ede2"></i>
-      </div>
-      <div class="teaser-shares">
-        <div><b style="color:#d68a4f">60%</b><span>Artist support</span></div>
-        <div><b style="color:#cdbcf2">20%</b><span>Community &amp; culture</span></div>
-        <div><b style="color:#7fd0c8">15%</b><span>Operations, at cost</span></div>
-        <div><b>5%</b><span>Emergency fund</span></div>
-      </div>
-      <ul class="teaser-list">
-        <li>Learning spaces in the panchayats</li><li>Artist retreat: life behind the dotara</li><li>Music festival in every panchayat</li><li>Emergency fund for artists</li>
-      </ul>
-    </div>
-  </section>
-
   <!-- Artist Directory (blocks, panchayats and the archive records) -->
   <section class="section teaser" id="home-directory">
     <div class="wrap">
       <div class="teaser-head">
-        <div><div class="eyebrow">Artist Directory <span class="bn" lang="bn">আখড়া</span></div><h2>19 blocks, 181 panchayats, 509 records</h2></div>
+        <div><div class="eyebrow">Artist Directory <span class="bn" lang="bn">আখড়া</span></div><h2>19 blocks, 181 panchayats</h2></div>
         <a class="btn ghost" href="archive.html">Open the directory →</a>
       </div>
       <div class="dir-split">
@@ -162,9 +138,6 @@
             <img src="img/team/palash-mondal.jpg" alt="Palash Mondal" loading="lazy">
             <img src="img/team/pinaki.webp" alt="Pinaki Roy" loading="lazy">
             <img src="img/team/rabi.webp" alt="Rabiul Islam" loading="lazy">
-            <img src="img/team/soumic.webp" alt="Soumic Sarkar" loading="lazy">
-            <img src="img/team/rahul.webp" alt="Rahul" loading="lazy">
-            <img src="img/team/dipanjan.webp" alt="Dipanjan" loading="lazy">
           </div>
         </article>
         <article class="ab-card ab-num"><div class="ab-label"><span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab-k">Singers</p></div><span class="ab-n">38</span></article>
@@ -198,36 +171,6 @@
 (function () {
   var v = document.querySelector('#watch video');
   if (v) v.addEventListener('play', function () { if (SG.pause) SG.pause(); });
-})();
-
-/* Know the artist personally: portrait, story, life and songs of the artist in the film */
-(function () {
-  var box = document.getElementById('personal'); if (!box) return;
-  Promise.all([SG.people(), SG.load()]).then(function (r) {
-    var a = r[0].filter(function (x) { return x.name === box.dataset.artist; })[0]; if (!a) return;
-    var e = SG.esc, mine = '';
-    r[1].forEach(function (s, i) { if (s.artist === a.name) mine += SG.row(s, i); });
-    var facts = [['Village', a.village + (a.villageBn ? ' · ' + a.villageBn : '')], ['Block', a.block], ['Singing for', a.years ? a.years + ' years' : ''],
-      ['Tradition', SG.label(a.genre)], ['Plays', (a.instruments || []).join(', ')]].filter(function (f) { return f[1]; });
-    box.innerHTML =
-      '<div class="personal-photo"><img loading="lazy" src="' + e(SG.photo(a.image, 720, 900)) + '" alt="' + e(a.name) + '"></div>' +
-      '<div class="personal-body">' +
-        '<div class="eyebrow">Know the artist personally <span class="bn" lang="bn">শিল্পীকে কাছ থেকে চিনুন</span></div>' +
-        '<h3>' + e(a.name) + ' <span class="bn" lang="bn">' + e(a.nameBn) + '</span></h3>' +
-        '<p class="personal-story">' + e(a.about) + '</p>' +
-        (a.aboutBn ? '<p class="bn personal-story-bn" lang="bn">' + e(a.aboutBn) + '</p>' : '') +
-        '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + e(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
-        (mine ? '<div class="eyebrow" style="margin-top:22px">His songs</div><ul class="songs mini profile-songs">' + mine + '</ul>' : '') +
-        '<div class="personal-actions"><button class="btn" type="button" data-watch-film>▶ Watch his film</button>' +
-        '<a class="btn ghost" href="artists.html?artist=' + encodeURIComponent(a.name) + '">Full profile →</a></div>' +
-      '</div>';
-    box.querySelector('[data-watch-film]').addEventListener('click', function () {   // back up to the film, and play it
-      var v = document.querySelector('#watch video');
-      document.querySelector('.watch-frame').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (v) v.play().catch(function () {});
-    });
-    SG.paint();
-  });
 })();
 
 /* Home hero bento grid: video top left, song bottom left, song top right, video bottom right.
@@ -400,7 +343,7 @@
 (function () {
   SG.people().then(function (list) {
     var box = document.getElementById('homeArtists'); if (!box) return;
-    // Every artist, split over two rows that drift slowly in opposite directions (each row repeats once so the loop is seamless)
+    // Every artist, split over two rows
     var all = list.filter(function (a) { return a.image; }), half = Math.ceil(all.length / 2);
     function card(a) {
       return '<a class="mini-person sq" href="artists.html?artist=' + encodeURIComponent(a.name) + '">' +
@@ -408,16 +351,31 @@
         '<span class="sq-text"><b>' + SG.esc(a.name) + '</b><span>' + SG.esc(SG.label(a.genre)) + ' · ' + SG.esc(a.village) + '</span></span>' +
         '<i class="sq-go" aria-hidden="true"><svg viewBox="0 0 12 12" width="13" height="13"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>';
     }
-    function row(people, dir) {
-      var once = people.map(card).join('');
-      return '<div class="drift-row ' + dir + '"><div class="drift-track">' + once + '<span class="drift-copy" aria-hidden="true">' + once.replace(/<a /g, '<a tabindex="-1" ') + '</span></div></div>';
+    // Two still rows, each with its own arrows at its left and right (swiping works too)
+    function row(people) {
+      return '<div class="drift-line">' +
+        '<button class="drift-arrow prev" type="button" aria-label="Previous artists">‹</button>' +
+        '<div class="drift-row still"><div class="drift-track">' + people.map(card).join('') + '</div></div>' +
+        '<button class="drift-arrow next" type="button" aria-label="More artists">›</button></div>';
     }
-    box.innerHTML = row(all.slice(0, half), 'to-right') + row(all.slice(half), 'to-left');
+    box.innerHTML = row(all.slice(0, half)) + row(all.slice(half));
+    box.querySelectorAll('.drift-line').forEach(function (line) {
+      var r = line.querySelector('.drift-row'), prevB = line.querySelector('.prev'), nextB = line.querySelector('.next');
+      function edges() { prevB.disabled = r.scrollLeft < 8; nextB.disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 8; }
+      prevB.addEventListener('click', function () { r.scrollBy({ left: -r.clientWidth * .8, behavior: 'smooth' }); });
+      nextB.addEventListener('click', function () { r.scrollBy({ left: r.clientWidth * .8, behavior: 'smooth' }); });
+      r.addEventListener('scroll', edges, { passive: true });
+      edges();
+    });
   });
   fetch('data/blocks.json').then(function (r) { return r.json(); }).then(function (b) {
     var box = document.getElementById('homeBlocks'); if (!box) return;
+    // Artists counted in a block so far (the team's figure), shown on that block's button
+    var ARTISTS_IN = { 'Hingalganj': 591 };
     box.innerHTML = b.map(function (x) {
-      return '<a class="chip" href="archive.html#' + x.block.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '">' + SG.esc(x.block) + '</a>';
+      var n = ARTISTS_IN[x.block];
+      return '<a class="chip' + (n ? ' chip-count' : '') + '" href="archive.html#' + x.block.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '">' +
+        SG.esc(x.block) + (n ? ' <small>' + n + ' artists</small>' : '') + '</a>';
     }).join('');
   });
 })();
