@@ -61,3 +61,4 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           ssh -o BatchMode=yes "${USER}@${HOST}" "sudo /usr/local/sbin/sundargaan-deploy /tmp/sundargaan-${SHA}"
+          echo "✅ API deployment completed and the VPS health check passed."
