@@ -43,7 +43,16 @@
         <button class="btn ghost" type="button" id="surprise">Take me to a block</button>
       </div>
       <p class="count" id="dirCount">Loading the directory…</p>
-      <div id="districts"></div>
+      <!-- Left: the line-art map as navigation (pins open their block); right: the districts and blocks -->
+      <div class="dir-layout">
+        <aside class="dir-map" aria-label="Map of the 19 blocks">
+          <div class="map-card line-map">
+            <div class="map-stage" id="dirMap"><img src="img/map/sundarbans.svg" alt="Line map of the Indian Sundarbans" loading="lazy"></div>
+          </div>
+          <p class="dir-map-note"><i class="map-key"><em class="k-on"></em>Artists listed <em></em>Not yet</i> · Press a number to open its block.</p>
+        </aside>
+        <div id="districts"></div>
+      </div>
     </div>
   </section>
 
@@ -210,6 +219,37 @@
 <script src="js/members.js"></script>
 <script>
 SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/hero.js)
+
+/* Directory map: the 19 blocks as numbered pins; pressing one opens that block in the list beside it */
+(function () {
+  var stage = document.getElementById('dirMap'); if (!stage) return;
+  var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  Promise.all([
+    fetch('data/map-pins.json').then(function (r) { return r.json(); }),
+    fetch('data/blocks.json').then(function (r) { return r.json(); }),
+    SG.people()
+  ]).then(function (r) {
+    var at = r[0].pins, artists = {};
+    r[2].forEach(function (a) { artists[a.block] = (artists[a.block] || 0) + 1; });
+    stage.insertAdjacentHTML('beforeend', r[1].map(function (b, i) {
+      var p = at[b.block]; if (!p) return '';
+      var n = artists[b.block] || 0;
+      return '<a class="bm-pin' + (n ? ' on' : '') + '" href="#' + slug(b.block) + '" data-block="' + slug(b.block) + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' +
+        '<span>' + (i + 1) + '</span><em><b>' + SG.esc(b.block) + '</b>' + b.panchayats.length + ' panchayats' + (n ? ' · ' + n + ' artists' : '') + '</em></a>';
+    }).join(''));
+    // the pin of the block that is open lights up
+    function mark() {
+      var id = location.hash.slice(1);
+      stage.querySelectorAll('.bm-pin').forEach(function (a) { a.classList.toggle('here', a.dataset.block === id); });
+    }
+    addEventListener('hashchange', function () { if (stage.isConnected) mark(); });
+    document.addEventListener('toggle', function (e) {
+      if (!stage.isConnected || !e.target.matches || !e.target.matches('details.block') || !e.target.open) return;
+      stage.querySelectorAll('.bm-pin').forEach(function (a) { a.classList.toggle('here', a.dataset.block === e.target.id); });
+    }, true);
+    mark();
+  });
+})();
 
 /* Directory: districts, their blocks, and each block's gram panchayats (data/blocks.json).
    A block opens to show its panchayats. archive.html#hingalganj opens that block directly. */

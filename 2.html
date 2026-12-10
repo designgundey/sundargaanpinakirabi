@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-default-theme="clay">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-<title>Sundargaan · সুন্দরগান</title>
+<title>Sundargaan · সুন্দরগান (brown theme)</title>
 <meta name="description" content="Sundargaan: songs and stories from the tidal mangroves of the Sundarbans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
+<!-- The home page in the brown (footer-colour) theme, at /2. Make it from index.html: copy, then add data-default-theme="clay" to <html>. -->
 <body>
 
 <header class="page-head home-hero">
@@ -42,16 +43,34 @@
     </div>
   </section>
 
+  <!-- Watch: a film of one artist, played here. The first video tile in the hero plays this. -->
+  <section class="section watch" id="watch">
+    <div class="wrap">
+      <div class="teaser-head">
+        <div><div class="eyebrow">Watch <span class="bn" lang="bn">দেখুন</span></div><h2>Bishnupada Sarkar, at home in Kalitala</h2></div>
+        <a class="btn ghost" href="artists.html?artist=Bishnupada%20Sarkar">His story and songs →</a>
+      </div>
+      <div class="watch-frame">
+        <video controls playsinline preload="none" poster="media/bishnupada-sarkar.jpg" controlslist="nodownload" oncontextmenu="return false">
+          <source src="media/bishnupada-sarkar.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="watch-note">A Sundargaan film by Studio 1947. Bishnupada Sarkar is a veteran Bhatiyali singer and guru from Kalitala, Hingalganj.</p>
+      <!-- Know the artist personally: the person in the film, from data/artists-public.json -->
+      <div class="personal" id="personal" data-artist="Bishnupada Sarkar"></div>
+    </div>
+  </section>
+
   <!-- Philosophy and art: kept short on purpose -->
   <section class="section ethos" id="ethos">
     <div class="wrap">
       <div class="eyebrow">Our philosophy</div>
       <h2 class="ethos-title">The song belongs to the people who sing it.</h2>
       <div class="ethos-grid">
-        <div><b>Art</b><p>Bhatiyali, Baul, Lokgeet, Palagaan: the songs of the tide, the boat and the field, sung as they have always been sung.</p></div>
-        <div><b>Livelihood</b><p>A song should feed the singer. Most of what Sundargaan earns goes straight to the artists.</p></div>
-        <div><b>Community</b><p>Villages choose, learn and celebrate together, in their own panchayats.</p></div>
-        <div><b>At cost</b><p>We run at cost and show every rupee. No profit is taken from the music.</p></div>
+        <div><span class="ethos-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Art</b><p>Bhatiyali, Baul, Lokgeet, Palagaan: the songs of the tide, the boat and the field, sung as they have always been sung.</p></div>
+        <div><span class="ethos-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 6h10M7 10h10M13 10c0 3-2.5 4.5-6 4.5L15 21M7 6c4.5 0 6 1.700 6 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Livelihood</b><p>A song should feed the singer. Most of what Sundargaan earns goes straight to the artists.</p></div>
+        <div><span class="ethos-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5M16 11a2.5 2.5 0 1 0 0-5M17.5 15c1.9.4 3 1.9 3.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Community</b><p>Villages choose, learn and celebrate together, in their own panchayats.</p></div>
+        <div><span class="ethos-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>At cost</b><p>We run at cost and show every rupee. No profit is taken from the music.</p></div>
       </div>
     </div>
   </section>
@@ -65,7 +84,7 @@
         <div><div class="eyebrow">Artists <span class="bn" lang="bn">সুন্দরগানের শিল্পী</span></div><h2>The voices of the delta</h2></div>
         <a class="btn ghost" href="artists.html">Meet all the artists →</a>
       </div>
-      <div class="mini-people" id="homeArtists"></div>
+      <div class="drift" id="homeArtists"></div>
     </div>
   </section>
 
@@ -99,11 +118,26 @@
         <div><div class="eyebrow">Artist Directory <span class="bn" lang="bn">আখড়া</span></div><h2>19 blocks, 181 panchayats, 509 records</h2></div>
         <a class="btn ghost" href="archive.html">Open the directory →</a>
       </div>
-      <form class="teaser-search" action="archive.html#records" role="search">
-        <input name="q" type="search" placeholder="Search a name, art form or village" aria-label="Search the artist directory">
-        <button class="btn" type="submit">Search</button>
-      </form>
-      <div class="chips" id="homeBlocks"></div>
+      <div class="dir-split">
+        <div>
+          <form class="teaser-search" action="archive.html#records" role="search">
+            <input name="q" type="search" placeholder="Search a name, art form or village" aria-label="Search the artist directory">
+            <button class="btn" type="submit">Search</button>
+          </form>
+          <div class="chips" id="homeBlocks"></div>
+        </div>
+        <!-- Line-art map of the Indian Sundarbans (img/map/sundarbans.svg, drawn from OpenStreetMap data by tools/build_map.py)
+             with the 19 blocks pinned. Pin points are approximate block centres. Orange = artists already listed. -->
+        <figure class="map-card line-map">
+          <div class="map-stage" id="blockMap">
+            <img src="img/map/sundarbans.svg" alt="Line map of the Indian Sundarbans showing the rivers, the plain land in the north and the mangrove forest islands in the south" loading="lazy">
+          </div>
+          <figcaption>
+            <span><b>19 blocks of the Indian Sundarbans</b> <i class="map-key"><em class="k-on"></em>Artists listed <em></em>Not yet</i></span>
+            <small class="map-credit">Map data © OpenStreetMap contributors</small>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -151,19 +185,55 @@
 <script src="js/site.js"></script>
 <script src="js/members.js"></script>
 <script>
+/* Watch: the music stops while the film plays */
+(function () {
+  var v = document.querySelector('#watch video');
+  if (v) v.addEventListener('play', function () { if (SG.pause) SG.pause(); });
+})();
+
+/* Know the artist personally: portrait, story, life and songs of the artist in the film */
+(function () {
+  var box = document.getElementById('personal'); if (!box) return;
+  Promise.all([SG.people(), SG.load()]).then(function (r) {
+    var a = r[0].filter(function (x) { return x.name === box.dataset.artist; })[0]; if (!a) return;
+    var e = SG.esc, mine = '';
+    r[1].forEach(function (s, i) { if (s.artist === a.name) mine += SG.row(s, i); });
+    var facts = [['Village', a.village + (a.villageBn ? ' · ' + a.villageBn : '')], ['Block', a.block], ['Singing for', a.years ? a.years + ' years' : ''],
+      ['Tradition', SG.label(a.genre)], ['Plays', (a.instruments || []).join(', ')]].filter(function (f) { return f[1]; });
+    box.innerHTML =
+      '<div class="personal-photo"><img loading="lazy" src="' + e(SG.photo(a.image, 720, 900)) + '" alt="' + e(a.name) + '"></div>' +
+      '<div class="personal-body">' +
+        '<div class="eyebrow">Know the artist personally <span class="bn" lang="bn">শিল্পীকে কাছ থেকে চিনুন</span></div>' +
+        '<h3>' + e(a.name) + ' <span class="bn" lang="bn">' + e(a.nameBn) + '</span></h3>' +
+        '<p class="personal-story">' + e(a.about) + '</p>' +
+        (a.aboutBn ? '<p class="bn personal-story-bn" lang="bn">' + e(a.aboutBn) + '</p>' : '') +
+        '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + e(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        (mine ? '<div class="eyebrow" style="margin-top:22px">His songs</div><ul class="songs mini profile-songs">' + mine + '</ul>' : '') +
+        '<div class="personal-actions"><button class="btn" type="button" data-watch-film>▶ Watch his film</button>' +
+        '<a class="btn ghost" href="artists.html?artist=' + encodeURIComponent(a.name) + '">Full profile →</a></div>' +
+      '</div>';
+    box.querySelector('[data-watch-film]').addEventListener('click', function () {   // back up to the film, and play it
+      var v = document.querySelector('#watch video');
+      document.querySelector('.watch-frame').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (v) v.play().catch(function () {});
+    });
+    SG.paint();
+  });
+})();
+
 /* Home hero bento grid: video top left, song bottom left, song top right, video bottom right.
-   Add a video by filling in its YouTube id; until then the tile shows "Video coming soon". */
+   A video is either a film on this site (watch: the section it plays in) or a YouTube id; empty shows "Video coming soon". */
 (function () {
   var VIDEOS = [
-    { id: '', title: '', artist: '' },
+    { file: 'media/bishnupada-sarkar.mp4', title: 'Bishnupada Sarkar', artist: 'A film from Kalitala' },   // shows his portrait; plays the film in the tile
     { id: '', title: '', artist: '' }
   ];
   var box = document.getElementById('tiles');
   var e = SG.esc;
   function video(v, photo, where) {
-    var live = !!v.id;
-    return '<article class="bento-tile is-video ' + where + (live ? '' : ' unready') + '"' + (live ? ' data-video="' + e(v.id) + '"' : '') + '>' +
-      '<img loading="lazy" src="' + e(live ? 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg' : photo) + '" alt="">' +
+    var live = !!(v.id || v.watch || v.file);
+    return '<article class="bento-tile is-video ' + where + (live ? '' : ' unready') + '"' + (v.id ? ' data-video="' + e(v.id) + '"' : v.file ? ' data-file="' + e(v.file) + '"' : v.watch ? ' data-watch="' + e(v.watch) + '"' : '') + '>' +
+      '<img loading="lazy"' + (v.poster ? ' class="still"' : '') + ' src="' + e(v.id ? 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg' : v.poster || photo) + '" alt="">' +
       '<span class="bento-kind">Video</span>' +
       '<button class="bento-play" type="button" aria-label="' + (live ? 'Play the video ' + e(v.title) : 'Video coming soon') + '"' + (live ? '' : ' disabled') + '>' +
         '<svg viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></button>' +
@@ -175,12 +245,12 @@
       '<img loading="lazy" src="' + e(SG.photo(s.image, 480, 480)) + '" alt="' + e(s.artist) + '">' +
       '<span class="bento-kind">Song</span>' +
       '<button class="play bento-play" aria-label="Play ' + e(s.title) + '">' + SG.icons.play + '</button>' +
-      '<div class="bento-text"><b>' + e(s.title) + '</b><span>' + e(s.artist) + '</span></div>' +
+      '<div class="bento-text"><img class="bento-cover" loading="lazy" src="' + e(SG.photo(s.image, 96, 96)) + '" alt=""><b>' + e(s.title) + '</b><span>' + e(s.artist) + '</span></div>' +
     '</article>';
   }
   SG.load().then(function (songs) {
     // The same tiles on every visit: the first song by each of these artists (two songs, then two video photos)
-    var FEATURED = ['Bishnupada Sarkar', 'Sabita Baidya', 'Atiyar Gazi', 'Aparna Sarkar Baidya'];
+    var FEATURED = ['Atiyar Gazi', 'Sabita Baidya', 'Bishnupada Sarkar', 'Aparna Sarkar Baidya'];   // songs: Atiyar, Sabita · videos: Bishnupada, Aparna
     var seen = {}, picks = [];
     FEATURED.concat(songs.map(function (s) { return s.artist; })).forEach(function (name) {
       if (seen[name]) return;
@@ -194,7 +264,39 @@
       video(VIDEOS[1], photo(3), 'b-br');                                // bottom right: video
     SG.paint();
   });
-  box.addEventListener('click', function (ev) {                        // a video plays inside its own tile
+  box.addEventListener('click', function (ev) {                        // a film file: plays right inside its tile, over the portrait
+    var f = ev.target.closest('.is-video[data-file]');
+    if (!f || f.classList.contains('playing-film')) return;
+    f.classList.add('playing-film');
+    var vid = document.createElement('video');
+    vid.src = f.dataset.file; vid.controls = true; vid.playsInline = true; vid.autoplay = true;
+    vid.setAttribute('controlslist', 'nodownload'); vid.oncontextmenu = function () { return false; };
+    vid.className = 'tile-film';
+    vid.addEventListener('play', function () { if (SG.pause) SG.pause(); });
+    var img = f.querySelector(':scope > img'); img.replaceWith(vid);
+    var btn = f.querySelector('.bento-play'); if (btn) btn.hidden = true;
+    // Full-screen button in the top-right corner while the film plays (the tile is small, so its own controls are tight)
+    var full = document.createElement('button');
+    full.type = 'button'; full.className = 'bento-full'; full.setAttribute('aria-label', 'Watch full screen'); full.title = 'Full screen';
+    full.innerHTML = '<svg viewBox="0 0 14 14" width="16" height="16" aria-hidden="true"><path d="M5 1.5H1.5V5M9 1.5h3.5V5M5 12.5H1.5V9M9 12.5h3.5V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    full.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (vid.requestFullscreen) vid.requestFullscreen();
+      else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();       // iPhone
+    });
+    f.appendChild(full);
+    vid.play().catch(function () {});
+  });
+  box.addEventListener('click', function (ev) {                        // a film on this site: go to its section and play it
+    var w = ev.target.closest('.is-video[data-watch]');
+    if (w) {
+      var sec = document.querySelector(w.dataset.watch), vid = sec && sec.querySelector('video');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (vid) { if (SG.pause) SG.pause(); vid.play().catch(function () {}); }
+      return;
+    }
+  });
+  box.addEventListener('click', function (ev) {                        // a YouTube video plays inside its own tile
     var t = ev.target.closest('.is-video[data-video]'); if (!t || t.classList.contains('on')) return;
     t.classList.add('on');
     t.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.dataset.video) +
@@ -268,15 +370,40 @@
   });
 })();
 
+/* Home map: the 19 blocks as numbered pins on the line-art map. Hover shows the block; pressing opens it in the Directory. */
+(function () {
+  var stage = document.getElementById('blockMap'); if (!stage) return;
+  var AT = {"Hingalganj": [85.22, 21.37], "Hasnabad": [79.13, 12.82], "Sandeshkhali-I": [71.3, 28.21], "Sandeshkhali-II": [80.87, 36.76], "Haroa": [59.13, 10.26], "Minakhan": [64.35, 17.1], "Canning-I": [57.39, 35.05], "Canning-II": [47.83, 33.34], "Basanti": [57.39, 45.31], "Gosaba": [69.57, 47.88], "Kultali": [46.09, 56.43], "Joynagar-I": [36.52, 46.17], "Joynagar-II": [40.0, 52.15], "Mathurapur-I": [32.17, 50.44], "Mathurapur-II": [36.52, 60.7], "Sagar": [6.96, 90.63], "Namkhana": [20.0, 81.22], "Kakdwip": [16.52, 72.67], "Patharpratima": [31.3, 79.51]};                       // left %, top % on the map image (made by tools/build_map.py)
+  var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  Promise.all([fetch('data/blocks.json').then(function (r) { return r.json(); }), SG.people()]).then(function (r) {
+    var artists = {};
+    r[1].forEach(function (a) { artists[a.block] = (artists[a.block] || 0) + 1; });
+    stage.insertAdjacentHTML('beforeend', r[0].map(function (b, i) {
+      var at = AT[b.block]; if (!at) return '';
+      var n = artists[b.block] || 0;
+      return '<a class="bm-pin' + (n ? ' on' : '') + '" href="archive.html#' + slug(b.block) + '" style="left:' + at[0] + '%;top:' + at[1] + '%">' +
+        '<span>' + (i + 1) + '</span><em><b>' + SG.esc(b.block) + '</b>' + b.panchayats.length + ' panchayats' + (n ? ' · ' + n + ' artists' : '') + '</em></a>';
+    }).join(''));
+  });
+})();
+
 /* Home sections: six artists, and the 19 block names */
 (function () {
   SG.people().then(function (list) {
     var box = document.getElementById('homeArtists'); if (!box) return;
-    box.innerHTML = list.filter(function (a) { return a.image; }).slice(0, 6).map(function (a) {
-      return '<a class="mini-person" href="artists.html?artist=' + encodeURIComponent(a.name) + '">' +
-        '<img loading="lazy" src="' + SG.esc(SG.photo(a.image, 300, 300)) + '" alt="">' +
-        '<b>' + SG.esc(a.name) + '</b><span>' + SG.esc(SG.label(a.genre)) + ' · ' + SG.esc(a.village) + '</span></a>';
-    }).join('');
+    // Every artist, split over two rows that drift slowly in opposite directions (each row repeats once so the loop is seamless)
+    var all = list.filter(function (a) { return a.image; }), half = Math.ceil(all.length / 2);
+    function card(a) {
+      return '<a class="mini-person sq" href="artists.html?artist=' + encodeURIComponent(a.name) + '">' +
+        '<img loading="lazy" src="' + SG.esc(SG.photo(a.image, 480, 480)) + '" alt="">' +
+        '<span class="sq-text"><b>' + SG.esc(a.name) + '</b><span>' + SG.esc(SG.label(a.genre)) + ' · ' + SG.esc(a.village) + '</span></span>' +
+        '<i class="sq-go" aria-hidden="true"><svg viewBox="0 0 12 12" width="13" height="13"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>';
+    }
+    function row(people, dir) {
+      var once = people.map(card).join('');
+      return '<div class="drift-row ' + dir + '"><div class="drift-track">' + once + '<span class="drift-copy" aria-hidden="true">' + once.replace(/<a /g, '<a tabindex="-1" ') + '</span></div></div>';
+    }
+    box.innerHTML = row(all.slice(0, half), 'to-right') + row(all.slice(half), 'to-left');
   });
   fetch('data/blocks.json').then(function (r) { return r.json(); }).then(function (b) {
     var box = document.getElementById('homeBlocks'); if (!box) return;

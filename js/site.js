@@ -22,10 +22,25 @@
     ['JioSaavn', '', 'music'],
     ['Amazon Music', '', 'music']
   ];
+  // Small line icons for each platform (drawn in currentColor)
+  var SOCIAL_ICON = {
+    'Instagram': 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',
+    'YouTube': 'M2.5 8.5c0-2 1.2-3.3 3.2-3.4C7.5 5 9.700 5 12 5s4.500 0 6.300.1c2 .1 3.200 1.400 3.200 3.400v7c0 2-1.200 3.300-3.200 3.400-1.800.1-4 .1-6.300.1s-4.500 0-6.300-.1c-2-.1-3.200-1.400-3.200-3.400zM10 9v6l5-3z',
+    'Facebook': 'M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z',
+    'Spotify': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM7 9.5c3.500-1 7-.700 10 1M7.500 12.800c3-.800 6-.500 8.500.900M8 15.800c2.300-.600 4.600-.400 6.600.700',
+    'Apple Music': 'M9 18V6l11-2.500v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 15.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 9.500l11-2.500',
+    'YouTube Music': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM10.800 10v4l3.200-2z',
+    'JioSaavn': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 13v-2M10.700 15V9M13.300 14v-4M16 12.500v-1',
+    'Amazon Music': 'M10 14V5l8-1.500V12M10 14a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM18 12a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM4 18.500c4.500 2.300 11 2.300 16-.500M18 16.800l2 1.200-1.300 2'
+  };
+  function socialIcon(name) {
+    return '<svg class="soc-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + (SOCIAL_ICON[name] || '') +
+      '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
   function socialLinks(cls, kind) {      // kind: 'social' or 'music' for one group only, nothing for all
     return SOCIAL.filter(function (x) { return !kind || x[2] === kind; }).map(function (x) {
-      return x[1] ? '<a class="' + cls + '" href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>'
-                  : '<span class="' + cls + ' unlinked" tabindex="0" data-tip="Coming soon">' + x[0] + '</span>';
+      return x[1] ? '<a class="' + cls + ' soc" href="' + x[1] + '" target="_blank" rel="noopener">' + socialIcon(x[0]) + x[0] + '</a>'
+                  : '<span class="' + cls + ' soc unlinked" tabindex="0" data-tip="Coming soon">' + socialIcon(x[0]) + x[0] + '</span>';
     }).join('');
   }
 
@@ -79,6 +94,31 @@
   }
 
   /* ---------- Menu and search ---------- */
+  // Colour themes, chosen from the picker in the top bar and remembered in this browser.
+  // Teal is the site's own colours; the others are defined in css/pages.css (html[data-theme="…"]).
+  // ?theme=clay (or teal, mehendi, mitti, neel, jamun, kalo) in an address also picks one. A page can suggest its own with
+  // <html data-default-theme="clay"> (2.html); a visitor's saved choice still wins.
+  var THEMES = [['teal', 'Teal', '#0f2c2d'], ['clay', 'Brown', '#8f3008'], ['mehendi', 'Mehendi green', '#4f5d2f'], ['mitti', 'Mitti red', '#5e1f1a'],
+    ['neel', 'Neel indigo', '#22305a'], ['jamun', 'Jamun purple', '#4a2346'], ['kalo', 'Kalo charcoal', '#25221f']];
+  function setTheme(t, save) {
+    if (!THEMES.some(function (x) { return x[0] === t; })) t = 'teal';
+    var root = document.documentElement;
+    root.dataset.theme = t;
+    root.classList.toggle('theme-alt', t !== 'teal');
+    if (save) try { localStorage.setItem('sgTheme', t); } catch (e) {}
+    document.querySelectorAll('.theme-menu button').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.theme === t)); });
+  }
+  function theme(pageHtml) {
+    var saved = null;
+    try {
+      var want = new URLSearchParams(location.search).get('theme');
+      if (want) localStorage.setItem('sgTheme', want);
+      saved = localStorage.getItem('sgTheme');
+    } catch (e) {}
+    setTheme(saved || (pageHtml && pageHtml.getAttribute('data-default-theme')) || 'teal');
+  }
+  theme(document.documentElement);
+
   var nav = $('nav');
   if (nav) {
     nav.innerHTML =
@@ -89,6 +129,10 @@
       '</div>' +
       '<div class="right">' +
         '<button class="now-min" id="nowMin">Minimise' + ICON.back + '</button>' +
+        '<div class="theme-pick"><button class="theme-btn" type="button" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Colour theme" title="Colour theme"><i></i></button>' +
+          '<div class="theme-menu" id="themeMenu" role="menu" hidden>' + THEMES.map(function (t) {
+            return '<button type="button" role="menuitemradio" aria-checked="false" data-theme="' + t[0] + '"><span class="sw" style="background:' + t[2] + '"></span>' + t[1] + '</button>';
+          }).join('') + '</div></div>' +
         '<button class="login" type="button" id="donateTop" aria-haspopup="dialog">Donate</button>' +   // opens the donate popup; Log in is inside the menu
         '<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>' +
       '</div>' +
@@ -96,7 +140,8 @@
         return '<li><a href="' + m[0] + '"' + (m[0] === here ? ' aria-current="page"' : '') + '>' +
           m[1] + ' <span class="bn" lang="bn">' + m[2] + '</span></a></li>';
       }).join('') +
-        '<li class="menu-login"><a href="archive.html#join">Log in <span class="bn" lang="bn">লগ ইন</span></a></li>' +   // member login (Archive page)
+        '<li class="menu-login"><a href="archive.html#join">Log in <span class="bn" lang="bn">লগ ইন</span></a></li>' +   // both open the Sign in window (js/members.js)
+        '<li class="menu-login"><a href="audition.html">Sign up <span class="bn" lang="bn">সাইন আপ</span></a></li>' +
       '</ul>' +
       '<div class="search-panel" id="search">' +
         '<input id="sgQ" type="search" placeholder="Search Sundargaan" aria-label="Search the whole site" autocomplete="off">' +
@@ -111,15 +156,22 @@
       setTimeout(function () { wi = (wi + 1) % WORDS.length; word.textContent = WORDS[wi]; word.classList.remove('off'); }, 380);
     }, 2400);
 
-    // "Log in" in the menu opens the same Sign in window as the top-bar button (added by js/members.js)
-    var ml = nav.querySelector('.menu-login a');
-    if (ml) ml.addEventListener('click', function (e) {
+    // "Log in" and "Sign up" in the menu open the Sign in window from js/members.js (its top-bar button is hidden)
+    nav.querySelectorAll('.menu-login a').forEach(function (ml) { ml.addEventListener('click', function (e) {
       var acc = document.getElementById('accountBtn');
       if (!acc) return;                                   // no sign-in script on this page: follow the link
       e.preventDefault();
       if ($('burger').getAttribute('aria-expanded') === 'true') $('burger').click();
       acc.click();
-    });
+    }); });
+
+    // Colour theme picker
+    var tb = $('themeBtn'), tm = $('themeMenu');
+    setTheme(document.documentElement.dataset.theme);               // tick the current theme
+    tb.addEventListener('click', function (e) { e.stopPropagation(); tm.hidden = !tm.hidden; tb.setAttribute('aria-expanded', String(!tm.hidden)); });
+    tm.addEventListener('click', function (e) { var b = e.target.closest('[data-theme]'); if (!b) return; setTheme(b.dataset.theme, true); tm.hidden = true; tb.setAttribute('aria-expanded', 'false'); });
+    document.addEventListener('click', function (e) { if (!tm.hidden && !e.target.closest('.theme-pick')) { tm.hidden = true; tb.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tm.hidden) { tm.hidden = true; tb.focus(); } });
 
     // Donate popup from the top bar. The payment part comes from js/members.js (SGDonate), loaded on first use.
     $('donateTop').addEventListener('click', function () {
@@ -254,6 +306,14 @@
 
   /* ---------- Footer ---------- */
   var footer = $('footer');
+  // One footer partner: logo (or lettered badge), then role and name on two lines
+  function credit(href, logo, letters, role, name) {
+    var out = /^https?:/.test(href);
+    return '<a class="credit" href="' + href + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>' +
+      '<span class="credit-logo">' + (logo ? '<img src="' + logo + '" alt="">' : '<span>' + letters + '</span>') + '</span>' +
+      '<span class="credit-text"><small>' + role + '</small><b>' + name + '</b></span></a>';
+  }
+
   if (footer) {
     // River video behind the footer at 20% opacity. It only loads when the footer comes near the screen.
     footer.innerHTML = '<video class="foot-video" muted loop playsinline preload="none" poster="media/footer-river.jpg" aria-hidden="true" tabindex="-1"></video>' +
@@ -286,10 +346,12 @@
         '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>10</dt><dd>villages documented</dd></div>' +
         '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>60%</dt><dd>of funds go to artists</dd></div>' +
       '</dl>' +
-      '<div class="foot-credits">' +                                // the three credits, just above the bottom line
-        '<span>Managed by <a href="about.html#team">Eco Logical Foundation (ELF)</a></span>' +
-        '<span>Technology &amp; digital infrastructure by <a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a></span>' +
-        '<span>Partnered and supported by <a href="about.html#partners">Embee and others</a></span>' +
+      // The three partners: logo on the left; their role on the first line, the name on the second.
+      // ELF and Embee show a lettered badge until their logo files are added to img/partners/.
+      '<div class="foot-credits">' +
+        credit('about.html#team', '', 'ELF', 'Managed by', 'Eco Logical Foundation (ELF)') +
+        credit('https://1947.io', 'img/partners/studio-1947.svg', '', 'Technology &amp; digital infrastructure by', 'Studio 1947') +
+        credit('about.html#partners', 'img/partners/embee.svg', '', 'Partnered and supported by', 'Embee and others') +
       '</div>' +
       '<div class="foot-base">' +                                   // bottom line: copyright and back to top
         '<span>© 2026 Sundargaan</span>' +
@@ -559,6 +621,7 @@
       document.querySelector('header').replaceWith(head);
       document.querySelector('main').replaceWith(body);
       document.title = doc.title;
+      theme(doc.documentElement);   // the new page's colours
       doc.querySelectorAll('link[rel="stylesheet"]').forEach(function (l) {      // a stylesheet only the new page uses (css/pins.css)
         var href = l.getAttribute('href');
         if (!document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) {
@@ -807,5 +870,6 @@
   }
 
   window.SG = { social: socialLinks, load: load, people: people, row: row, card: card, label: label, photo: photo, esc: esc, icons: ICON, paint: paint,
+    pause: function () { if (!audio.paused) { audio.pause(); paint(); } },   // stop the music (when a film starts)
     on: function (fn) { listeners.push(fn); } };
 })();
