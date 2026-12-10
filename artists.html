@@ -80,6 +80,9 @@
     return '<svg viewBox="0 0 24 24" width="30" height="30"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
 
+  // Artists who have a film on the site, and where it plays
+  var FILMS = { 'Bishnupada Sarkar': 'index.html#watch' };
+
   function profile(a, list, songs) {
     var at = list.indexOf(a), prev = list[(at - 1 + list.length) % list.length], next = list[(at + 1) % list.length];
     var facts = [
@@ -107,6 +110,7 @@
         '<div class="profile-body">' +
           '<span class="tag">' + esc(label(a.genre)) + (tags.length ? ' · ' + esc(tags.join(' · ')) : '') + '</span>' +
           '<h2>' + esc(a.name) + ' <span class="bn" lang="bn">' + esc(a.nameBn) + '</span></h2>' +
+          (FILMS[a.name] ? '<a class="btn film-link" href="' + FILMS[a.name] + '">▶ Watch the film</a>' : '') +
 
 
           '<div class="eyebrow">Life in the delta</div>' +
