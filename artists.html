@@ -20,7 +20,6 @@
     <div class="bn bn-title" lang="bn">সুন্দরগানের শিল্পী</div>
     <h1>Artists</h1>
     <p class="lede">Voices rise from soil and everyday life, carrying memories across generations. Meet the people behind the songs.</p>
-    <p style="margin-top:26px"><a class="btn" href="audition.html">Are you a folk singer? Apply for an audition →</a></p>
   </div>
 </header>
 
@@ -53,16 +52,18 @@
   function link(name) { return 'artists.html?artist=' + encodeURIComponent(name); }
 
   function card(a) {
-    var plays = a.instruments.length ? a.instruments.join(' · ') : label(a.genre) + ' singer';
     return '<a class="glass story" href="' + link(a.name) + '" data-genre="' + esc(a.genre) + '">' +
       '<div class="thumb"><img loading="lazy" src="' + esc(SG.photo(a.image, 600, 750)) + '" alt="' + esc(a.name) + '"></div>' +
       '<span class="tag">' + esc(label(a.genre)) + '</span>' +
       '<h3>' + esc(a.name) + '</h3>' +
       '<span class="bn" lang="bn">' + esc(a.nameBn) + '</span>' +
       '<p class="excerpt">' + esc(a.about) + '</p>' +
-      '<span class="place">' + esc(plays) + '</span>' +
-      '<span class="place">' + esc(a.village) + (a.years ? ' · ' + a.years + ' years of singing' : '') + '</span>' +
-      '<span class="more">Know their story →</span>' +
+      // Location and years of singing, each with its own icon, under a dividing line (instruments are left out for now)
+      '<div class="story-meta">' +
+        (a.village ? '<span class="sm-item"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + esc(a.village) + (a.block ? ', ' + esc(a.block) : '') + '</span>' : '') +
+        (a.years ? '<span class="sm-item"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + a.years + ' years of singing</span>' : '') +
+      '</div>' +
+      '<span class="more">Know their story ↗</span>' +
       '</a>';
   }
 
@@ -95,12 +96,13 @@
     var mine = '';
     songs.forEach(function (s, i) { if (s.artist === a.name) mine += SG.row(s, i); });
     var tags = (a.tags || []).filter(function (t) { return t !== 'Sundarbans'; });
+    var SHOW_INSTRUMENTS = false, SHOW_FILMS = false;   // both hidden for now (2026-12-10): set to true to bring back
     var inst = a.instruments || [], instBn = a.instrumentsBn || [];
 
     return '<a class="btn ghost" href="artists.html">← All artists</a>' +
       '<div class="profile">' +
         '<div class="profile-side">' +                                 // left: the portrait, with their story under it
-          '<div class="profile-photo"><img src="' + esc(SG.photo(a.image, 900, 1125)) + '" alt="' + esc(a.name) + '"></div>' +
+          '<div class="profile-photo" data-artist-photo="' + esc(a.name) + '"><img src="' + esc(SG.photo(a.image, 900, 1125)) + '" alt="' + esc(a.name) + '"></div>' +
           '<div class="profile-story">' +
             '<div class="eyebrow">Their story</div>' +
             '<p class="story-text">' + esc(a.about) + '</p>' +
@@ -110,13 +112,13 @@
         '<div class="profile-body">' +
           '<span class="tag">' + esc(label(a.genre)) + (tags.length ? ' · ' + esc(tags.join(' · ')) : '') + '</span>' +
           '<h2>' + esc(a.name) + ' <span class="bn" lang="bn">' + esc(a.nameBn) + '</span></h2>' +
-          (FILMS[a.name] ? '<a class="btn film-link" href="' + FILMS[a.name] + '">▶ Watch the film</a>' : '') +
+          (SHOW_FILMS && FILMS[a.name] ? '<a class="btn film-link" href="' + FILMS[a.name] + '">▶ Watch the film</a>' : '') +
 
 
           '<div class="eyebrow">Life in the delta</div>' +
           '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
 
-          (inst.length ?
+          (SHOW_INSTRUMENTS && inst.length ?   // hidden for now (2026-12-10): set SHOW_INSTRUMENTS to true to bring it back
             '<div class="eyebrow">Instruments</div>' +
             '<div class="instruments">' + inst.map(function (name, i) {
               return '<div class="glass inst"><span class="inst-ic" aria-hidden="true">' + instIcon(name) + '</span><b>' + esc(name) + '</b>' + (instBn[i] ? '<span class="bn" lang="bn">' + esc(instBn[i]) + '</span>' : '') + '</div>';

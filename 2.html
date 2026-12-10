@@ -24,14 +24,14 @@
   <div class="wrap home-grid">
     <div class="home-text">
       <img class="hero-logo" src="img/sundargaan-logo.svg" alt="Sundargaan সুন্দরগান" width="395" height="302">
-      <h1>Songs of the<br><em>Sundarbans</em>.</h1>
+      <h1>Songs of the<br><em>Sundarbans</em></h1>
       <div class="home-actions">
-        <a class="btn" href="artists.html">Meet the artists</a>
-        <a class="btn ghost" href="audition.html">Apply for an audition</a>
+        <a class="btn btn-go" href="artists.html">Meet the artists <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn ghost btn-go" href="audition.html">Apply for an audition <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
-    <!-- Bento grid: video and song on the left, song and video on the right. Videos are set in VIDEOS in the script below. -->
-    <div class="bento" id="tiles" aria-label="Songs and videos from Sundargaan artists"></div>
+    <!-- Hero cards: four songs, set in FEATURED in the script below. -->
+    <div class="bento" id="tiles" aria-label="Songs from Sundargaan artists"></div>
   </div>
 </header>
 
@@ -44,22 +44,6 @@
       <button class="rail-arrow next" id="meetNext" aria-label="Next artist">›</button>
       <div class="meet-stage" id="meetGrid"></div>
       <div class="meet-dots" id="meetDots" role="tablist" aria-label="The four artists"></div>
-    </div>
-  </section>
-
-  <!-- Watch: a film of one artist, played here. The first video tile in the hero plays this. -->
-  <section class="section watch" id="watch">
-    <div class="wrap">
-      <div class="teaser-head">
-        <div><div class="eyebrow">Watch <span class="bn" lang="bn">দেখুন</span></div><h2>Bishnupada Sarkar, at home in Kalitala</h2></div>
-        <a class="btn ghost" href="artists.html?artist=Bishnupada%20Sarkar">His story and songs →</a>
-      </div>
-      <div class="watch-frame">
-        <video controls playsinline preload="none" poster="media/bishnupada-sarkar.jpg" controlslist="nodownload" oncontextmenu="return false">
-          <source src="media/bishnupada-sarkar.mp4" type="video/mp4">
-        </video>
-      </div>
-      <p class="watch-note">A Sundargaan film by Studio 1947. Bishnupada Sarkar is a veteran Bhatiyali singer and guru from Kalitala, Hingalganj.</p>
     </div>
   </section>
 
@@ -91,7 +75,7 @@
   </section>
 
 
-  <!-- Artist Directory (blocks, panchayats and the archive records) -->
+  <!-- Artist Directory (blocks and panchayats) -->
   <section class="section teaser" id="home-directory">
     <div class="wrap">
       <div class="teaser-head">
@@ -100,8 +84,8 @@
       </div>
       <div class="dir-split">
         <div>
-          <form class="teaser-search" action="archive.html#records" role="search">
-            <input name="q" type="search" placeholder="Search a name, art form or village" aria-label="Search the artist directory">
+          <form class="teaser-search" action="archive.html" role="search">
+            <input name="q" type="search" placeholder="Search a block or a panchayat" aria-label="Search the artist directory">
             <button class="btn" type="submit">Search</button>
           </form>
           <div class="chips" id="homeBlocks"></div>
@@ -203,7 +187,7 @@
   }
   SG.load().then(function (songs) {
     // The same tiles on every visit: the first song by each of these artists (two songs, then two video photos)
-    var FEATURED = ['Aparna Sarkar Baidya', 'Sabita Baidya', 'Bishnupada Sarkar', 'Atiyar Gazi'];   // songs: Aparna, Sabita · videos: Bishnupada, Atiyar
+    var FEATURED = ['Kanika Bauliya', 'Sabita Baidya', 'Bishnupada Sarkar', 'Atiyar Gazi'];   // all four are songs (no videos on the home page)
     var seen = {}, picks = [];
     FEATURED.concat(songs.map(function (s) { return s.artist; })).forEach(function (name) {
       if (seen[name]) return;
@@ -211,10 +195,10 @@
     });
     var photo = function (n) { return picks[n] != null ? SG.photo(songs[picks[n]].image, 900, 600) : 'img/hero.png'; };
     box.innerHTML =
-      video(VIDEOS[0], photo(2), 'b-tl') +                               // top left: video
-      song(songs[picks[0]], picks[0], 'b-bl') +                          // bottom left: song
-      song(songs[picks[1]], picks[1], 'b-tr') +                          // top right: song
-      video(VIDEOS[1], photo(3), 'b-br');                                // bottom right: video
+      song(songs[picks[2]], picks[2], 'b-tl') +                          // Bishnupada
+      song(songs[picks[0]], picks[0], 'b-bl') +                          // Kanika
+      song(songs[picks[3]], picks[3], 'b-br') +                          // Atiyar
+      song(songs[picks[1]], picks[1], 'b-tr');                           // Sabita, last in the centred row
     SG.paint();
   });
   box.addEventListener('click', function (ev) {                        // a film file: plays right inside its tile, over the portrait
@@ -257,23 +241,24 @@
   });
 })();
 
-/* Know the artist: four big cards shown one at a time. Sabita, Bishnupada and Atiyar always; one more picked at random. */
+/* Know the artist: every artist, one big card at a time, the most senior (longest singing) first. */
 (function () {
   var grid = document.getElementById('meetGrid'), FIXED = ['Sabita Baidya', 'Bishnupada Sarkar', 'Atiyar Gazi'];
   Promise.all([SG.people(), SG.load()]).then(function (r) {
     var sings = {}, by = {};
     r[1].forEach(function (s) { sings[s.artist] = (sings[s.artist] || 0) + 1; });
     r[0].forEach(function (a) { by[a.name] = a; });
-    var others = r[0].filter(function (a) { return FIXED.indexOf(a.name) < 0 && sings[a.name]; });
-    var picks = FIXED.map(function (n) { return by[n]; }).filter(Boolean);
-    if (others.length) picks.push(others[Math.floor(Math.random() * others.length)]);
+    // Every artist with songs, the senior ones first (most years of singing), so all the gurus are always here
+    var picks = r[0].filter(function (a) { return sings[a.name] && a.image; })
+      .sort(function (x, y) { return (+y.years || 0) - (+x.years || 0) || x.name.localeCompare(y.name); });
 
     // One big card per artist: portrait in a glass box, then name, story, details and songs.
     // The four cards are shown one after another, each turning over to reveal the next.
-    grid.innerHTML = picks.slice(0, 4).map(function (a, i) {
-      var facts = [['Village', a.village], ['Block', a.block], ['Singing for', a.years ? a.years + ' years' : ''], ['Plays', (a.instruments || []).join(', ')]];
+    grid.innerHTML = picks.map(function (a, i) {
+      var facts = [['Village', a.village, 'pin'], ['Block', a.block, 'grid'], ['Singing for', a.years ? a.years + ' years' : '', 'note']];   // instruments ("Plays") left out for now
       var mine = '';
-      r[1].forEach(function (s, n) { if (s.artist === a.name) mine += SG.row(s, n); });
+      var shown = 0;
+      r[1].forEach(function (s, n) { if (s.artist === a.name && shown < 4) { mine += SG.row(s, n); shown++; } });   // up to four songs, so every card is about the same height
       return '<div class="meet-panel' + (i ? '' : ' on') + '">' +
         '<div class="know">' +
           '<a class="glass know-photo" href="artists.html?artist=' + encodeURIComponent(a.name) + '"><div class="thumb"><img loading="lazy" src="' + SG.esc(SG.photo(a.image, 720, 900)) + '" alt="' + SG.esc(a.name) + '"></div></a>' +
@@ -283,7 +268,7 @@
             '<p>' + SG.esc(a.about) + '</p>' +
             (a.aboutBn ? '<p class="bn" lang="bn">' + SG.esc(a.aboutBn) + '</p>' : '') +
             '<dl class="facts">' + facts.filter(function (f) { return f[1]; }).map(function (f) {
-              return '<div><dt>' + f[0] + '</dt><dd>' + SG.esc(f[1]) + '</dd></div>';
+              return '<div' + (f[2] ? ' data-ic="' + f[2] + '"' : '') + '><dt>' + f[0] + '</dt><dd>' + SG.esc(f[1]) + '</dd></div>';
             }).join('') + '</dl>' +
             (mine ? '<ul class="songs mini">' + mine + '</ul>' : '') +
           '</div>' +
@@ -293,7 +278,7 @@
 
     // Four small dots: which of the four is showing. Pressing a dot turns to that artist.
     var dots = document.getElementById('meetDots'), panels = grid.querySelectorAll('.meet-panel'), at = 0, held = false;
-    dots.innerHTML = picks.slice(0, 4).map(function (a, i) {
+    dots.innerHTML = picks.map(function (a, i) {
       return '<button role="tab" aria-label="' + SG.esc(a.name) + '" data-i="' + i + '"></button>';
     }).join('');
     function turn(to) {
@@ -304,11 +289,13 @@
       setTimeout(function () { from.classList.remove('out'); }, 700);
       at = to;
       dots.querySelectorAll('button').forEach(function (d, n) { d.setAttribute('aria-selected', n === at); });
+      var cnt = document.getElementById('meetCount'); if (cnt) cnt.textContent = (at + 1) + ' / ' + panels.length;
     }
     dots.addEventListener('click', function (e) { var d = e.target.closest('button'); if (d) turn(+d.dataset.i); });
     document.getElementById('meetPrev').addEventListener('click', function () { turn((at - 1 + panels.length) % panels.length); });   // side arrows
     document.getElementById('meetNext').addEventListener('click', function () { turn((at + 1) % panels.length); });
     dots.querySelector('button').setAttribute('aria-selected', 'true');
+    dots.insertAdjacentHTML('afterend', '<p class="meet-count" id="meetCount">1 / ' + panels.length + '</p>');
 
     // Move on by itself every few seconds; wait while the pointer is on the card or a key is focused inside it
     var stage = document.getElementById('meet');

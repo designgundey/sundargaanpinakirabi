@@ -51,6 +51,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Accept-Ranges", "bytes")
+        # Preview only: the browser checks for a newer copy of each page, script and stylesheet every time
+        if re.search(r"\.(html|js|css|json|svg)$|/$", self.path.split("?")[0]):
+            self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
     def copyfile(self, source, outputfile):

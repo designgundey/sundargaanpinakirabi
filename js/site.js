@@ -16,6 +16,8 @@
     ['Instagram', 'https://www.instagram.com/sundargaan2025/', 'social'],
     ['YouTube', '', 'social'],
     ['Facebook', '', 'social'],
+    ['LinkedIn', '', 'social'],
+    ['Bluesky', '', 'social'],
     ['Spotify', '', 'music'],
     ['Apple Music', '', 'music'],
     ['YouTube Music', '', 'music'],
@@ -26,6 +28,8 @@
   var SOCIAL_ICON = {
     'Instagram': 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',
     'YouTube': 'M2.5 8.5c0-2 1.2-3.3 3.2-3.4C7.5 5 9.700 5 12 5s4.500 0 6.300.1c2 .1 3.200 1.400 3.200 3.400v7c0 2-1.200 3.300-3.200 3.400-1.800.1-4 .1-6.300.1s-4.500 0-6.300-.1c-2-.1-3.200-1.400-3.200-3.400zM10 9v6l5-3z',
+    'LinkedIn': 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 10.500V16M8 7.700v.01M11.500 16v-5.500M11.500 13a2.500 2.500 0 0 1 5 0v3',
+    'Bluesky': 'M12 11.200C10.600 8.400 7 5.200 4.700 4.800 3.300 4.600 3 5.900 3.300 7.900c.400 2.400 2.400 3.200 4.500 3-2.400.500-3.400 1.900-2 3.500 2.300 2.500 4.900.600 6.200-2.300 1.300 2.900 3.900 4.800 6.200 2.300 1.400-1.600.400-3-2-3.500 2.100.200 4.100-.600 4.500-3 .300-2 0-3.300-1.400-3.100C17 5.200 13.400 8.400 12 11.200z',
     'Facebook': 'M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z',
     'Spotify': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM7 9.5c3.500-1 7-.700 10 1M7.500 12.800c3-.800 6-.500 8.500.900M8 15.800c2.300-.600 4.600-.400 6.600.700',
     'Apple Music': 'M9 18V6l11-2.500v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 15.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 9.500l11-2.500',
@@ -47,8 +51,9 @@
   var MENU = [
     ['about.html', 'About', 'সুন্দরগান'],
     ['artists.html', 'Artists', 'সুন্দরগানের শিল্পী'],
-    ['archive.html', 'Directory', 'আখড়া'],
-    ['impact.html', 'U &amp; Impact', 'আমার গান : আপনার গান : সুন্দরগান']
+    ['archive.html', 'Directory', 'আখড়া']
+    // Hidden for now (user, 2026-12-10). Put it back to show U & Impact in the menu and footer again:
+    // ['impact.html', 'U &amp; Impact', 'আমার গান : আপনার গান : সুন্দরগান']
   ];
   var here = location.pathname.split('/').pop() || 'index.html';
   // "away" = any page other than home; with "scrolled" it decides when the Home button shows
@@ -106,8 +111,8 @@
   if (nav) {
     nav.innerHTML =
       '<div class="left">' +
-        // Home button: appears once you are away from the top of the home page (styled in css/pages.css)
-        '<a class="home" href="index.html" aria-label="Home" title="Home"><svg viewBox="0 0 18 18" width="19" height="19" aria-hidden="true"><path d="M2.5 8.2L9 2.5l6.5 5.7M4.3 7v8.5h3.5V11h2.4v4.5h3.5V7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
+        // Home button (the Sundargaan logo): appears once you are away from the top of the home page (styled in css/pages.css)
+        '<a class="home" href="index.html" aria-label="Sundargaan home" title="Home"><img class="home-mark" src="img/favicon.svg" alt="" width="64" height="64"><img class="home-full" src="img/sundargaan-logo.svg" alt="" width="395" height="302"></a>' +
         '<button class="find" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="search"><span id="findIcon">' + ICON.search + '</span><span class="txt">Search <span class="word" id="findWord">Sundargaan</span></span></button>' +
       '</div>' +
       '<div class="right">' +
@@ -120,9 +125,11 @@
           m[1] + ' <span class="bn" lang="bn">' + m[2] + '</span></a></li>';
       }).join('') +
         // One menu item for both; it opens the Sign in window (js/members.js)
-        '<li class="menu-login"><a href="archive.html#join">Login &amp; Signup <span class="bn" lang="bn">লগইন ও সাইন আপ</span></a></li>' +
+        '<li class="menu-donate"><a href="#" id="donateMenu">Donate <span class="bn" lang="bn">দান করুন</span></a></li>' +   // opens the donate popup
+        '<li class="menu-login" hidden><a href="archive.html#join">Login &amp; Signup <span class="bn" lang="bn">লগইন ও সাইন আপ</span></a></li>' +
       '</ul>' +
       '<div class="search-panel" id="search">' +
+        '<button type="button" class="search-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Close</span></button>' +
         '<input id="sgQ" type="search" placeholder="Search Sundargaan" aria-label="Search the whole site" autocomplete="off">' +
         '<p class="count" id="sgHint">Search songs, singers, the archive and pages.</p>' +
         '<ul class="songs mini" id="sgResults"></ul>' +
@@ -144,6 +151,12 @@
       acc.click();
     }); });
 
+    // Donate now lives in the menu: close the menu, then open the same popup
+    $('donateMenu').addEventListener('click', function (e) {
+      e.preventDefault();
+      if ($('burger').getAttribute('aria-expanded') === 'true') $('burger').click();
+      $('donateTop').click();
+    });
     // Donate popup from the top bar. The payment part comes from js/members.js (SGDonate), loaded on first use.
     $('donateTop').addEventListener('click', function () {
       var dlg = $('donatePop');
@@ -181,10 +194,12 @@
       sp.classList.toggle('open', what === 'search'); sb.setAttribute('aria-expanded', what === 'search');
       document.body.style.overflow = what ? 'hidden' : '';
       document.body.classList.toggle('menu-open', what === 'menu');
+      document.body.classList.toggle('search-open', what === 'search');
       if (what === 'search') { people(); if (!sq.value.trim()) suggest(); setTimeout(function () { sq.focus(); }, 60); }
     };
     b.addEventListener('click', function () { show(m.classList.contains('open') ? null : 'menu'); });
     sb.addEventListener('click', function () { show(sp.classList.contains('open') ? null : 'search'); });
+    $('searchClose').addEventListener('click', function () { show(null); });
     m.addEventListener('click', function (e) { if (e.target.closest('a')) show(null); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(null); });
 
@@ -194,7 +209,7 @@
       ['about.html', 'About', 'who we are living archive cultural platform team people partners Pinaki Roy Eco Logical Foundation ELF Rabiul Islam Studio 1947 Iman Chakraborty Palash Mondal Sundarbaan Unayan Bhavan Abir Chakroborty mission Embee partners supporters hosted managed team সুন্দরগান'],
       ['artists.html', 'Artists', 'singers musicians folk artists bhatiyali baul lokgeet palagaan voices সুন্দরগানের শিল্পী'],
       ['archive.html', 'Artist Directory', 'directory blocks panchayats gram panchayat GP districts North South 24 Parganas map art forms artefacts instruments dhol khanjani dotara villages records documentation voices know the artist follow join us member login sign in donate donation আখড়া'],
-      ['impact.html', 'U & Impact', 'money funds donate support contribution transparency CSR corporate social responsibility emergency fund learning space panchayat festival artist retreat dotara voting awards pin code donor circle membership rates at cost overheads 60% artist support community culture Chorcha Kendra music festival Gurukul Academy insurance health streaming YouTube booking আমার গান আপনার গান'],
+      // ['impact.html', 'U & Impact', 'money funds donate support contribution transparency CSR corporate social responsibility emergency fund learning space panchayat festival artist retreat dotara voting awards pin code donor circle membership rates at cost overheads 60% artist support community culture Chorcha Kendra music festival Gurukul Academy insurance health streaming YouTube booking আমার গান আপনার গান'],
       ['listen.html', 'Listen', 'songs music play player all songs গান শুনুন'],
       ['audition.html', 'Audition', 'apply audition join new artist singer sign up register Google judges selection গান শোনান']
     ];
@@ -246,15 +261,6 @@
         var found = [];
         r[0].forEach(function (s, i) { if (has(s.title + ' ' + s.artist + ' ' + s.artistBn + ' ' + s.genre, term)) found.push(row(s, i)); });
         group('Songs', found);
-        var sings = {};                               // archive names that have songs get a play button too
-        r[0].forEach(function (s) { sings[s.artist] = s.image; });
-        group('Archive', r[2].filter(function (x) { return has(x.t + ' ' + x.s + ' ' + x.l + ' ' + x.c, term); }).map(function (x) {
-          var sub = x.s + ' · ' + x.l + ' · ' + x.c;
-          if (sings[x.t]) return '<li data-artist-row="' + esc(x.t) + '"><button class="play" aria-label="Play ' + esc(x.t) + '">' + ICON.play + '</button>' +
-            '<img loading="lazy" src="' + esc(photo(sings[x.t], 96, 96)) + '" alt="">' +
-            '<div class="what"><b>' + esc(x.t) + '</b><span>' + esc(sub) + '</span></div></li>';
-          return link('archive.html?q=' + encodeURIComponent(x.t), x.t, sub);
-        }), link('archive.html?q=' + encodeURIComponent(raw), 'See every match in the archive', 'Opens the archive with this search'));
         // Directory: blocks and gram panchayats
         var places = [];
         r[3].forEach(function (b) {
@@ -278,42 +284,45 @@
   /* ---------- Footer ---------- */
   var footer = $('footer');
   // One footer partner: logo (or lettered badge), then role and name on two lines
-  function credit(href, logo, letters, role, name) {
+  function credit(href, logo, letters, role, name, tagline) {
     var out = /^https?:/.test(href);
     return '<a class="credit" href="' + href + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>' +
       '<span class="credit-logo">' + (logo ? '<img src="' + logo + '" alt="">' : '<span>' + letters + '</span>') + '</span>' +
-      '<span class="credit-text"><small>' + role + '</small><b>' + name + '</b></span></a>';
+      '<span class="credit-text"><small>' + role + '</small><b>' + name + '</b>' + (tagline ? '<em class="credit-tag">' + tagline + '</em>' : '') + '</span></a>';
   }
 
   if (footer) {
     // River video behind the footer at 20% opacity. It only loads when the footer comes near the screen.
     footer.innerHTML = '<video class="foot-video" muted loop playsinline preload="none" poster="media/footer-river.jpg" aria-hidden="true" tabindex="-1"></video>' +
+      '<div class="foot-faces" id="footFaces"></div>' +          // the artists, small round portraits in a row along the footer's top edge
       '<div class="wrap">' +
       '<div class="foot-top">' +
         '<div class="foot-brand">' +
           '<a class="foot-logo" href="index.html"><img src="img/sundargaan-logo.svg" alt="Sundargaan সুন্দরগান" width="395" height="302"></a>' +
           '<p>Preserving and celebrating the living musical heritage of the Sundarbans. A digital sanctuary where memories of soil and tide rise through song.</p>' +
+          '<p class="foot-copy">© 2026 Sundargaan</p>' +
         '</div>' +
-        '<nav class="foot-col" aria-label="Pages"><h4>Pages</h4>' + MENU.map(function (m) {
+        // One "Explore" list: the menu pages, then all songs
+        '<nav class="foot-col foot-links" aria-label="Explore"><h4>Explore</h4>' + MENU.map(function (m) {
           return '<a href="' + m[0] + '">' + m[1] + '</a>';
-        }).join('') + '</nav>' +
-        '<div class="foot-col"><h4>Explore</h4>' +
-          '<a href="listen.html?view=songs">All songs</a>' +
-          '<a href="artists.html">Singers</a>' +
-          '<a href="artists.html">Know the artists</a>' +
-          '<a href="archive.html?cat=Art%20forms">Art forms</a>' +
-          '<a href="archive.html?cat=Artists">Artists</a>' +
-          '<a href="archive.html?cat=Artefacts">Artefacts</a>' +
-        '</div>' +
+        }).join('') +
+          '<a href="listen.html?view=songs">All songs</a>' +      // "Singers" and "Know the artists" went to the same page as Artists, so they are not repeated
+        '</nav>' +
         '<div class="foot-col foot-join"><h4>Join us</h4>' +
           '<div class="foot-join-cols"><div>' + socialLinks('', 'social') + '</div>' +
           '<div>' + socialLinks('', 'music') + '</div></div>' +
         '</div>' +
       '</div>' +
+      // Donation: one box of its own (the button opens the same donate popup as the menu)
+      '<div class="foot-donate">' +
+        '<div><h4>Support the artists <span class="bn" lang="bn">শিল্পীদের পাশে দাঁড়ান</span></h4>' +
+        '<p>Every gift goes to the folk singers of the Sundarbans: their songs, their instruments and their livelihood.</p></div>' +
+        '<button type="button" class="foot-donate-btn" id="footDonate">Donate <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
+      '</div>' +
       '<dl class="foot-stats">' +
         '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>38</dt><dd>singers</dd></div>' +
         '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>114</dt><dd>songs</dd></div>' +
-        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 7h18v13H3zM2 4h20v3H2zM10 11h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>509</dt><dd>archive entries</dd></div>' +
+        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>19</dt><dd>blocks of the Sundarbans</dd></div>' +
         '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>10</dt><dd>villages documented</dd></div>' +
         '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>60%</dt><dd>of funds go to artists</dd></div>' +
       '</dl>' +
@@ -321,18 +330,76 @@
       // ELF and Embee show a lettered badge until their logo files are added to img/partners/.
       '<div class="foot-cta" id="footCta" hidden></div>' +           // a page can put its closing call here (the Impact page does)
       '<div class="foot-credits">' +
-        credit('about.html#team', '', 'ELF', 'Managed by', 'Eco Logical Foundation (ELF)') +
+        credit('about.html#team', 'img/partners/elf-mark.svg', '', 'Managed by', 'The Eco Logical Foundation', 'Reconnect with nature.') +
         credit('https://1947.io', 'img/partners/studio-1947.svg', '', 'Technology &amp; digital infrastructure by', 'Studio 1947') +
         credit('about.html#partners', 'img/partners/embee.svg', '', 'Partnered and supported by', 'Embee and others') +
       '</div>' +
+      // While music plays and the footer is in view: one play/pause button in the centre, the spectrum edge to edge behind it
+      '<div class="foot-music" aria-hidden="false"><canvas class="foot-wave" id="footWave" aria-hidden="true"></canvas>' +
+        '<span class="foot-boat" aria-hidden="true"></span>' +       // the country boat sails on top of the water as the song goes on
+        '<div class="foot-ctl">' +
+          '<button type="button" class="foot-step flip" id="footPrev" aria-label="Previous song">' + ICON.next + '</button>' +
+          '<button type="button" class="foot-play" id="footPlay" aria-label="Play">' + ICON.play + '</button>' +
+          '<button type="button" class="foot-step" id="footNext" aria-label="Next song">' + ICON.next + '</button>' +
+        '</div></div>' +
       '<div class="foot-base">' +                                   // bottom line: copyright and back to top
-        '<span>© 2026 Sundargaan</span>' +
-        '<a href="#" id="toTop">Back to top ↑</a>' +
+        '<span aria-hidden="true"></span>' +                         // (the © line now sits under the footer description)
+        '<a href="#" id="toTop" class="to-top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
       '</div>' +
       '</div>';
   }
 
   if (footer) {
+    var fp = $('footPlay'); if (fp) { footer.appendChild(fp.closest('.foot-music'));
+      // the controls sit in the copyright line itself: © on the left, controls in the centre, Back to top on the right
+      // (the controls stay on the water, centred on the dotted song line; Back to top joins them at the right)
+      var tt = $('toTop'); if (tt) fp.closest('.foot-music').appendChild(tt);
+      // The footer controls always run through the whole collection, whichever list the song was started from
+      var whole = function (d) { load().then(function () {
+        var all = songs.map(function (_, n) { return n; });
+        if (now < 0) { play(d > 0 ? 0 : all.length - 1, all); return; }
+        play((now + d + all.length) % all.length, all);
+      }); };
+      // The song's progress: a gradient line along the very bottom edge of the footer (press it to jump)
+      var fpr = document.createElement('div'); fpr.className = 'foot-prog'; fpr.innerHTML = '<b></b>'; footer.appendChild(fpr);
+      fpr.addEventListener('click', function (ev) {
+        var r = fpr.getBoundingClientRect();
+        if (audio.duration) audio.currentTime = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * audio.duration;
+      });
+      // Drag the boat along the water to move through the song
+      var boat = footer.querySelector('.foot-boat'), lane = footer.querySelector('.foot-music');   // (not called "water": that is the drawing function)
+      if (boat && lane) {
+        var at = function (ev) { var r = lane.getBoundingClientRect(); return Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)); };
+        boat.addEventListener('pointerdown', function (ev) {
+          if (!audio.duration) return;
+          ev.preventDefault(); try { boat.setPointerCapture(ev.pointerId); } catch (e) {} dragging = true; boat.classList.add('dragging');
+        });
+        boat.addEventListener('pointermove', function (ev) {
+          if (!dragging) return;
+          document.documentElement.style.setProperty('--sg-p', at(ev).toFixed(4));
+        });
+        var drop = function (ev) {
+          if (!dragging) return;
+          dragging = false; boat.classList.remove('dragging');
+          if (audio.duration) audio.currentTime = at(ev) * audio.duration;
+        };
+        boat.addEventListener('pointerup', drop); boat.addEventListener('pointercancel', drop);
+      }
+      $('footPrev').addEventListener('click', function () { whole(-1); });
+      $('footNext').addEventListener('click', function () { whole(1); }); fp.addEventListener('click', function () { toggle(); }); }   // sits on the footer itself, full width
+    var fd = $('footDonate'); if (fd) fd.addEventListener('click', function () { var t = $('donateTop'); if (t) t.click(); });
+    // Fill the row of artist faces at the top of the footer (monochrome; each opens that artist's story)
+    people().then(function (list) {
+      var row = $('footFaces'); if (!row) return;
+      var faces = list.filter(function (a) { return a.image; });
+      // Repeat the faces so the chain runs from the left edge of the screen to the right on any width
+      var face = function (a, copy) {
+        return '<a class="foot-face" href="artists.html?artist=' + encodeURIComponent(a.name) + '" data-name="' + esc(a.name) + '"' +
+          (copy ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="' + esc(a.name) + '"') + '>' +
+          '<img loading="lazy" src="' + esc(photo(a.image, 120, 120)) + '" alt=""></a>';
+      };
+      row.innerHTML = faces.map(function (a) { return face(a, true); }).join('') + faces.map(function (a) { return face(a, false); }).join('') + faces.map(function (a) { return face(a, true); }).join('');
+    }).catch(function () {});
     var fv = footer.querySelector('.foot-video');
     if (fv && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
       var seen = new IntersectionObserver(function (es) {
@@ -423,7 +490,7 @@
 
   function playing() { return now > -1 && !audio.paused; }
   // "want" is what the listener asked for. A refresh pauses the audio by itself, and that must not count as a pause.
-  var want = false, closing = false;
+  var want = false, closing = false, cardRaf = 0, dragging = false;   // dragging: the footer boat is being moved by hand    // cardRaf: the water drawing over the playing card (see cardWave)
   function save() {
     if (closing || now < 0) return;
     try { sessionStorage.setItem('sg', JSON.stringify({ i: now, t: audio.currentTime || 0, on: want, q: queue })); } catch (e) {}
@@ -433,9 +500,14 @@
     // The play button belongs to the card, not the photo: move it out of the photo frame so it can sit at the card's bottom right
     document.querySelectorAll('.glass .thumb > .play').forEach(function (p) { p.closest('.glass').appendChild(p); });
     var on = playing(), fi = $('findIcon');
+    document.body.classList.toggle('sg-has', now > -1);     // a song has been chosen: the top bar may show the player once scrolled
+    document.body.classList.toggle('sg-on', on);            // music is playing right now
+    if (now > -1 && !cardRaf) cardRaf = requestAnimationFrame(cardWave);
+    cardSeen(); if (typeof atFoot === 'function') atFoot();   // water and progress on the card in play (frozen while paused)
     $('sgToggle').innerHTML = on ? ICON.pause : ICON.play;
+    var fpb = $('footPlay'); if (fpb) { fpb.innerHTML = on ? ICON.pause : ICON.play; fpb.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
     $('sgToggle').setAttribute('aria-label', on ? 'Pause' : 'Play');
-    if (fi) fi.innerHTML = on ? ICON.eq : ICON.search;     // moving bars in the search box while music plays
+    if (fi) fi.innerHTML = ICON.search;                    // the search box keeps its magnifier, even while music plays
     // Song lines
     document.querySelectorAll('[data-song]').forEach(function (li) {
       var cur = +li.dataset.song === now, btn = li.querySelector('.play');
@@ -448,8 +520,11 @@
     document.querySelectorAll('.glass[data-artist]').forEach(function (el) {
       var live = el.dataset.artist === singer, btn = el.querySelector('.play');
       el.classList.toggle('playing', live);
+      el.classList.toggle('current', now > -1 && el.dataset.artist === songs[now].artist);   // stays marked while paused, so it is clear where play resumes
       if (btn) btn.innerHTML = live ? ICON.pause : ICON.play;
     });
+    // An artist's big profile photo is marked while one of their songs is in play (it gets the same water and progress as the cards)
+    document.querySelectorAll('[data-artist-photo]').forEach(function (el) { el.classList.toggle('current', now > -1 && el.dataset.artistPhoto === songs[now].artist); });
     document.querySelectorAll('.glass-grid').forEach(function (g) {
       g.classList.toggle('has-playing', !!g.querySelector('.glass.playing'));
     });
@@ -511,11 +586,16 @@
   $('sgNext').addEventListener('click', function () { step(1); });
   $('sgPrev').addEventListener('click', function () { step(-1); });
   $('sgSeek').addEventListener('input', function () { if (audio.duration) audio.currentTime = this.value / 1000 * audio.duration; });
-  audio.addEventListener('ended', function () { step(1); });
+  audio.addEventListener('ended', function () {
+    document.body.classList.add('sg-ended');        // the song has finished: its card lets go of the water, progress line and outline
+    step(1);
+  });
+  audio.addEventListener('playing', function () { document.body.classList.remove('sg-ended'); });
   ['play', 'pause'].forEach(function (ev) { audio.addEventListener(ev, function () { paint(); save(); }); });
   var tick = 0;
   audio.addEventListener('timeupdate', function () {
     if (audio.duration) $('sgSeek').value = audio.currentTime / audio.duration * 1000;
+    if (audio.duration && !dragging) document.documentElement.style.setProperty('--sg-p', (audio.currentTime / audio.duration).toFixed(4));   // progress for the bar on the playing card
     $('sgTime').textContent = clock(audio.currentTime) + (audio.duration ? ' / ' + clock(audio.duration) : '');
     if (Date.now() - tick > 1000) { tick = Date.now(); save(); }
   });
@@ -694,42 +774,116 @@
       freq = new Uint8Array(analyser.frequencyBinCount);
     } catch (e) { analyser = null; }
   }
-  audio.addEventListener('play', function () { if (actx && actx.state === 'suspended') actx.resume(); });
+  audio.addEventListener('play', function () { wire(); if (actx && actx.state === 'suspended') actx.resume(); });   // the card water follows the real sound too
 
   // The spectrum is drawn as flowing water: layered tide lines that travel left to right.
   // Low notes raise the big swells, the middle of the voice moves the lilac current, and
   // high notes ripple the pale surface line. When paused the water settles but keeps moving gently.
-  var lvl = [0, 0, 0], flow = [0, 0, 0, 0], lastT = 0;
+  var lvl = [0, 0, 0], flow = [0, 0, 0, 0], lastT = 0, lvlT = 0;
   function band(a, b) { var s = 0; for (var i = a; i < b; i++) s += freq[i]; return s / (b - a) / 255; }
-  function wave() {
-    if (!open) return;
-    var c = $('nowWave'), dpr = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
-    if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
-    var g = c.getContext('2d'), W = c.width, H = c.height, on = playing(), t = performance.now() / 1000;
-    var dt = Math.min(.05, t - lastT || .016), want3; lastT = t;
+  // How loud the lows, the voice and the highs are right now (worked out once per frame, shared by every drawing)
+  function levels(t) {
+    if (t === lvlT) return; lvlT = t;
+    var on = playing(), want3;
     if (analyser) { analyser.getByteFrequencyData(freq); want3 = [band(1, 6), band(6, 28), band(28, 90)]; }
     else want3 = on ? [.5 + .25 * Math.sin(t * 2.1), .4 + .2 * Math.sin(t * 3.3 + 1), .25 + .15 * Math.sin(t * 5.1 + 2)] : [0, 0, 0];
     for (var k = 0; k < 3; k++) lvl[k] += (want3[k] - lvl[k]) * .1;      // ease, so the water swells rather than jumps
-
+  }
+  // Draw the water into one canvas. "fl" is that canvas's own current, so several drawings can flow side by side.
+  function water(c, fl, dt, strong) {
+    var dpr = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) return;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    var g = c.getContext('2d'), W = c.width, H = c.height, f = strong ? 1.9 : 1;
     var layers = [
       { rgb: '127,208,200', base: .50, amp: .04 + lvl[0] * .34, len: 1.1, speed: .5 + lvl[0] * 1.6, fill: .16 },
       { rgb: '205,188,242', base: .62, amp: .035 + lvl[1] * .42, len: 1.7, speed: .7 + lvl[1] * 2, fill: .18 },
       { rgb: '214,138,79', base: .74, amp: .03 + (lvl[0] + lvl[1]) * .2, len: 2.4, speed: .9 + lvl[0] * 2.2, fill: .22 },
       { rgb: '244,237,226', base: .56, amp: .015 + lvl[2] * .5, len: 4.2, speed: 1.4 + lvl[2] * 3, fill: 0 }
     ];
+    // On the cards the water is monochrome: frosted-glass greys instead of teal, lilac and clay
+    if (strong) ['236,236,236', '205,205,205', '170,170,170', '255,255,255'].forEach(function (g2, n) { layers[n].rgb = g2; });
     g.clearRect(0, 0, W, H);
     layers.forEach(function (l, n) {
-      flow[n] += dt * l.speed;
+      fl[n] += dt * l.speed;
       g.beginPath();
       for (var x = 0; x <= W + 6 * dpr; x += 6 * dpr) {
         var u = x / W * Math.PI * 2 * l.len;
-        var y = H * l.base - H * l.amp * (Math.sin(u - flow[n]) * .62 + Math.sin(u * 2.3 - flow[n] * 1.7 + n) * .28 + Math.sin(u * 5.1 + flow[n] * .9) * .1);
+        var y = H * l.base - H * l.amp * (Math.sin(u - fl[n]) * .62 + Math.sin(u * 2.3 - fl[n] * 1.7 + n) * .28 + Math.sin(u * 5.1 + fl[n] * .9) * .1);
         if (x) g.lineTo(x, y); else g.moveTo(x, y);
       }
       g.strokeStyle = 'rgba(' + l.rgb + ',' + (l.fill ? .9 : .6) + ')'; g.lineWidth = 1.6 * dpr; g.stroke();
-      if (l.fill) { g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fillStyle = 'rgba(' + l.rgb + ',' + l.fill + ')'; g.fill(); }
+      if (l.fill) { g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fillStyle = 'rgba(' + l.rgb + ',' + Math.min(.6, l.fill * f) + ')'; g.fill(); }
     });
+  }
+  function wave() {
+    if (!open) return;
+    var t = performance.now() / 1000, dt = Math.min(.05, t - lastT || .016); lastT = t;
+    levels(t); water($('nowWave'), flow, dt, false);
     requestAnimationFrame(wave);
+  }
+
+  // The same water over the photo of the card that is playing (home hero cards, song cards, artist cards)
+  // Is the card (or profile photo) of the song in play on screen? Then it shows the playing state itself and the
+  // top bar player stays away; scroll it out of view, or go to another page, and the top bar player appears.
+  function cardSeen() {
+    var seen = false;
+    if (now > -1) document.querySelectorAll('.bento-tile.current, .glass.current, [data-artist-photo].current').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width && r.bottom > 70 && r.top < innerHeight) seen = true;
+    });
+    document.body.classList.toggle('sg-card-seen', seen);
+  }
+  addEventListener('scroll', cardSeen, { passive: true });
+  // Reached the footer while music plays: the player moves down and sits in the footer instead of the top bar
+  function atFoot() {
+    var f = document.querySelector('footer');
+    var on = !!f && f.getBoundingClientRect().top < innerHeight * .75;
+    document.body.classList.toggle('at-foot', on);
+    if (on && !cardRaf) cardRaf = requestAnimationFrame(cardWave);   // draw the footer water (still, until something plays)
+    // pinned to the very bottom centre of the footer (a place in the page, so it scrolls with the footer)
+    bar.style.setProperty('--foot-y', on ? (window.scrollY + f.getBoundingClientRect().bottom - 76) + 'px' : '');
+  }
+  addEventListener('scroll', atFoot, { passive: true });
+  addEventListener('load', atFoot); setTimeout(atFoot, 0);   // also on arrival (a short page may already show its footer)
+  addEventListener('resize', atFoot);
+  addEventListener('resize', cardSeen);
+  var cardT = 0;
+  function cardWave() {
+    cardRaf = 0;
+    var els = now > -1 ? Array.prototype.slice.call(document.querySelectorAll('.bento-tile.current, .glass.current, [data-artist-photo].current'), 0, 6) : [];
+    document.querySelectorAll('canvas.card-wave, .card-prog').forEach(function (c) { if (!els.some(function (e) { return e.contains(c); })) c.remove(); });
+    var t = performance.now() / 1000, dt = Math.min(.05, t - cardT || .016); cardT = t;
+    // In the footer: the spectrum runs edge to edge along the bottom
+    var fw = document.getElementById('footWave');
+    if (fw && document.body.classList.contains('at-foot')) { levels(t); if (!fw.fl) fw.fl = [0, 0, 0, 0]; water(fw, fw.fl, dt, true); }
+    if (!els.length) { if (playing() && fw) cardRaf = requestAnimationFrame(cardWave); return; }
+    levels(t);
+    els.forEach(function (el) {
+      var host = el.querySelector('.thumb') || el, img = host.querySelector('img');
+      if (!img) return;
+      var c = host.querySelector(':scope > canvas.card-wave');
+      if (!c) { c = document.createElement('canvas'); c.className = 'card-wave'; c.setAttribute('aria-hidden', 'true'); c.fl = [0, 0, 0, 0]; host.appendChild(c); }
+      // cover the lower half of the photo
+      var hh = img.offsetHeight * .5;
+      c.style.left = img.offsetLeft + 'px'; c.style.width = img.offsetWidth + 'px';
+      c.style.top = (img.offsetTop + img.offsetHeight - hh) + 'px'; c.style.height = hh + 'px';
+      water(c, c.fl, dt, true);
+      // the song's progress line, right where the photo meets the text below it (press it to jump)
+      var pr = host.querySelector(':scope > .card-prog');
+      if (!pr) {
+        pr = document.createElement('div'); pr.className = 'card-prog'; pr.innerHTML = '<b></b>';
+        pr.addEventListener('click', function (ev) {
+          ev.stopPropagation(); ev.preventDefault();
+          var r = pr.getBoundingClientRect();
+          if (audio.duration) audio.currentTime = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * audio.duration;
+        });
+        host.appendChild(pr);
+      }
+      pr.style.left = img.offsetLeft + 'px'; pr.style.width = img.offsetWidth + 'px';
+      pr.style.top = (img.offsetTop + img.offsetHeight) + 'px';
+    });
+    if (playing()) cardRaf = requestAnimationFrame(cardWave);   // paused: the last frame stays, with the progress line where the song will resume
   }
 
   function renderNow() {
@@ -786,7 +940,7 @@
     Promise.all([people(), load()]).then(function (r) {
       var a = r[0].filter(function (x) { return x.name === name; })[0];
       if (!a || box.dataset.name !== name) return;
-      var facts = [['Village', a.village], ['Block', a.block], ['Singing for', a.years ? a.years + ' years' : ''], ['Plays', (a.instruments || []).join(', ')]];
+      var facts = [['Village', a.village, 'pin'], ['Block', a.block, 'grid'], ['Singing for', a.years ? a.years + ' years' : '', 'note']];   // instruments ("Plays") left out for now
       var mine = '';
       songs.forEach(function (s, i) { if (s.artist === name) mine += row(s, i); });
       box.innerHTML = '<div class="wrap">' +
@@ -799,7 +953,7 @@
             '<p>' + esc(a.about) + '</p>' +
             (a.aboutBn ? '<p class="bn" lang="bn">' + esc(a.aboutBn) + '</p>' : '') +
             '<dl class="facts">' + facts.filter(function (f) { return f[1]; }).map(function (f) {
-              return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>';
+              return '<div' + (f[2] ? ' data-ic="' + f[2] + '"' : '') + '><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>';
             }).join('') + '</dl>' +
             (mine ? '<ul class="songs mini">' + mine + '</ul>' : '') +
           '</div>' +

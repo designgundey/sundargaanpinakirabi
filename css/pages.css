@@ -2162,6 +2162,537 @@ html[data-theme="kalo"] .page-head .bn-title, html[data-theme="kalo"] .dir-intro
 /* ---------- The music player is no longer in the top bar ----------
    Songs still play from their own play buttons (and the full player on the Listen page); the bar itself is hidden. */
 .player.top, body.scrolled .player.top { display: none !important; }
+/* ...except once a song has been played and the page is scrolled: then it sits in the top bar */
+body.scrolled.sg-on .player.top { display: flex !important; }
 /* with no player row under the bar, tablets and phones need only room for the one bar */
 @media (max-width: 1100px) { .page-head { padding-top: calc(22px + var(--bar) + 48px); } }
 @media (max-width: 600px) { .page-head { padding-top: calc(22px + var(--mbar, 44px) + 40px); } }
+/* ELF's logo is a wide wordmark too: its box widens like Embee's */
+.credit-logo:has(img[src*="elf"]) { width: auto; padding: 0 14px; }
+.credit-logo img[src*="elf"] { width: auto; height: 26px; }
+.credit-logo img[src*="elf"] { height: 36px; }
+.credit-logo:has(img[src*="elf"]) { padding: 0 12px; }
+.credit-tag { font-style: italic; font-size: 12px; color: rgba(255, 255, 255, .7); margin-top: 1px; }   /* a partner's tagline under its name */
+
+/* Home hero: four equal song cards (no videos on the home page) */
+.hero-center .bento, html.theme-alt .hero-center .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hero-center .bento > .bento-tile.is-song { height: 100%; }
+@media (max-width: 760px) { .hero-center .bento, html.theme-alt .hero-center .bento { grid-template-columns: 1fr 1fr; } .hero-center .bento > .bento-tile.is-song { height: 100%; } }
+/* Hero buttons: a tilted arrow in a circle */
+.btn-go { display: inline-flex; align-items: center; gap: 10px; }
+.btn-go .btn-arr { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; transition: transform .2s ease; }
+.btn-go:hover .btn-arr { transform: translate(2px, -2px); }
+@media (max-width: 760px) { .hero-center .bento, html.theme-alt .hero-center .bento { grid-template-rows: 250px 250px !important; } .hero-center .bento > .bento-tile.is-song { height: 100% !important; } .hero-center .bento-tile.is-song > img { display: block !important; } }
+/* Home hero: no "Song" label on the cards */
+.hero-center .bento-tile .bento-kind, html.theme-alt .hero-center .bento-tile .bento-kind { display: none !important; }
+/* Home hero: the outer cards (Bishnupada, Sabita) taller than the two middle ones */
+@media (min-width: 761px) {
+  .hero-center .bento > .bento-tile.is-song { height: 82%; align-self: center; }
+  .hero-center .bento > .bento-tile.is-song:first-child, .hero-center .bento > .bento-tile.is-song:last-child { height: 100%; }
+}
+/* Home hero: play button at the bottom right of each card, beside the song title */
+.hero-center .bento-tile .bento-play, html.theme-alt .hero-center .bento-tile .bento-play { top: auto !important; bottom: 14px !important; right: 14px !important; z-index: 3; }
+.hero-center .bento-tile.is-song .bento-text, html.theme-alt .hero-center .bento-tile.is-song .bento-text { padding-right: 62px !important; }
+@media (max-width: 760px) { .hero-center .bento-tile .bento-play, html.theme-alt .hero-center .bento-tile .bento-play { bottom: 12px !important; right: 10px !important; } .hero-center .bento-tile.is-song .bento-text, html.theme-alt .hero-center .bento-tile.is-song .bento-text { padding-right: 50px !important; } }
+@media (max-width: 760px) { .hero-center .bento-tile .bento-play, html.theme-alt .hero-center .bento-tile .bento-play { width: 30px !important; height: 30px !important; right: 8px !important; bottom: 16px !important; } .hero-center .bento-tile.is-song .bento-text, html.theme-alt .hero-center .bento-tile.is-song .bento-text { padding-right: 40px !important; } .hero-center .bento-tile.is-song .bento-text b { font-size: 14px; } }
+/* Footer: the ELF logo in its own colours (the other partner logos stay white) */
+.credit-logo img[src*="elf"] { filter: none; }
+/* Home hero: first and fourth cards taller still (desktop) */
+@media (min-width: 761px) {
+  .hero-center .bento, html.theme-alt .hero-center .bento { grid-template-rows: clamp(420px, 36vw, 540px) !important; }
+  .hero-center .bento > .bento-tile.is-song { height: 72%; }
+  .hero-center .bento > .bento-tile.is-song:first-child, .hero-center .bento > .bento-tile.is-song:last-child { height: 100%; }
+}
+/* Know the artist (home): a shorter photo on the left, no longer stretched to the full height of the text */
+@media (min-width: 861px) {
+  .meet-panel .know { align-items: start; }
+  .know .glass.know-photo { height: auto; }
+  .know .glass.know-photo .thumb { flex: none; min-height: 0; height: clamp(300px, 30vw, 420px); }
+}
+/* Home button after the first scroll: the Sundargaan logo (white) instead of a house icon */
+.home, body.scrolled .home { width: auto; padding: 0 6px; background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.home img { display: block; height: calc(var(--bar) - 8px); width: auto; filter: brightness(0) invert(1); transition: opacity .2s; }
+.home:hover, body.scrolled .home:hover { background: transparent; border-color: transparent; }
+.home:hover img { opacity: .8; }
+@media (max-width: 760px) { .nav .home { width: auto !important; padding: 0 4px; } .home img { height: calc(var(--mbar, 44px) - 6px); } }
+/* Hidden for now (2026-12-10): Log in & Sign up, and every link to U & Impact. Delete these two lines to bring them back. */
+.nav .menu-login, .menu-login { display: none !important; }
+a[href^="impact.html"] { display: none !important; }
+/* Home hero: all four cards share the same bottom line (the outer two simply rise higher) */
+@media (min-width: 761px) {
+  .hero-center .bento, html.theme-alt .hero-center .bento { align-items: end; }
+  .hero-center .bento > .bento-tile.is-song { align-self: end; }
+}
+/* Top bar after scrolling: a solid dark glass so it reads clearly over photos and text */
+html[data-theme="kalo"] .nav::before, .nav::before { background: rgba(30, 27, 24, .88); border-color: rgba(255, 248, 236, .16); box-shadow: 0 12px 34px rgba(0, 0, 0, .45); }
+/* Home hero spacing: less room above the logo, tighter steps, and the cards sized to the screen height so the whole hero fits a laptop screen */
+.home-hero.hero-center { padding-top: calc(22px + var(--bar) + 20px); padding-bottom: clamp(36px, 5vw, 64px); }
+.hero-center .hero-logo { height: clamp(76px, 7.5vw, 110px); margin-bottom: clamp(10px, 1.2vw, 16px); }
+.hero-center .home-actions { margin-top: clamp(16px, 1.8vw, 24px); }
+.hero-center .home-grid, html.theme-alt .hero-center .home-grid { gap: clamp(22px, 2.6vw, 34px); }
+@media (min-width: 761px) {
+  .hero-center .bento, html.theme-alt .hero-center .bento { grid-template-rows: clamp(340px, min(36vw, 54vh), 540px) !important; }
+}
+@media (max-width: 760px) {
+  .home-hero.hero-center { padding-top: calc(16px + var(--mbar, 44px) + 18px); padding-bottom: 32px; }
+  .hero-center .hero-logo { height: 64px; margin-bottom: 10px; }
+  .hero-center .home-grid, html.theme-alt .hero-center .home-grid { gap: 22px; }
+  .hero-center .home-actions { flex-direction: column; align-items: stretch; width: min(100%, 300px); margin-left: auto; margin-right: auto; gap: 10px; }
+  .hero-center .home-actions .btn { justify-content: center; }
+  .hero-center .bento, html.theme-alt .hero-center .bento { grid-template-rows: 230px 230px !important; gap: 10px; }
+}
+@media (min-width: 761px) {
+  .home-hero.hero-center { padding-top: calc(22px + var(--bar) + 30px); }
+  .hero-center .bento, html.theme-alt .hero-center .bento { grid-template-rows: clamp(290px, min(34vw, 42vh), 520px) !important; }
+}
+
+/* Home hero: the card that is playing shows a "Now playing" bar across the top of its photo, with the song's progress */
+.bento-tile .tile-now { display: none; }
+.hero-center .bento-tile.current .tile-now {
+  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 3; display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--paper, #f4ede2);
+  background: rgba(20, 18, 16, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255, 248, 236, .18);
+}
+.tile-now em { font-style: normal; }
+.tile-now .tn-off, body:not(.sg-on) .tile-now .tn-on { display: none; }
+body:not(.sg-on) .tile-now .tn-off { display: inline; }
+body:not(.sg-on) .tile-now .eq i { animation-play-state: paused; }
+.tile-now .tile-prog { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: rgba(255, 248, 236, .2); overflow: hidden; }
+.tile-now .tile-prog b { display: block; height: 100%; width: calc(var(--sg-p, 0) * 100%); background: var(--orange); transition: width .3s linear; }
+.hero-center .bento-tile.current { box-shadow: 0 22px 50px rgba(0, 0, 0, .35), 0 0 0 2px var(--orange); }
+/* Phones: the logo home button is wider than the old icon, so the player in the scrolled bar starts after it */
+@media (max-width: 600px) { body.scrolled.sg-on .player.top { left: calc(var(--gutter) + var(--mbar) + 6px + 72px + 6px) !important; } }
+/* Home button: just the Sundargaan emblem (the favicon mark), in white */
+.home img { height: calc(var(--bar) - 14px); }
+@media (max-width: 760px) { .home img { height: calc(var(--mbar, 44px) - 12px); } }
+@media (max-width: 600px) { body.scrolled.sg-on .player.top { left: calc(var(--gutter) + 2 * var(--mbar) + 12px) !important; } }
+/* The player sits above the solid scrolled bar, not behind it */
+body.scrolled.sg-on .player.top { z-index: 60; }
+/* Footer partners: the three lines (role, name, tagline) closer together */
+.credit-text { gap: 0; line-height: 1.25; }
+.credit-text small { margin-bottom: 1px; }
+.credit-tag { margin-top: 0; }
+
+/* Playing card: the flowing-water visual from the full player, over the lower half of the photo */
+canvas.card-wave { position: absolute; z-index: 2; pointer-events: none; display: block; }
+.thumb { position: relative; }
+/* Home hero heading: "Sundarbans" bigger, on its own centred line (no full stop) */
+.hero-center h1 { text-align: center; }
+.hero-center h1 em { display: block; font-size: 1.3em; line-height: .95; text-align: center; }
+
+/* Playing card: the song's progress on the line where the photo meets the text */
+.card-prog { position: absolute; z-index: 4; height: 14px; margin-top: -7px; cursor: pointer; }
+.card-prog::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: rgba(255, 248, 236, .22); }
+.card-prog b { position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; width: calc(var(--sg-p, 0) * 100%); background: var(--orange); box-shadow: 0 0 8px rgba(242, 160, 80, .6); }
+.card-prog b::after { content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--orange); }
+/* Home hero: the two middle cards a little taller (72% → 82% of the outer cards) */
+@media (min-width: 761px) { .hero-center .bento > .bento-tile.is-song:not(:first-child):not(:last-child) { height: 82%; } }
+/* Home hero cards: no background colour behind the photos (the cut-out portraits sit straight on the page) */
+.hero-center .bento-tile, html.theme-alt .hero-center .bento-tile { background: transparent !important; }
+.hero-center .bento-tile > img, html.theme-alt .hero-center .bento-tile > img { background: transparent !important; }
+.hero-center .bento-tile::after, html.theme-alt .hero-center .bento-tile::after { background: none !important; }
+
+/* Card water: a frosted glass look over the photo */
+canvas.card-wave { -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); -webkit-mask-image: linear-gradient(to top, #000 55%, transparent); mask-image: linear-gradient(to top, #000 55%, transparent); }
+/* Home hero: the playing card's outline is a soft light grey to light yellow gradient (not a loud orange ring) */
+.hero-center .bento-tile.current { box-shadow: 0 22px 50px rgba(0, 0, 0, .35) !important; border-color: transparent !important; }
+.hero-center .bento-tile.current::before {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; padding: 1.5px;
+  background: linear-gradient(135deg, rgba(225, 225, 225, .85), rgba(250, 232, 170, .85) 55%, rgba(210, 210, 210, .7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* Scrolled top bar, prominent: a lighter charcoal than the page, nearly opaque, with a clear edge and a deep shadow so it never blends in */
+html[data-theme="kalo"] body.scrolled .nav::before, body.scrolled .nav::before {
+  background: rgba(62, 57, 51, .96) !important;
+  border: 1px solid rgba(255, 248, 236, .32) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 16px 40px rgba(0, 0, 0, .6) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* Every card across the site, while its song is in play (or paused): the same soft grey-to-yellow outline as the home hero */
+.glass.current, .glass.playing, .glass-grid .glass.playing { border-color: transparent !important; }
+.bento-tile.current::before, .glass.current::before {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; padding: 1.5px;
+  background: linear-gradient(135deg, rgba(225, 225, 225, .85), rgba(250, 232, 170, .85) 55%, rgba(210, 210, 210, .7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.bento-tile.current { border-color: transparent !important; }
+/* Footer: ELF as its emblem only, white, in the same square box as the other partner marks */
+.credit-logo:has(img[src*="elf-mark"]) { width: 52px !important; padding: 0 !important; background: rgba(255, 255, 255, .14) !important; border-color: rgba(255, 255, 255, .25) !important; }
+.credit-logo img[src*="elf-mark"] { width: 32px !important; height: 32px !important; filter: brightness(0) invert(1) !important; }
+
+/* Footer top edge: the artists as small round portraits, one after another, in monochrome */
+.foot-faces { position: relative; z-index: 1; display: flex; justify-content: center; padding: 0 16px; margin: calc(-1 * clamp(64px, 8vw, 120px) + 18px) 0 clamp(40px, 5vw, 64px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.foot-face { flex: none; width: 56px; height: 56px; margin-left: -12px; border-radius: 50%; overflow: hidden; background: #3a3632; border: 2px solid #1e1b18; transition: transform .25s ease, filter .25s ease; position: relative; }
+.foot-face:first-child { margin-left: 0; }
+.foot-face img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; filter: grayscale(1) contrast(1.05) brightness(.92); transition: filter .25s ease; }
+.foot-face:hover { transform: translateY(-4px); z-index: 2; }
+.foot-face:hover img { filter: grayscale(0); }
+@media (max-width: 600px) { .foot-face { width: 44px; height: 44px; margin-left: -10px; } .foot-faces { justify-content: flex-start; } }
+/* Footer faces: smaller, sitting on the footer's top edge (half above it, half inside) */
+footer { overflow: visible !important; }
+.foot-faces { position: absolute; left: 0; right: 0; top: 0; transform: translateY(-50%); margin: 0 !important; z-index: 3; }
+.foot-face { width: 40px; height: 40px; margin-left: -9px; border-width: 2px; }
+@media (max-width: 600px) { .foot-face { width: 34px; height: 34px; margin-left: -8px; } }
+
+/* Footer faces: the chain runs edge to edge (no fade at the ends) */
+.foot-faces { justify-content: center !important; padding: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+/* Footer faces: the artist's name appears under the face on hover */
+.foot-faces { overflow-x: clip !important; overflow-y: visible !important; }
+.foot-face { overflow: visible; }
+.foot-face img { border-radius: 50%; }
+.foot-face::after {
+  content: attr(data-name); position: absolute; left: 50%; top: calc(100% + 8px); transform: translate(-50%, -4px);
+  padding: 5px 10px; border-radius: 8px; white-space: nowrap; font-size: 12px; font-weight: 600; color: #fff;
+  background: rgba(20, 18, 16, .92); border: 1px solid rgba(255, 248, 236, .2); box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+}
+.foot-face:hover::after, .foot-face:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.foot-face:hover, .foot-face:focus-visible { z-index: 5; }
+
+/* Artist profile: the big photo gets the same playing look as the cards while that artist's song is in play */
+.profile-photo { position: relative; }
+
+/* Top bar player: shown while music plays, but only when the playing card is not on screen
+   (scrolled away from it, or on another page). While the card is visible, the card itself shows the playing state. */
+body.sg-on:not(.sg-card-seen) .player.top { display: flex !important; z-index: 60; }
+body.sg-card-seen .player.top { display: none !important; }
+@media (max-width: 600px) { body.sg-on:not(.sg-card-seen) .player.top { left: calc(var(--gutter) + 2 * var(--mbar) + 12px) !important; } }
+
+/* Donate moved into the menu: the top bar keeps only search (left) and the menu button (right) */
+.nav #donateTop { display: none !important; }
+@media (max-width: 600px) {
+  .player.top, body.scrolled .player.top, body.sg-on:not(.sg-card-seen) .player.top { right: calc(var(--gutter) + var(--mbar) + 6px) !important; }
+}
+/* Home hero: while one of its cards is playing, the water video behind softens into a blur (and clears again on pause) */
+.hero-bg { transition: filter .6s ease, transform .6s ease; }
+body.sg-on .home-hero:has(.bento-tile.current) .hero-bg { filter: grayscale(1) blur(10px); transform: scale(1.05); }
+/* Home button: the emblem on inner pages; on the home page, after scrolling past the top, the complete Sundargaan logo */
+.home .home-full { display: none; }
+body.scrolled:not(.away) .home .home-mark { display: none; }
+body.scrolled:not(.away) .home .home-full { display: block; height: calc(var(--bar) - 6px); }
+@media (max-width: 760px) { body.scrolled:not(.away) .home .home-full { height: calc(var(--mbar, 44px) - 4px); } }
+
+/* A song that has finished: the bars, progress line and playing outline leave its card */
+body.sg-ended canvas.card-wave, body.sg-ended .card-prog { display: none !important; }
+body.sg-ended .bento-tile.current::before, body.sg-ended .glass.current::before { display: none !important; }
+/* The top bar lives inside each page's header, so the header is lifted above every later section:
+   the bar (and the player beside it) can then never be covered while scrolling. */
+.page-head { position: relative; z-index: 50; }
+.player.top { z-index: 60 !important; }
+/* Scrolled top bar: fully solid */
+html[data-theme="kalo"] body.scrolled .nav::before, body.scrolled .nav::before { background: rgb(52, 48, 43) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* While the full player is open it covers the page; the header steps back so only the top bar stays above it */
+body.expanded .page-head { z-index: auto; }
+/* Know the artist (home): the portrait runs to the card's bottom, left and right edges */
+.know .glass.know-photo { padding: 14px 0 0 !important; overflow: hidden; }
+.know .glass.know-photo .thumb { border-radius: 0 !important; }
+.know .glass.know-photo .thumb img { object-position: center bottom; }
+/* Home hero buttons: pill shaped (fully rounded ends) instead of square corners */
+.hero-center .home-actions .btn { border-radius: 999px; padding-left: 22px; padding-right: 10px; }
+/* Home hero buttons: liquid glass. Frosted, see-through, a bright rim on top, a soft sheen that slides across on hover */
+.hero-center .home-actions .btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  color: #fff !important; border: 1px solid rgba(255, 255, 255, .28) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .06)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(255, 255, 255, .08), inset 0 0 18px rgba(255, 255, 255, .06), 0 10px 28px rgba(0, 0, 0, .32);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.hero-center .home-actions .btn:not(.ghost) { background: linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .16)) !important; }
+.hero-center .home-actions .btn::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 50%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-18deg); transition: left .7s ease;
+}
+.hero-center .home-actions .btn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 22px rgba(255, 255, 255, .1), 0 14px 34px rgba(0, 0, 0, .38); }
+.hero-center .home-actions .btn:hover::before { left: 120%; }
+.hero-center .home-actions .btn .btn-arr { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .12); }
+/* Top bar search box: outline only, no fill (also once scrolled) */
+.nav .find, body.scrolled .nav .find, html[data-theme="kalo"] .nav .find, html.theme-alt .nav .find {
+  background: transparent !important; border: 1px solid rgba(255, 248, 236, .3) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.nav .find:hover { border-color: rgba(255, 248, 236, .55) !important; }
+/* Top bar search icon: white like the text, not orange */
+.nav .find svg, .nav .find #findIcon, .nav .find #findIcon * { color: rgba(255, 248, 236, .85) !important; stroke: currentColor; }
+/* Menu button: slightly smaller lines */
+.burger span, .burger span::before, .burger span::after { width: 24px; height: 1.6px; }
+.burger span::before { top: -7px; }
+.burger span::after { top: 7px; }
+.burger[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+/* Charcoal, a little muddier: the same dark base, warmed towards the brown of river silt */
+html[data-theme="kalo"] {
+  --t-bg: #2b251e; --t-bg2: #211c16; --t-ink: #0f0c09; --t-ink2: #080604; --t-deep: #18140f; --t-card: #262019; --t-sub: #41382e;
+}
+html[data-theme="kalo"] body.scrolled .nav::before, body.scrolled .nav::before { background: rgb(60, 52, 42) !important; }
+.foot-face { background: #3e352b; border-color: #221c16; }
+/* Top bar is the same on every page: the complete Sundargaan logo at left (on the home page it appears once you scroll) */
+body.away .home .home-mark { display: none; }
+body.away .home .home-full { display: block; height: calc(var(--bar) - 6px); }
+@media (max-width: 760px) { body.away .home .home-full { height: calc(var(--mbar, 44px) - 4px); } }
+
+/* Home hero buttons: flatter glass (an even see-through fill, a plain rim, no shine) and bigger */
+.hero-center .home-actions .btn, .hero-center .home-actions .btn:not(.ghost) {
+  background: rgba(255, 248, 236, .12) !important; border: 1px solid rgba(255, 248, 236, .32) !important;
+  box-shadow: none !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  min-height: 56px; padding: 0 12px 0 28px; gap: 14px; font-size: 17px;
+}
+.hero-center .home-actions .btn:not(.ghost) { background: rgba(255, 248, 236, .2) !important; }
+.hero-center .home-actions .btn::before { display: none; }
+.hero-center .home-actions .btn:hover { background: rgba(255, 248, 236, .26) !important; box-shadow: none !important; }
+.hero-center .home-actions .btn .btn-arr { width: 32px; height: 32px; background: transparent; }
+.hero-center .home-actions .btn .btn-arr svg { width: 14px; height: 14px; }
+@media (max-width: 760px) { .hero-center .home-actions .btn { min-height: 52px; font-size: 16px; } }
+
+/* Artists page cards: location and years of singing, each with an icon, under a thin line */
+.story-meta { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 248, 236, .16); }
+.story-meta .sm-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(255, 248, 236, .78); }
+.story-meta svg { flex: none; color: rgba(255, 248, 236, .6); }
+/* Footer bottom: less empty space between the partner credits and the copyright line, and under it */
+.foot-base { margin-top: clamp(28px, 4vw, 56px) !important; }
+footer { padding-bottom: 20px !important; }
+/* Footer numbers: a thin vertical divider between each (singers | songs | blocks | villages | funds) */
+@media (min-width: 761px) {
+  .foot-stats { gap: 20px 0 !important; justify-content: space-between; }
+  .foot-stats > div { position: relative; flex: 1 1 0; justify-content: center; padding: 0 clamp(12px, 2vw, 28px); }
+  .foot-stats > div:first-child { padding-left: 0; justify-content: start; }
+  .foot-stats > div:last-child { padding-right: 0; }
+  .foot-stats > div + div::before { content: ""; position: absolute; left: 0; top: 8%; bottom: 8%; width: 1px; background: rgba(255, 248, 236, .18); }
+}
+@media (min-width: 761px) {
+  .foot-stats > div { flex: none !important; padding: 0 !important; }
+  .foot-stats > div + div { padding-left: clamp(20px, 2.6vw, 40px) !important; }
+  .foot-stats > div + div::before { left: 0; top: 4px; bottom: 4px; }
+  .foot-stats dd { white-space: nowrap; }
+}
+@media (min-width: 761px) {
+  .foot-stats > div { flex: 1 1 auto !important; justify-content: center !important; padding: 0 12px !important; }
+  .foot-stats > div:first-child { justify-content: start !important; padding-left: 0 !important; }
+  .foot-stats > div:last-child { justify-content: end !important; padding-right: 0 !important; }
+}
+/* Footer: the whole "Join us" column (social and music links) inside one box */
+.foot-col.foot-join {
+  padding: 18px 22px 20px; border-radius: 18px; align-self: start;
+  background: rgba(255, 248, 236, .05); border: 1px solid rgba(255, 248, 236, .18);
+}
+.foot-col.foot-join h4 { margin-top: 0; }
+
+/* Footer donation box */
+.foot-donate {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap;
+  margin-top: clamp(28px, 4vw, 48px); padding: clamp(20px, 2.6vw, 30px) clamp(20px, 3vw, 36px); border-radius: 20px;
+  background: rgba(255, 248, 236, .05); border: 1px solid rgba(255, 248, 236, .18);
+}
+.foot-donate h4 { margin: 0 0 6px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; letter-spacing: -.01em; text-transform: none; color: var(--paper, #f4ede2); }
+.foot-donate h4 .bn { margin-left: 8px; font-size: .8em; font-weight: 400; color: rgba(255, 248, 236, .6); }
+.foot-donate p { margin: 0; max-width: 60ch; font-size: 14px; color: rgba(255, 248, 236, .72); }
+.foot-donate-btn {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 12px 0 26px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 600; color: #1e1a15; background: var(--paper, #f4ede2); border: 0; transition: transform .2s ease, background .2s ease;
+}
+.foot-donate-btn .btn-arr { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid currentColor; }
+.foot-donate-btn:hover { transform: translateY(-1px); background: #fff; }
+@media (max-width: 600px) { .foot-donate-btn { width: 100%; justify-content: center; } }
+/* Know the artist facts (Village, Block, Singing for): a small icon before each */
+.facts > div[data-ic] { position: relative; padding-left: 30px; }
+.facts > div[data-ic]::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: rgba(255, 248, 236, .7);
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
+}
+.facts > div[data-ic="pin"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='9.5' r='2.5' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E"); }
+.facts > div[data-ic="grid"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.facts > div[data-ic="note"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 18V5l11-2v13' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='18' r='3' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3Ccircle cx='17' cy='16' r='3' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E"); }
+
+/* Player docked in the footer: once the footer is reached, the bar leaves the top and sits at the bottom of the screen, over the footer */
+body.sg-on.at-foot .player.top {
+  display: flex !important; top: auto !important; bottom: 18px !important; left: 50% !important; right: auto !important;
+  transform: translateX(-50%) !important; width: min(720px, calc(100% - 32px)) !important; height: 60px !important;
+  border-radius: 16px; background: rgba(46, 40, 33, .94) !important; border: 1px solid rgba(255, 248, 236, .22) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+body.sg-on.at-foot footer { padding-bottom: 96px !important; }   /* room under the copyright line so the docked player never covers it */
+
+/* Docked player: at the extreme bottom and centre of the footer, scrolling with it */
+body.sg-on.at-foot .player.top { position: absolute !important; top: var(--foot-y) !important; bottom: auto !important; }
+
+/* Search window: a big Close button at top right (where the menu button sits, which steps aside meanwhile) */
+.search-close {
+  position: fixed; top: 18px; right: var(--gutter); z-index: 5; display: inline-flex; align-items: center; gap: 10px;
+  height: 56px; padding: 0 22px 0 16px; border-radius: 999px; cursor: pointer; pointer-events: auto;
+  font: inherit; font-size: 16px; font-weight: 600; color: var(--paper, #f4ede2);
+  background: rgba(255, 248, 236, .1); border: 1px solid rgba(255, 248, 236, .3); transition: background .2s ease, border-color .2s ease;
+}
+.search-close:hover { background: rgba(255, 248, 236, .2); border-color: rgba(255, 248, 236, .55); }
+body.search-open .nav .burger { visibility: hidden; }
+@media (max-width: 600px) { .search-close { top: 14px; height: 48px; padding: 0 16px 0 12px; font-size: 15px; } }
+/* Close button lines up with the search box beside the logo */
+.search-close { top: 22px; height: var(--bar); }
+@media (max-width: 600px) { .search-close { top: 22px; height: var(--mbar, 44px); } }
+
+/* Footer music: no player bar here, just a centred play/pause button over the spectrum, which runs edge to edge */
+body.sg-on.at-foot .player.top { display: none !important; }
+.foot-music { display: none; }
+body.sg-has.at-foot .foot-music { display: grid; place-items: center; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; z-index: 2; pointer-events: none; }
+.foot-wave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .9;
+  -webkit-mask-image: linear-gradient(to top, #000 50%, transparent); mask-image: linear-gradient(to top, #000 50%, transparent); }
+.foot-play {
+  position: relative; z-index: 1; pointer-events: auto; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; cursor: pointer;
+  color: #1e1a15; background: var(--paper, #f4ede2); border: 0; box-shadow: 0 10px 28px rgba(0, 0, 0, .45); transition: transform .2s ease;
+}
+.foot-play:hover { transform: scale(1.06); }
+.foot-play svg { width: 22px; height: 22px; }
+body.sg-has.at-foot footer { padding-bottom: 130px !important; }
+
+.foot-wave { opacity: .5; }
+body.sg-has.at-foot .foot-music { height: 100px; }
+/* Footer: no dividing line under the donation box (above the numbers) */
+.foot-donate + .foot-stats, .foot-stats { border-top: 0 !important; }
+
+/* Footer music controls: previous, play/pause, next, centred */
+.foot-ctl { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; pointer-events: auto; }
+.foot-step {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  color: var(--paper, #f4ede2); background: rgba(30, 26, 21, .55); border: 1px solid rgba(255, 248, 236, .35);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s ease, transform .2s ease;
+}
+.foot-step:hover { background: rgba(255, 248, 236, .18); transform: scale(1.06); }
+.foot-step svg { width: 16px; height: 16px; }
+.foot-step.flip svg { transform: scaleX(-1); }
+
+/* Footer top: logo | Pages and Explore in one column | a wider Join us box */
+.foot-top { grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr) minmax(0, 2.2fr) !important; }
+.foot-links { display: flex; flex-direction: column; gap: 28px; }
+.foot-links .foot-col { border: 0 !important; padding-left: 0 !important; }
+.foot-col.foot-join { padding: 22px 28px 24px; }
+.foot-col.foot-join .foot-join-cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px 40px; }
+@media (max-width: 1100px) { .foot-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) !important; } .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .foot-top { grid-template-columns: 1fr !important; } .foot-links { flex-direction: row; gap: 40px; } .foot-join { grid-column: auto !important; } }
+.foot-links { gap: 0; }
+.foot-links.foot-col { display: flex; flex-direction: column; }
+@media (max-width: 700px) { .foot-links { flex-direction: column !important; } }
+.foot-links.foot-col { gap: 9px !important; border: 0 !important; padding-left: 0 !important; }
+.foot-links.foot-col::before, .foot-links.foot-col::after { display: none !important; }
+.foot-links.foot-col h4 { margin-bottom: 6px; }
+
+/* Footer while music is on: the copyright line sits on the spectrum, with the controls in its centre */
+.foot-base .foot-ctl { display: none; }
+body.sg-has.at-foot .foot-base .foot-ctl { display: flex; }
+body.sg-has.at-foot .foot-base { position: relative; z-index: 3; display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 64px; border-top: 0 !important; padding-top: 0 !important; margin-top: clamp(28px, 4vw, 56px) !important; }
+body.sg-has.at-foot .foot-base > :last-child { justify-self: end; }
+body.sg-has.at-foot footer { padding-bottom: 18px !important; }
+body.sg-has.at-foot .foot-music { height: 100px !important; }
+
+/* Back to top: one round button with an up arrow */
+.to-top { display: grid !important; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--paper, #f4ede2) !important;
+  border: 1px solid rgba(255, 248, 236, .35); background: rgba(255, 248, 236, .06); transition: background .2s ease, transform .2s ease; }
+.to-top:hover { background: rgba(255, 248, 236, .18); transform: translateY(-2px); }
+.foot-base { align-items: center !important; }
+/* Back to top: solid black circle with a white arrow, above everything around it */
+.to-top { position: relative; z-index: 10; background: #000 !important; color: #fff !important; border-color: rgba(255, 255, 255, .25) !important; box-shadow: 0 8px 22px rgba(0, 0, 0, .5); }
+.to-top:hover { background: #111 !important; }
+/* Footer, more compact: tighter space between its rows */
+footer { padding-top: clamp(48px, 5.5vw, 80px) !important; }
+.foot-donate { margin-top: clamp(22px, 2.6vw, 34px) !important; padding: clamp(16px, 2vw, 24px) clamp(18px, 2.6vw, 30px) !important; }
+.foot-stats { margin-top: clamp(22px, 2.6vw, 34px) !important; padding-top: 0 !important; }
+.foot-credits { margin-top: clamp(24px, 3vw, 40px) !important; padding-top: clamp(16px, 1.8vw, 22px) !important; }
+.foot-base { margin-top: clamp(18px, 2.4vw, 32px) !important; padding-top: 14px !important; }
+.foot-col.foot-join { padding: 18px 24px 20px !important; }
+
+/* Footer player is always there at the bottom of every page, ready to play from the whole collection */
+.foot-base .foot-ctl { display: flex !important; }
+.foot-base { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.foot-base > :last-child { justify-self: end; }
+body.at-foot .foot-music { display: grid; place-items: center; position: absolute; left: 0; right: 0; bottom: 0; height: 100px; z-index: 2; pointer-events: none; }
+
+/* Footer: the song's progress along the very bottom edge, edge to edge, in a light grey to light yellow gradient */
+.foot-prog { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; z-index: 4; cursor: pointer; }
+body.sg-has .foot-prog { display: block; }
+.foot-prog::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 248, 236, .14); }
+.foot-prog b { position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--sg-p, 0) * 100%);
+  background: linear-gradient(90deg, rgba(220, 220, 220, .9), rgba(250, 232, 170, 1)); box-shadow: 0 0 10px rgba(250, 232, 170, .5); transition: width .3s linear; }
+.foot-prog:hover::before, .foot-prog:hover b { height: 6px; }
+/* The moving end of the footer progress line is a small paper boat, riding on the line */
+.foot-prog { overflow: visible; }
+.foot-prog b::after {
+  content: ""; position: absolute; right: -14px; bottom: 1px; width: 28px; height: 20px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M14 1.5L9.2 12.2H18.8Z' fill='%23fbeec4'/%3E%3Cpath d='M14 1.5L18.8 12.2H14Z' fill='%23e8d9a6'/%3E%3Cpath d='M1.5 12.2H26.5L21.8 18.5H6.2Z' fill='%23f5e2a8'/%3E%3Cpath d='M1.5 12.2L9.2 12.2L14 18.5H6.2Z' fill='%23fbeec4'/%3E%3Cpath d='M1.5 12.2H26.5L21.8 18.5H6.2ZM14 1.5L9.2 12.2M14 1.5L18.8 12.2M9.2 12.2L14 18.5L18.8 12.2' fill='none' stroke='%23b9a46f' stroke-width='.7' stroke-linejoin='round'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .45));
+  animation: boat-bob 2.4s ease-in-out infinite;
+}
+@keyframes boat-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-2px) rotate(2deg); } }
+body:not(.sg-on) .foot-prog b::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .foot-prog b::after { animation: none; } }
+/* Progress end: a Sundarbans country boat (nouka) with its boatman, instead of a paper boat */
+.foot-prog b::after { right: -22px; bottom: -3px; width: 46px; height: 19px; background: url("../img/art/nouka.svg") center bottom / contain no-repeat !important; }
+.foot-prog b::after { right: -28px; bottom: -4px; width: 58px; height: 24px; }
+
+/* The boat rides on top of the footer spectrum (the water), moving left to right with the song */
+.foot-prog b::after { display: none !important; }
+.foot-boat {
+  position: absolute; left: calc(var(--sg-p, 0) * (100% - 64px)); bottom: 46px; width: 64px; height: 27px; z-index: 1; pointer-events: none;
+  background: url("../img/art/nouka.svg") center bottom / contain no-repeat; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .45));
+  transition: left .3s linear; animation: boat-bob 2.4s ease-in-out infinite;
+}
+body:not(.sg-has) .foot-boat { display: none; }
+body:not(.sg-on) .foot-boat { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .foot-boat { animation: none; } }
+
+/* Know the artist with every artist: small dots that wrap, and a "3 / 37" count under them */
+.meet-dots { flex-wrap: wrap; justify-content: center; gap: 6px !important; max-width: 520px; margin-left: auto; margin-right: auto; }
+.meet-dots button { width: 7px !important; height: 7px !important; }
+.meet-dots button[aria-selected="true"] { width: 18px !important; }
+.meet-count { margin: 10px 0 0; text-align: center; font-size: 13px; color: rgba(255, 248, 236, .6); }
+/* Footer progress: a thin dotted line running exactly under the boat (its waterline), the boat sitting on its moving end */
+.foot-prog { bottom: 46px !important; height: 12px !important; }
+.foot-prog::before, .foot-prog b { height: 2px !important; bottom: 5px !important; box-shadow: none !important; }
+.foot-prog::before {
+  background: radial-gradient(circle, rgba(255, 248, 236, .35) 1px, transparent 1.3px) left center / 6px 2px repeat-x !important;
+}
+.foot-prog b {
+  background: linear-gradient(90deg, rgba(220, 220, 220, .95), rgba(250, 232, 170, 1)) !important;
+  -webkit-mask: radial-gradient(circle, #000 1px, transparent 1.3px) left center / 6px 2px repeat-x; mask: radial-gradient(circle, #000 1px, transparent 1.3px) left center / 6px 2px repeat-x;
+}
+.foot-prog:hover::before, .foot-prog:hover b { height: 2px !important; }
+.foot-boat { left: calc(var(--sg-p, 0) * 100% - 32px) !important; bottom: 51px !important; }
+/* With music in the footer: the © / controls / back-to-top row sits just above the water, the boat and its dotted line below it */
+body.sg-has.at-foot footer { padding-bottom: 84px !important; }
+body.sg-has.at-foot .foot-music { height: 130px !important; }
+
+/* The boat can be dragged to move through the song */
+.foot-boat { pointer-events: auto !important; cursor: grab; touch-action: none; z-index: 4 !important; }
+.foot-boat.dragging { cursor: grabbing; transition: none !important; animation-play-state: paused; transform: scale(1.12); }
+.foot-boat.dragging ~ * , body:has(.foot-boat.dragging) .foot-prog b { transition: none !important; }
+
+/* © line under the footer description */
+.foot-brand .foot-copy { margin-top: 14px; font-size: 13px; color: rgba(255, 248, 236, .55); }
+
+/* Footer controls centred on the dotted song line (the play button's middle sits exactly on it) */
+.foot-music .foot-ctl { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 5; display: flex !important; }
+.foot-base .foot-ctl { display: none !important; }
+body.sg-has.at-foot footer, body.at-foot footer { padding-bottom: 96px !important; }
+body.at-foot .foot-music { height: 130px !important; }
+
+.foot-base > :last-child { grid-column: 3; justify-self: end; }
+/* Footer controls always on the top layer; while the boat is being dragged they fade to 20% so the boat shows through */
+.foot-music .foot-ctl { z-index: 6 !important; transition: opacity .2s ease; }
+.foot-boat { z-index: 5 !important; }
+.foot-music:has(.foot-boat.dragging) .foot-ctl { opacity: .2; pointer-events: none; }
+/* Footer, tighter again: smaller gaps, and the back-to-top button joins the controls on the water line, so the last row takes no height */
+footer { padding-top: clamp(40px, 4.4vw, 60px) !important; }
+.foot-donate { margin-top: clamp(18px, 2vw, 26px) !important; }
+.foot-stats { margin-top: clamp(18px, 2vw, 26px) !important; }
+.foot-credits { margin-top: clamp(18px, 2vw, 26px) !important; padding-top: clamp(14px, 1.4vw, 18px) !important; }
+.foot-base { position: absolute !important; right: var(--gutter); bottom: 32px; margin: 0 !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; display: block !important; z-index: 7 !important; }
+.foot-base > span { display: none; }
+footer, body.at-foot footer, body.sg-has.at-foot footer { padding-bottom: 92px !important; }
+footer, body.at-foot footer, body.sg-has.at-foot footer { padding-bottom: 104px !important; }
+/* ↑ sits on the water line at the right, level with the controls (its box is the footer's content column, which ends 104px above the bottom) */
+.foot-base { bottom: -82px !important; right: 0 !important; }
+
+.foot-music .to-top { position: absolute !important; right: var(--gutter); bottom: 30px; z-index: 6; pointer-events: auto; }
+.foot-base { display: none !important; }
+/* without the water layer showing (footer not reached yet), keep the button reachable in the same place */
+footer:not(:has(.foot-music:not([hidden]))) .to-top { }

@@ -38,7 +38,7 @@
       <div class="bn bn-title" lang="bn">আখড়া</div>
       <h1>Artist Directory</h1>
       <p class="lede">The Sundarbans block by block, and the artists, art forms and artefacts documented in each village.</p>
-      <p class="search-note" id="searchNote" hidden>Results for <b></b> in the blocks and records below. <a href="archive.html">Show everything →</a></p>
+      <p class="search-note" id="searchNote" hidden>Results for <b></b> in the blocks below. <a href="archive.html">Show everything →</a></p>
     </div>
   </section>
 
@@ -62,21 +62,6 @@
         </aside>
         <div id="districts"></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="records">
-    <div class="wrap">
-      <div class="eyebrow">Records <span class="bn" lang="bn">আখড়া</span></div>
-      <h2 style="margin-bottom:24px">509 records, village by village</h2>
-      <div class="tools">
-        <input id="q" type="search" placeholder="Search a name, art form or village" aria-label="Search the archive">
-        <select id="loc" aria-label="Village"><option value="">All villages</option></select>
-      </div>
-      <div class="chips" id="chips"></div>
-      <p class="count" id="count">Loading the archive…</p>
-      <ul class="rows" id="rows"></ul>
-      <button class="btn ghost more" id="more" hidden>Show more</button>
     </div>
   </section>
 
@@ -279,7 +264,7 @@ window.SGSearchLanded = function () {
     b.panchayats.forEach(function (name, i) {
       var a = -Math.PI / 2 + i * 2 * Math.PI / n, x = cx + R * Math.cos(a), y = cy + R * .82 * Math.sin(a);
       ln += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" style="--i:' + i + '"/>';
-      out += '<a class="gp-dot' + (y < cy ? ' up' : '') + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--i:' + i + '" href="archive.html?q=' + encodeURIComponent(name) + '#records">' +
+      out += '<a class="gp-dot' + (y < cy ? ' up' : '') + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--i:' + i + '" href="#' + slug(bl) + '">' +
         '<i></i><span>' + esc(name) + '</span></a>';
     });
     lines.innerHTML = ln; gp.innerHTML = out;
@@ -394,12 +379,12 @@ window.SGAvatar = function (name, img, cls) {
               '<span class="block-dots" aria-hidden="true">' + b.panchayats.map(function () { return '<i></i>'; }).join('') + '</span>' +
               '<span class="block-meta">' + b.panchayats.length + ' panchayats' +
                 (artists[b.block] ? ' · ' + artists[b.block] + ' artists' : '') +
-                (rec ? ' · ' + rec + ' archive records' : '') + '</span>' +
+                '</span>' +
               '<i class="block-open" aria-hidden="true"></i>' +
             '</summary>' +
             '<ol class="gp-list">' + list.map(function (p) {
               var n = records[p];
-              return '<li>' + (n ? '<a href="archive.html?q=' + encodeURIComponent(p === 'Durgamandop' ? 'Durgamandap' : p) + '">' + esc(p) + ' <small>' + n + ' records</small></a>' : esc(p)) + '</li>';
+              return '<li>' + esc(p) + '</li>';
             }).join('') + '</ol>' +
             '<p class="block-links">' +
               (artists[b.block] ? '<a class="btn" href="artists.html">Meet the ' + artists[b.block] + ' artists of ' + esc(b.block) + ' →</a>' : '<span class="block-empty">No artists from ' + esc(b.block) + ' yet.</span>') +
@@ -426,6 +411,7 @@ window.SGAvatar = function (name, img, cls) {
     if (asked && !location.hash) {                                    // the site search: filter the blocks too, if the word is a block or panchayat
       var hit = blocks.some(function (b) { return b.block.toLowerCase().indexOf(asked.toLowerCase()) > -1 || b.panchayats.some(function (p) { return p.toLowerCase().indexOf(asked.toLowerCase()) > -1; }); });
       if (hit) q.value = asked;
+      SGSearchLanded();
     }
     $('surprise').addEventListener('click', function () {        // opens a random block
       q.value = ''; draw();
@@ -436,65 +422,6 @@ window.SGAvatar = function (name, img, cls) {
     addEventListener('hashchange', function () { if (box.isConnected) openFromHash(); });
     draw(); openFromHash();
   }).catch(function () { count.textContent = 'Could not load the directory. Please refresh.'; });
-})();
-
-(function () {
-  var STEP = 40, items = [], cat = '', limit = STEP, faces = {}, blockOf = {};
-  var ALIAS = { 'Durgamandap': 'Durgamandop' };           // records spell this panchayat differently
-  fetch('data/blocks.json').then(function (r) { return r.json(); }).then(function (b) {
-    b.forEach(function (x) { blockOf[x.block] = x.block; x.panchayats.forEach(function (p) { blockOf[p] = x.block; }); });
-    if (items.length) draw();
-  });
-  function block(place) { return blockOf[ALIAS[place] || place] || ''; }
-  SG.people().then(function (list) {                       // photos of artists, matched to records by name
-    list.forEach(function (a) { if (a.image) faces[a.name.toLowerCase()] = SG.photo(a.image, 120, 120); });
-    if (items.length) draw();
-  });
-  var rows = document.getElementById('rows'), chips = document.getElementById('chips'), count = document.getElementById('count');
-  var q = document.getElementById('q'), loc = document.getElementById('loc'), more = document.getElementById('more');
-
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-
-  function draw() {
-    var term = q.value.trim().toLowerCase(), place = loc.value;
-    var list = items.filter(function (x) {
-      return (!cat || x.c === cat) && (!place || x.l === place) &&
-        (!term || (x.t + ' ' + x.s + ' ' + x.l + ' ' + block(x.l)).toLowerCase().indexOf(term) > -1);   // a block name finds its villages too
-    });
-    rows.innerHTML = list.slice(0, limit).map(function (x) {
-      return '<li>' + SGAvatar(x.t, faces[x.t.toLowerCase()], 'row-av') + '<b>' + esc(x.t) + '</b><span class="sub">' + esc(x.s) + '</span><span class="loc">' + esc(x.l) + (block(x.l) && block(x.l) !== x.l ? ' <small>· ' + esc(block(x.l)) + '</small>' : '') + '</span><span class="cat">' + esc(x.c) + '</span></li>';
-    }).join('');
-    count.textContent = (list.length + (list.length === 1 ? ' entry' : ' entries') + (term ? ' for “' + q.value.trim() + '”' : '') +
-      (list.length > limit ? ' · showing ' + limit : ''));
-    if (!list.length) rows.innerHTML = '<li class="rows-empty">No records match “' + esc(q.value.trim()) + '”. Try a village, a block or an art form, or <button type="button" class="link-btn" data-clear>show all records</button>.</li>';
-    more.hidden = list.length <= limit;
-    chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.cat === cat); });
-  }
-  function reset() { limit = STEP; draw(); }
-
-  q.addEventListener('input', reset);
-  loc.addEventListener('change', reset);
-  chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) { cat = c.dataset.cat; reset(); } });
-  more.addEventListener('click', function () { limit += STEP; draw(); });
-  rows.addEventListener('click', function (e) { if (e.target.closest('[data-clear]')) { q.value = ''; cat = ''; loc.value = ''; reset(); } });
-
-  fetch('data/archive-public.json').then(function (r) { return r.json(); }).then(function (data) {
-    items = data;
-    var n = {}, places = {};
-    data.forEach(function (x) { n[x.c] = (n[x.c] || 0) + 1; places[x.l] = (places[x.l] || 0) + 1; });
-    chips.innerHTML = '<button class="chip" data-cat="">All <small>' + data.length + '</small></button>' +
-      ['Art forms', 'Artists', 'Artefacts'].map(function (c) {
-        return '<button class="chip" data-cat="' + c + '">' + c + ' <small>' + (n[c] || 0) + '</small></button>';
-      }).join('');
-    loc.innerHTML += Object.keys(places).sort().map(function (p) {
-      return '<option value="' + esc(p) + '">' + esc(p) + ' (' + places[p] + ')</option>';
-    }).join('');
-    var params = new URLSearchParams(location.search);               // arriving from the site search or the footer
-    q.value = params.get('q') || '';
-    if (n[params.get('cat')]) cat = params.get('cat');
-    draw();
-    if (q.value || params.get('cat')) SGSearchLanded();               // a search brought us here: show where the results are
-  }).catch(function () { count.textContent = 'Could not load the archive. Please refresh.'; });
 })();
 
 /* Voices of the delta: every artist in one sideways row, with arrows at the left and right */
