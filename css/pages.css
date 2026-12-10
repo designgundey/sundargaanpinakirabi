@@ -2751,3 +2751,5 @@ main #grid .glass.story .more { font-size: 14px; }
   main #grid .glass.story .story-meta { margin-top: 10px; padding-top: 10px; }
   main #grid .glass.story .sm-item { font-size: 12px; }
 }
+/* Footer: "Explore" heading level with "Join us" inside its box (box padding + border) */
+.foot-links.foot-col { padding-top: 19px !important; }
