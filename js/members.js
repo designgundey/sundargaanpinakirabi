@@ -12,7 +12,7 @@
 (function () {
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var CONFIG = {
-    apiUrl: local ? 'http://localhost:8787' : '',   // live: e.g. https://api.sundargaan.in, once the VPS is set up
+    apiUrl: local ? 'http://localhost:8787' : 'https://api.sundargaan.in',
     upiId: '',                                      // e.g. sundargaan@okaxis
     upiName: 'Sundargaan',
     donateLink: ''                                  // e.g. https://rzp.io/l/sundargaan
@@ -56,6 +56,64 @@
       return t;
     }
   };
+
+  /* Global account entry point. The choice here only chooses the next screen;
+     the API remains the source of truth for who is permitted to judge. */
+  function setupNavAuth() {
+    var navRight = document.querySelector('#nav .right');
+    if (!navRight || document.getElementById('accountBtn')) return;
+    var next = location.href.split('#')[0];
+    var button = document.createElement('button');
+    button.type = 'button'; button.id = 'accountBtn'; button.className = 'account-btn';
+    button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', 'accountModal');
+    button.innerHTML = '<span class="account-icon" aria-hidden="true"></span><span>Sign in</span>';
+    navRight.insertBefore(button, navRight.firstChild);
+
+    var modal = document.createElement('div');
+    modal.id = 'accountModal'; modal.className = 'account-modal'; modal.hidden = true;
+    modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-labelledby', 'accountTitle');
+    modal.innerHTML =
+      '<div class="account-backdrop" data-close></div>' +
+      '<section class="account-sheet">' +
+        '<button class="account-close" type="button" aria-label="Close sign in" data-close>×</button>' +
+        '<span class="eyebrow">Sundargaan account</span>' +
+        '<h2 id="accountTitle">How would you like to continue?</h2>' +
+        '<p>Choose your path, then sign in securely with Google.</p>' +
+        '<div class="account-roles">' +
+          '<button type="button" class="account-role" data-role="artist"><span class="role-num">01</span><b>I am an artist</b><small>Share your story and send an audition.</small><i aria-hidden="true">↗</i></button>' +
+          '<button type="button" class="account-role" data-role="judge"><span class="role-num">02</span><b>I am a judge</b><small>Review auditions with your invited account.</small><i aria-hidden="true">↗</i></button>' +
+        '</div>' +
+        '<p class="account-note" id="accountMsg" role="status">Judges need to be approved by the Sundargaan team.</p>' +
+      '</section>';
+    document.body.appendChild(modal);
+    var signedUser = null;
+    var close = function () { modal.hidden = true; document.body.classList.remove('account-open'); button.focus(); };
+    var open = function () {
+      if (signedUser) { location.href = signedUser.judge ? 'judge.html' : 'audition.html'; return; }
+      modal.hidden = false; document.body.classList.add('account-open'); modal.querySelector('.account-role').focus();
+    };
+    button.addEventListener('click', open);
+    modal.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-close')) close();
+      var role = e.target.closest('[data-role]');
+      if (!role) return;
+      var destination = role.dataset.role === 'judge' ? 'judge.html' : 'audition.html';
+      var target = new URL(destination, next).href;
+      if (CONFIG.apiUrl) {
+        role.disabled = true;
+        document.getElementById('accountMsg').textContent = 'Opening Google…';
+        location.href = CONFIG.apiUrl + '/auth/google?next=' + encodeURIComponent(target);
+      } else document.getElementById('accountMsg').textContent = 'Google sign-in is being set up. Please try again soon.';
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+    SGAuth.me().then(function (r) {
+      if (!r.user) return;
+      signedUser = r;
+      button.classList.add('signed-in');
+      button.innerHTML = r.user.picture ? '<img src="' + String(r.user.picture).replace(/"/g, '&quot;') + '" alt=""><span>' + String(r.user.name || 'Account').replace(/[<>&]/g, '') + '</span>' : '<span class="account-icon" aria-hidden="true"></span><span>' + String(r.user.name || 'Account').replace(/[<>&]/g, '') + '</span>';
+    }).catch(function () {});
+  }
+  setupNavAuth();
 
   window.SGMembers = function () {
     var $ = function (id) { return document.getElementById(id); };

@@ -6,6 +6,11 @@ The site's own small server, for:
 - audition applications and their recordings
 - the judges' page
 
+The website's top-right **Sign in** button opens a role chooser. Choosing Artist
+returns to the audition flow after Google sign-in; choosing Judge returns to the
+judge workspace. This choice never grants permissions: judge access is still
+checked on every protected API route against the `JUDGES` environment setting.
+
 It runs on the Hostinger VPS (Debian, `187.127.176.170`) at `https://api.sundargaan.in`.
 The website itself stays on Vercel. Everything is in one file, `server.js`. It uses plain Node 22.13 or newer, with no npm packages.
 

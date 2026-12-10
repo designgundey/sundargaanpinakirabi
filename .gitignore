@@ -7,6 +7,7 @@
 __pycache__/
 .DS_Store
 
-# Server secrets, the database and the artists' recordings stay on the VPS only
+# Local secrets, the database and the artists' recordings stay off GitHub
+/.env
 /server/.env
 /server/data/

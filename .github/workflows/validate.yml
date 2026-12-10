@@ -1,0 +1,30 @@
+name: Validate site and API
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          check-latest: true
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/site.js
+          node --check js/members.js
+          node --check js/auditions.js
+          node --check js/hero.js
+          node --check server/server.js
+      - name: Check shell script syntax
+        run: bash -n server/deploy.sh
+      - name: Check repository whitespace
+        run: git diff --check HEAD~1 HEAD
