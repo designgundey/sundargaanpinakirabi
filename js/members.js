@@ -129,7 +129,7 @@
     var signedUser = null;
     var close = function () { modal.hidden = true; document.body.classList.remove('account-open'); button.focus(); };
     var open = function () {
-      if (signedUser) { location.href = signedUser.judge ? 'judge.html' : 'audition.html'; return; }
+      if (signedUser) { location.href = 'account.html'; return; }
       modal.hidden = false; document.body.classList.add('account-open'); modal.querySelector('.account-role').focus();
     };
     button.addEventListener('click', open);

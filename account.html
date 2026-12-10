@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<title>My account · Sundargaan</title>
+<meta name="description" content="Your Sundargaan account and audition progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<header class="page-head art-artists">
+  <nav class="nav" id="nav"></nav>
+  <div class="wrap">
+    <div class="bn bn-title" lang="bn">আমার সুন্দরগান</div>
+    <h1>My account</h1>
+    <p class="lede">Your profile, audition progress and Sundargaan access in one place.</p>
+  </div>
+</header>
+<main>
+  <section class="section"><div class="wrap">
+    <div id="accountLoading" class="account-loading">Loading your account…</div>
+    <div id="accountGuest" class="join-card account-guest" hidden>
+      <div class="eyebrow">Sundargaan account</div>
+      <h2>Sign in to continue</h2>
+      <p class="join-lede">Use your Google account to keep your audition and updates together.</p>
+      <div class="join-row"><button class="btn" type="button" id="accountGoogle">Continue with Google</button></div>
+      <p class="join-msg" id="accountMessage" role="status"></p>
+    </div>
+    <div id="accountPage" class="account-page" hidden>
+      <section class="account-profile">
+        <img id="profilePicture" class="account-avatar" alt="">
+        <div><span class="eyebrow">Signed in with Google</span><h2 id="profileName"></h2><p id="profileEmail"></p></div>
+        <button id="accountLogout" class="chip account-signout" type="button">Sign out</button>
+      </section>
+      <section class="account-actions" id="accountActions"></section>
+    </div>
+  </div></section>
+</main>
+<footer id="footer"></footer>
+<script src="js/site.js"></script>
+<script src="js/members.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>
