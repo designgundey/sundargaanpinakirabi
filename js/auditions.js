@@ -10,7 +10,10 @@
   function say(el, t) { if (el) el.textContent = t || ''; }
   function err(el) { return function (e) { say(el, (e && e.message) || 'Something went wrong. Please try again.'); }; }
   function show(ids, on) { ids.forEach(function (id) { var el = $(id); if (el) el.hidden = !on; }); }
-  function who(u) { return u.name || u.email || ''; }
+  function who(u) {
+    if (u.name && u.email) return u.name + ' · ' + u.email;
+    return u.name || u.email || '';
+  }
   var TYPES = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', amr: 'audio/amr',
     '3gp': 'video/3gpp', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' };
 
