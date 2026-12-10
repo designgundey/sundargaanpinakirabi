@@ -4,28 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-<title>Archive · Sundargaan</title>
-<meta name="description" content="The Sundargaan archive: art forms, artists and artefacts documented across the Sundarbans.">
+<title>Artist Directory · Sundargaan</title>
+<meta name="description" content="The Sundargaan artist directory: the 19 blocks and 181 gram panchayats of the Sundarbans, and the artists, art forms and artefacts documented in them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/pins.css">
 </head>
 <body>
 
-<header class="page-head art-archive">
+<header class="hero">
   <nav class="nav" id="nav"></nav>
-  <div class="wrap">
-    <div class="bn bn-title" lang="bn">আখড়া</div>
-    <h1>Archive</h1>
-    <p class="lede">Art forms, artists and artefacts documented village by village across the delta.</p>
-  </div>
+  <img src="img/hero.png" alt="Sundargaan logo rising from glowing tidal rivers winding through mangrove islands at night">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <!-- Trial: artists pinned to the mangrove islands. A thin line rises to a dot; hovering the dot names the artist. -->
+  <div class="pins" id="pins"></div>
+  <a href="#about" class="scroll">Directory</a>
 </header>
 
 <main>
-  <section class="section">
+  <section class="dir-intro" id="about">
     <div class="wrap">
+      <div class="bn bn-title" lang="bn">আখড়া</div>
+      <h1>Artist Directory</h1>
+      <p class="lede">The Sundarbans block by block, and the artists, art forms and artefacts documented in each village.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="eyebrow">Blocks and panchayats <span class="bn" lang="bn">ব্লক ও পঞ্চায়েত</span></div>
+      <h2>19 blocks, 181 panchayats</h2>
+      <dl class="foot-stats dir-stats" id="stats"></dl>
+      <div class="tools" style="margin-top:34px">
+        <input id="dirQ" type="search" placeholder="Search a block or a panchayat" aria-label="Search the directory">
+        <button class="btn ghost" type="button" id="surprise">Take me to a block</button>
+      </div>
+      <p class="count" id="dirCount">Loading the directory…</p>
+      <div id="districts"></div>
+    </div>
+  </section>
+
+  <section class="section" id="records">
+    <div class="wrap">
+      <div class="eyebrow">Records <span class="bn" lang="bn">আখড়া</span></div>
+      <h2 style="margin-bottom:24px">509 records, village by village</h2>
       <div class="tools">
         <input id="q" type="search" placeholder="Search a name, art form or village" aria-label="Search the archive">
         <select id="loc" aria-label="Village"><option value="">All villages</option></select>
@@ -36,11 +61,243 @@
       <button class="btn ghost more" id="more" hidden>Show more</button>
     </div>
   </section>
+
+  <!-- Moved here from the home page on 2026-12-10 -->
+  <section class="voices" id="voices">
+    <div class="wrap">
+      <div class="eyebrow" style="margin-bottom:24px">Voices of the delta</div>
+      <!-- A row that slides sideways. It starts with these four; the script below adds every other artist. -->
+      <div class="rail">
+      <button class="rail-arrow prev" id="railPrev" aria-label="Previous artists">‹</button>
+      <button class="rail-arrow next" id="railNext" aria-label="More artists">›</button>
+      <div class="glass-grid rail-track" id="rail">
+        <a class="glass" href="artists.html">
+          <div class="thumb">
+            <img loading="lazy" src="img/artists/bishnupada-sarkar.png" alt="Bishnupada Sarkar">
+            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          </div>
+          <span class="tag">Bhatiyali</span>
+          <h3>Bishnupada Sarkar</h3>
+          <span class="bn">বিষ্ণুপদ সরকার</span>
+          <span class="place">Kalitala</span>
+        </a>
+        <a class="glass" href="artists.html">
+          <div class="thumb">
+            <img loading="lazy" src="img/artists/nur-hussain-gazi.png" alt="Nur Hussain Gazi">
+            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          </div>
+          <span class="tag">Lokgeet</span>
+          <h3>Nur Hussain Gazi</h3>
+          <span class="bn">নুর হোসেন গাজি</span>
+          <span class="place">Parghumti</span>
+        </a>
+        <a class="glass" href="artists.html">
+          <div class="thumb">
+            <img loading="lazy" src="img/artists/prabir-mondal.png" alt="Prabir Mondal">
+            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          </div>
+          <span class="tag">Palagaan</span>
+          <h3>Prabir Mondal</h3>
+          <span class="bn">প্রবীর মণ্ডল</span>
+          <span class="place">Kalitala</span>
+        </a>
+        <a class="glass" href="artists.html">
+          <div class="thumb">
+            <img loading="lazy" src="img/artists/aparna-sarkar-baidya.png" alt="Aparna Sarkar Baidya">
+            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          </div>
+          <span class="tag">Baul</span>
+          <h3>Aparna Sarkar Baidya</h3>
+          <span class="bn">অপর্ণা সরকার বৈদ্য</span>
+          <span class="place">South Pathgada</span>
+        </a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Know the artist: four artists, each on a card. Three are fixed, the fourth changes on every visit. -->
+  <section class="section voices" id="meet">
+    <div class="wrap">
+      <h2 class="meet-title">Know the artist</h2>
+      <button class="rail-arrow prev" id="meetPrev" aria-label="Previous artist">‹</button>
+      <button class="rail-arrow next" id="meetNext" aria-label="Next artist">›</button>
+      <div class="meet-stage" id="meetGrid"></div>
+      <div class="meet-dots" id="meetDots" role="tablist" aria-label="The four artists"></div>
+    </div>
+  </section>
+
+  <!-- Join: where to follow and listen (the list lives in js/site.js, SOCIAL) -->
+  <section class="section join-strip" id="follow">
+    <div class="wrap">
+      <div class="eyebrow">Join us</div>
+      <h2>Follow and listen everywhere</h2>
+      <div class="join-social-row" id="socialRow"></div>
+    </div>
+  </section>
+
+  <!-- Members and donations. The services they use are set at the top of js/members.js. -->
+  <section class="section join" id="join">
+    <div class="wrap join-grid">
+      <form class="join-card" id="loginForm" novalidate>
+        <div class="eyebrow">Members</div>
+        <h2 id="loginTitle">Member login</h2>
+        <p class="join-lede">Members follow the artists they support, and hear new recordings first. Are you a singer? <a href="audition.html">Apply for an audition →</a></p>
+
+        <!-- signed in -->
+        <div class="join-on" id="memberOn" hidden>
+          <p>Signed in as <b id="memberName"></b></p>
+          <div class="join-row"><button class="btn ghost" type="button" id="logout">Log out</button></div>
+        </div>
+
+        <!-- email and password -->
+        <div class="join-step" id="stepEmail">
+          <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" minlength="8" required></label>
+          <div class="join-row">
+            <button class="btn" type="submit" id="emailBtn">Log in</button>
+            <a class="join-link" href="#join" id="joinNew">Become a member →</a>
+          </div>
+        </div>
+
+        <!-- WhatsApp: phone number, then the code sent to it -->
+        <div class="join-step" id="stepPhone" hidden>
+          <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210"></label>
+          <label id="codeRow" hidden>Code from WhatsApp<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits"></label>
+          <div class="join-row">
+            <button class="btn" type="button" id="phoneBtn">Send code</button>
+            <a class="join-link" href="#join" id="backEmail">← Use email instead</a>
+          </div>
+        </div>
+        <div class="join-alt" id="joinAlt"><div class="join-or"><span>or continue with</span></div>
+        <div class="join-social">
+          <button class="btn ghost" type="button" data-via="Google">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.2-4.800 3.200-8.100z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.700l-3.600-2.800c-1 .7-2.300 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.100v2.900A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.800 14.100a6.600 6.600 0 0 1 0-4.200V7H2.100a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.200A11 11 0 0 0 2.100 7l3.700 2.900C6.700 7.300 9.100 5.400 12 5.400z"/></svg>
+            Google
+          </button>
+          <button class="btn ghost" type="button" data-via="WhatsApp">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/><path fill="#fff" d="M16.700 14.200c-.300-.100-1.500-.800-1.800-.900-.200-.100-.400-.100-.600.100l-.800 1c-.100.200-.300.200-.600.100a7 7 0 0 1-3.400-3c-.300-.400.300-.400.700-1.400.100-.200 0-.300 0-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1.100 2.200-.300 3.600a11 11 0 0 0 4.800 4.300c1.700.700 2.400.700 3.200.600.600-.100 1.500-.700 1.700-1.300.200-.500.200-1 .100-1.100z"/></svg>
+            WhatsApp
+          </button>
+        </div>
+        </div>
+        <p class="join-msg" id="loginMsg" role="status"></p>
+      </form>
+
+      <form class="join-card" id="donateForm" novalidate>
+        <div class="eyebrow">Support</div>
+        <h2>Donate</h2>
+        <p class="join-lede">Your gift goes to the artists of the Sundarbans. <a href="impact.html">See where the money goes →</a></p>
+        <div class="chips join-amounts" id="amounts" aria-label="Amount in rupees">
+          <button type="button" class="chip" aria-pressed="false" data-amount="500">₹500</button>
+          <button type="button" class="chip" aria-pressed="true" data-amount="1000">₹1,000</button>
+          <button type="button" class="chip" aria-pressed="false" data-amount="2500">₹2,500</button>
+          <button type="button" class="chip" aria-pressed="false" data-amount="5000">₹5,000</button>
+        </div>
+        <label>Or another amount (₹)<input type="number" name="amount" id="amount" min="50" step="50" inputmode="numeric" placeholder="1000"></label>
+        <div class="join-row">
+          <button class="btn" type="submit" id="donateBtn">Donate ₹1,000</button>
+        </div>
+        <p class="join-msg" id="donateMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer id="footer"></footer>
 <script src="js/site.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/members.js"></script>
 <script>
+SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/hero.js)
+
+/* Directory: districts, their blocks, and each block's gram panchayats (data/blocks.json).
+   A block opens to show its panchayats. archive.html#hingalganj opens that block directly. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = SG.esc, box = $('districts'), q = $('dirQ'), count = $('dirCount');
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  // archive records name some places a little differently from the panchayat list
+  var ALIAS = { 'Durgamandap': 'Durgamandop' };
+
+  Promise.all([
+    fetch('data/blocks.json').then(function (r) { return r.json(); }),
+    fetch('data/archive-public.json').then(function (r) { return r.json(); }),
+    SG.people()
+  ]).then(function (r) {
+    var blocks = r[0], records = {}, artists = {};
+    r[1].forEach(function (x) { var p = ALIAS[x.l] || x.l; records[p] = (records[p] || 0) + 1; });
+    r[2].forEach(function (a) { artists[a.block] = (artists[a.block] || 0) + 1; });
+
+    var districts = [];
+    blocks.forEach(function (b) { if (districts.indexOf(b.district) < 0) districts.push(b.district); });
+    var total = blocks.reduce(function (n, b) { return n + b.panchayats.length; }, 0);
+
+    $('stats').innerHTML =
+      '<div><dt>' + districts.length + '</dt><dd>districts</dd></div>' +
+      '<div><dt>' + blocks.length + '</dt><dd>blocks</dd></div>' +
+      '<div><dt>' + total + '</dt><dd>gram panchayats</dd></div>' +
+      districts.map(function (d) {
+        var mine = blocks.filter(function (b) { return b.district === d; });
+        return '<div><dt>' + mine.reduce(function (n, b) { return n + b.panchayats.length; }, 0) + '</dt><dd>panchayats in ' + esc(d) + ', across ' + mine.length + ' blocks</dd></div>';
+      }).join('');
+
+    function draw() {
+      var term = q.value.trim().toLowerCase(), shown = 0, hits = 0;
+      box.innerHTML = districts.map(function (d) {
+        var cards = blocks.filter(function (b) { return b.district === d; }).map(function (b) {
+          var blockHit = !term || b.block.toLowerCase().indexOf(term) > -1;
+          var list = b.panchayats.filter(function (p) { return blockHit || p.toLowerCase().indexOf(term) > -1; });
+          if (!list.length) return '';
+          shown++; hits += list.length;
+          var rec = b.panchayats.reduce(function (n, p) { return n + (records[p] || 0); }, 0);
+          return '<details class="glass block" id="' + slug(b.block) + '"' + (term ? ' open' : '') + '>' +
+            '<summary>' +
+              '<span class="block-no">' + String(blocks.indexOf(b) + 1).padStart(2, '0') + '</span>' +
+              '<span class="block-name">' + esc(b.block) + (artists[b.block] ? '<small class="has">Artists here</small>' : '<small>Block</small>') + '</span>' +
+              (b.note ? '<span class="block-note">' + esc(b.note) + '</span>' : '') +
+              '<span class="block-dots" aria-hidden="true">' + b.panchayats.map(function () { return '<i></i>'; }).join('') + '</span>' +
+              '<span class="block-meta">' + b.panchayats.length + ' panchayats' +
+                (artists[b.block] ? ' · ' + artists[b.block] + ' artists' : '') +
+                (rec ? ' · ' + rec + ' archive records' : '') + '</span>' +
+              '<i class="block-open" aria-hidden="true"></i>' +
+            '</summary>' +
+            '<ol class="gp-list">' + list.map(function (p) {
+              var n = records[p];
+              return '<li>' + (n ? '<a href="archive.html?q=' + encodeURIComponent(p === 'Durgamandop' ? 'Durgamandap' : p) + '">' + esc(p) + ' <small>' + n + ' records</small></a>' : esc(p)) + '</li>';
+            }).join('') + '</ol>' +
+            '<p class="block-links">' +
+              (artists[b.block] ? '<a class="btn" href="artists.html">Meet the ' + artists[b.block] + ' artists of ' + esc(b.block) + ' →</a>' : '<span class="block-empty">No artists from ' + esc(b.block) + ' yet.</span>') +
+              '<a class="btn ghost" href="audition.html?block=' + encodeURIComponent(b.block) + '">Sing from ' + esc(b.block) + '? Apply for an audition</a>' +
+            '</p>' +
+            '</details>';
+        }).join('');
+        if (!cards) return '';
+        var all = blocks.filter(function (b) { return b.district === d; });
+        return '<div class="district">' +
+          '<div class="eyebrow">District</div>' +
+          '<h2>' + esc(d) + ' <small>' + all.length + ' blocks · ' + all.reduce(function (n, b) { return n + b.panchayats.length; }, 0) + ' panchayats</small></h2>' +
+          '<div class="block-grid">' + cards + '</div></div>';
+      }).join('');
+      count.textContent = term ? hits + (hits === 1 ? ' panchayat' : ' panchayats') + ' in ' + shown + (shown === 1 ? ' block' : ' blocks') : 'Press a block to see its panchayats.';
+    }
+
+    function openFromHash() {                           // arriving from a dot on the home page, or from search
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') { el.open = true; el.classList.add('arrived'); el.scrollIntoView({ block: 'center' }); }
+    }
+    q.addEventListener('input', draw);
+    $('surprise').addEventListener('click', function () {        // opens a random block
+      q.value = ''; draw();
+      var all = box.querySelectorAll('details.block'), el = all[Math.floor(Math.random() * all.length)];
+      box.querySelectorAll('.arrived').forEach(function (x) { x.classList.remove('arrived'); });
+      el.open = true; el.classList.add('arrived'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    addEventListener('hashchange', function () { if (box.isConnected) openFromHash(); });
+    draw(); openFromHash();
+  }).catch(function () { count.textContent = 'Could not load the directory. Please refresh.'; });
+})();
+
 (function () {
   var STEP = 40, items = [], cat = '', limit = STEP;
   var rows = document.getElementById('rows'), chips = document.getElementById('chips'), count = document.getElementById('count');
@@ -86,6 +343,109 @@
     draw();
   }).catch(function () { count.textContent = 'Could not load the archive. Please refresh.'; });
 })();
+
+/* Voices of the delta: every artist in one sideways row, with arrows at the left and right */
+(function () {
+  var rail = document.getElementById('rail'), prev = document.getElementById('railPrev'), next = document.getElementById('railNext');
+  function edges() {                                        // dim an arrow when there is nothing more that way
+    prev.disabled = rail.scrollLeft < 8;
+    next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+  }
+  function slide(dir) { rail.scrollBy({ left: dir * rail.clientWidth, behavior: 'smooth' }); }
+  prev.addEventListener('click', function () { slide(-1); });
+  next.addEventListener('click', function () { slide(1); });
+  rail.addEventListener('scroll', edges, { passive: true });
+
+  Promise.all([SG.people(), SG.load()]).then(function (r) {
+    var sings = {}, shown = {};
+    r[1].forEach(function (s) { sings[s.artist] = true; });
+    rail.querySelectorAll('h3').forEach(function (h) { shown[h.textContent.trim()] = true; });   // the four already there
+    rail.insertAdjacentHTML('beforeend', r[0].filter(function (a) { return !shown[a.name]; }).map(function (a) {
+      return '<a class="glass" data-artist="' + SG.esc(a.name) + '" href="artists.html?artist=' + encodeURIComponent(a.name) + '">' +
+        '<div class="thumb"><img loading="lazy" src="' + SG.esc(SG.photo(a.image, 600, 750)) + '" alt="' + SG.esc(a.name) + '">' +
+        (sings[a.name] ? '<span class="play">' + SG.icons.play + '</span>' : '') + '</div>' +
+        '<span class="tag">' + SG.esc(SG.label(a.genre)) + '</span>' +
+        '<h3>' + SG.esc(a.name) + '</h3>' +
+        '<span class="bn" lang="bn">' + SG.esc(a.nameBn) + '</span>' +
+        '<span class="place">' + SG.esc(a.village) + '</span>' +
+        '</a>';
+    }).join(''));
+    rail.querySelectorAll('a.glass').forEach(function (c) {  // each card opens its own artist's profile
+      var h = c.querySelector('h3'); if (h) c.href = 'artists.html?artist=' + encodeURIComponent(h.textContent.trim());
+    });
+    SG.paint(); edges();
+  });
+  edges();
+})();
+
+/* Know the artist: four big cards shown one at a time. Sabita, Bishnupada and Atiyar always; one more picked at random. */
+(function () {
+  var grid = document.getElementById('meetGrid'), FIXED = ['Sabita Baidya', 'Bishnupada Sarkar', 'Atiyar Gazi'];
+  Promise.all([SG.people(), SG.load()]).then(function (r) {
+    var sings = {}, by = {};
+    r[1].forEach(function (s) { sings[s.artist] = (sings[s.artist] || 0) + 1; });
+    r[0].forEach(function (a) { by[a.name] = a; });
+    var others = r[0].filter(function (a) { return FIXED.indexOf(a.name) < 0 && sings[a.name]; });
+    var picks = FIXED.map(function (n) { return by[n]; }).filter(Boolean);
+    if (others.length) picks.push(others[Math.floor(Math.random() * others.length)]);
+
+    // One big card per artist: portrait in a glass box, then name, story, details and songs.
+    // The four cards are shown one after another, each turning over to reveal the next.
+    grid.innerHTML = picks.slice(0, 4).map(function (a, i) {
+      var facts = [['Village', a.village], ['Block', a.block], ['Singing for', a.years ? a.years + ' years' : ''], ['Plays', (a.instruments || []).join(', ')]];
+      var mine = '';
+      r[1].forEach(function (s, n) { if (s.artist === a.name) mine += SG.row(s, n); });
+      return '<div class="meet-panel' + (i ? '' : ' on') + '">' +
+        '<div class="know">' +
+          '<a class="glass know-photo" href="artists.html?artist=' + encodeURIComponent(a.name) + '"><div class="thumb"><img loading="lazy" src="' + SG.esc(SG.photo(a.image, 720, 900)) + '" alt="' + SG.esc(a.name) + '"></div></a>' +
+          '<div>' +
+            '<span class="tag">' + SG.esc(SG.label(a.genre)) + '</span>' +
+            '<h2>' + SG.esc(a.name) + ' <span class="bn" lang="bn">' + SG.esc(a.nameBn) + '</span></h2>' +
+            '<p>' + SG.esc(a.about) + '</p>' +
+            (a.aboutBn ? '<p class="bn" lang="bn">' + SG.esc(a.aboutBn) + '</p>' : '') +
+            '<dl class="facts">' + facts.filter(function (f) { return f[1]; }).map(function (f) {
+              return '<div><dt>' + f[0] + '</dt><dd>' + SG.esc(f[1]) + '</dd></div>';
+            }).join('') + '</dl>' +
+            (mine ? '<ul class="songs mini">' + mine + '</ul>' : '') +
+          '</div>' +
+        '</div>' +
+        '</div>';
+    }).join('');
+
+    // Four small dots: which of the four is showing. Pressing a dot turns to that artist.
+    var dots = document.getElementById('meetDots'), panels = grid.querySelectorAll('.meet-panel'), at = 0, held = false;
+    dots.innerHTML = picks.slice(0, 4).map(function (a, i) {
+      return '<button role="tab" aria-label="' + SG.esc(a.name) + '" data-i="' + i + '"></button>';
+    }).join('');
+    function turn(to) {
+      if (to === at) return;
+      var from = panels[at], next = panels[to];
+      from.classList.remove('on'); from.classList.add('out');       // the showing card turns away…
+      next.classList.remove('out'); next.classList.add('on');       // …and the next one turns in (delayed in the stylesheet)
+      setTimeout(function () { from.classList.remove('out'); }, 700);
+      at = to;
+      dots.querySelectorAll('button').forEach(function (d, n) { d.setAttribute('aria-selected', n === at); });
+    }
+    dots.addEventListener('click', function (e) { var d = e.target.closest('button'); if (d) turn(+d.dataset.i); });
+    document.getElementById('meetPrev').addEventListener('click', function () { turn((at - 1 + panels.length) % panels.length); });   // side arrows
+    document.getElementById('meetNext').addEventListener('click', function () { turn((at + 1) % panels.length); });
+    dots.querySelector('button').setAttribute('aria-selected', 'true');
+
+    // Move on by itself every few seconds; wait while the pointer is on the card or a key is focused inside it
+    var stage = document.getElementById('meet');
+    stage.addEventListener('mouseenter', function () { held = true; });
+    stage.addEventListener('mouseleave', function () { held = false; });
+    var timer = setInterval(function () {
+      if (!grid.isConnected) { clearInterval(timer); return; }
+      if (!held && !stage.contains(document.activeElement) && !document.hidden) turn((at + 1) % panels.length);
+    }, 7000);
+
+    SG.paint();
+  });
+})();
+
+document.getElementById('socialRow').innerHTML = SG.social('chip');
+SGMembers();   // member login (email, Google, WhatsApp) and donations: js/members.js
 </script>
 </body>
 </html>

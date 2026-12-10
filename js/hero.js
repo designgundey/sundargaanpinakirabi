@@ -160,7 +160,7 @@ window.SGHero = function () {
   Promise.all([SG.people(), SG.load(), fetch('data/blocks.json').then(function (x) { return x.json(); })]).then(function (r) {
     var gp = {};                                           // how many gram panchayats each block has
     r[2].forEach(function (b) { gp[b.block] = b.panchayats.length; });
-    function dir(block) { return 'directory.html#' + block.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }   // that block in the Directory
+    function dir(block) { return 'archive.html#' + block.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }   // that block in the Artist Directory
     var sings = {}, by = {};
     r[1].forEach(function (s) { sings[s.artist] = (sings[s.artist] || 0) + 1; });   // how many songs each artist has
     r[0].forEach(function (a) { (by[a.block] = by[a.block] || []).push(a); });   // artists grouped by their block

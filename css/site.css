@@ -17,14 +17,14 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--mud);
   color: var(--paper);
-  font-family: "Google Sans Flex", "Tiro Bangla", system-ui, sans-serif;
+  font-family: "Google Sans Flex", "Anek Bangla", system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
-/* Bengali everywhere: Tiro Bangla, a classical text face. It has one weight (regular), so no bold is asked of it. */
-.bn { font-family: "Tiro Bangla", serif; font-weight: 400; }
+/* Bengali everywhere: Anek Bangla (Google Fonts), loaded in weights 400-600. */
+.bn { font-family: "Anek Bangla", sans-serif; font-weight: 400; }
 p.bn { font-weight: 400; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 

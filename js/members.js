@@ -1,4 +1,4 @@
-/* Members and donations on the home page (#join). index.html calls SGMembers() on every arrival.
+/* Members and donations (#join, now on the Archive page). archive.html calls SGMembers() on every arrival.
 
    Sign-in runs on Sundargaan's own server (server/ in this folder, deployed to the VPS).
    CONFIG.apiUrl is that server's address. While it is empty, sign-in shows an "opens soon" message
@@ -57,6 +57,46 @@
     }
   };
 
+  /* Donations: wires any donate form (the box on the Directory page, and the top-bar popup).
+     The form needs .chip buttons with data-amount, an input named "amount", a submit button and a .join-msg line. */
+  window.SGDonate = function (form) {
+    if (!form || form.dataset.wired) return;
+    form.dataset.wired = '1';
+    var amount = 1000, field = form.querySelector('[name="amount"]'), btn = form.querySelector('[type="submit"]'), dmsg = form.querySelector('.join-msg');
+    var chips = form.querySelectorAll('.chip[data-amount]');
+    var live = !!(CONFIG.upiId || CONFIG.donateLink), SOON = 'Will start taking donations shortly';
+    function say(t) { dmsg.textContent = t || ''; }
+    function set(n, typed) {
+      amount = n;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(!typed && +c.dataset.amount === n)); });
+      if (!typed) field.value = '';
+      btn.textContent = !live ? SOON : n >= 50 ? 'Donate ₹' + n.toLocaleString('en-IN') : 'Donate';
+      say();
+    }
+    // Until a UPI ID or payment link is set in CONFIG, the button says so instead of asking for money
+    if (!live) { btn.textContent = SOON; btn.disabled = true; btn.classList.add('soon-btn'); }
+    chips.forEach(function (c) { c.addEventListener('click', function () { set(+c.dataset.amount); }); });
+    field.addEventListener('input', function () { set(Math.floor(+field.value) || 0, true); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (amount < 50) return say('Please choose an amount of ₹50 or more.');
+      var rupees = '₹' + amount.toLocaleString('en-IN');
+      var phoneLike = matchMedia('(pointer: coarse)').matches;
+      if (CONFIG.upiId && (phoneLike || !CONFIG.donateLink)) {
+        if (phoneLike) {
+          location.href = 'upi://pay?pa=' + encodeURIComponent(CONFIG.upiId) + '&pn=' + encodeURIComponent(CONFIG.upiName) +
+            '&am=' + amount + '&cu=INR&tn=' + encodeURIComponent('Donation to Sundargaan');
+        }
+        return say('Pay ' + rupees + ' to UPI ID ' + CONFIG.upiId + ' from any UPI app. Thank you.');
+      }
+      if (CONFIG.donateLink) {
+        window.open(CONFIG.donateLink + (CONFIG.donateLink.indexOf('?') < 0 ? '?' : '&') + 'amount=' + amount, '_blank', 'noopener');
+        return say('The payment page opened in a new tab. Thank you.');
+      }
+      say('Online donations open soon. Thank you for wanting to give ' + rupees + '.');
+    });
+  };
+
   window.SGMembers = function () {
     var $ = function (id) { return document.getElementById(id); };
     var form = $('loginForm');
@@ -113,35 +153,6 @@
       SGAuth.logout().then(function () { show(null); step('stepEmail'); }, function (e) { say(msg, e.message); });
     });
 
-    // ---- donations
-    var amount = 1000, field = $('amount'), btn = $('donateBtn'), dmsg = $('donateMsg');
-    var chips = $('amounts').querySelectorAll('.chip');
-    function set(n, typed) {
-      amount = n;
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(!typed && +c.dataset.amount === n)); });
-      if (!typed) field.value = '';
-      btn.textContent = n >= 50 ? 'Donate ₹' + n.toLocaleString('en-IN') : 'Donate';
-      say(dmsg);
-    }
-    chips.forEach(function (c) { c.addEventListener('click', function () { set(+c.dataset.amount); }); });
-    field.addEventListener('input', function () { set(Math.floor(+field.value) || 0, true); });
-    $('donateForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (amount < 50) return say(dmsg, 'Please choose an amount of ₹50 or more.');
-      var rupees = '₹' + amount.toLocaleString('en-IN');
-      var phoneLike = matchMedia('(pointer: coarse)').matches;
-      if (CONFIG.upiId && (phoneLike || !CONFIG.donateLink)) {
-        if (phoneLike) {
-          location.href = 'upi://pay?pa=' + encodeURIComponent(CONFIG.upiId) + '&pn=' + encodeURIComponent(CONFIG.upiName) +
-            '&am=' + amount + '&cu=INR&tn=' + encodeURIComponent('Donation to Sundargaan');
-        }
-        return say(dmsg, 'Pay ' + rupees + ' to UPI ID ' + CONFIG.upiId + ' from any UPI app. Thank you.');
-      }
-      if (CONFIG.donateLink) {
-        window.open(CONFIG.donateLink + (CONFIG.donateLink.indexOf('?') < 0 ? '?' : '&') + 'amount=' + amount, '_blank', 'noopener');
-        return say(dmsg, 'The payment page opened in a new tab. Thank you.');
-      }
-      say(dmsg, 'Online donations open soon. Thank you for wanting to give ' + rupees + '.');
-    });
+    SGDonate($('donateForm'));
   };
 })();

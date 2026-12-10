@@ -8,7 +8,7 @@
 <meta name="description" content="How every rupee and every listen transforms the lives of artists in the Sundarbans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
@@ -59,26 +59,33 @@
   <section class="section voices">
     <div class="wrap">
       <div class="eyebrow">Mechanism</div>
-      <h2>Where the money comes from</h2>
-      <div class="chips" style="margin-bottom:28px">
-        <span class="chip">Your contribution</span>
-        <span class="chip">Membership</span>
-        <span class="chip">CSR partners</span>
-        <span class="chip">YouTube revenue</span>
-        <span class="chip">Streaming</span>
-        <span class="chip">Music festival</span>
-        <span class="chip">Artist booking</span>
-      </div>
-
-      <h2 style="margin-top:44px">Where the money goes</h2>
+      <h2>Where the money comes from, and where it goes</h2>
       <div class="prose" style="margin-bottom:30px">
         <p>We believe in radical transparency. Sundargaan runs <b>at cost</b>: overheads cover only what it takes to operate, and nothing is kept as profit.</p>
       </div>
-      <div class="bar" role="img" aria-label="60% artist support, 20% community and culture, 15% operational roots, 5% artist security">
-        <i style="flex:60;background:#d68a4f"></i>
-        <i style="flex:20;background:#cdbcf2"></i>
-        <i style="flex:15;background:#7fd0c8"></i>
-        <i style="flex:5;background:#f4ede2"></i>
+      <!-- Money flow: every source feeds one pool, which splits into the four shares. Lines are drawn by the script below. -->
+      <div class="flow" id="flow">
+        <svg class="flow-lines" id="flowLines" aria-hidden="true"></svg>
+        <div class="flow-col flow-in">
+          <h3 class="flow-head">Revenue sources</h3>
+          <div class="flow-node"><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Your contribution</span></div>
+          <div class="flow-node"><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18v12H3zM8 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5.5 15c.6-1.6 1.6-2.4 2.5-2.4s1.9.8 2.5 2.4M14 10h4M14 13h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Membership</span></div>
+          <div class="flow-node"><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 21V6l8-3 8 3v15M9 21v-4h6v4M8 9h2M14 9h2M8 13h2M14 13h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CSR partners</span></div>
+          <div class="flow-node"><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5zM10 9v6l5-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>YouTube revenue</span></div>
+          <div class="flow-node"><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 15a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Streaming</span></div>
+          <div class="flow-node"><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3l9 16H3zM12 3v16M8 19l4-7 4 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Music festival</span></div>
+          <div class="flow-node"><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Artist booking</span></div>
+        </div>
+        <div class="flow-hub">
+          <div class="flow-core" id="flowHub"><b>Overall money</b><small>run at cost</small></div>
+        </div>
+        <div class="flow-col flow-out">
+          <h3 class="flow-head">Where it goes</h3>
+          <div class="flow-node" data-share="60" style="--c:#d68a4f"><span><b>60%</b> Artist support</span><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="flow-node" data-share="20" style="--c:#cdbcf2"><span><b>20%</b> Community &amp; culture</span><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5M16 11a2.5 2.5 0 1 0 0-5M17.5 15c1.9.4 3 1.9 3.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="flow-node" data-share="15" style="--c:#7fd0c8"><span><b>15%</b> Operations, at cost</span><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="flow-node" data-share="5" style="--c:#f4ede2"><span><b>5%</b> Artist security</span><span class="flow-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </div>
       </div>
       <div class="shares">
         <div class="share"><div class="num" style="color:#d68a4f">60%</div><h3>Artist Support</h3><p>Direct financial support, project fees, and fair wages for recordings and performances.</p></div>
@@ -139,7 +146,7 @@
         <p>Every contribution helps us preserve the living musical heritage of the Sundarbans.</p>
       </div>
       <div class="chips">
-        <a class="btn" href="index.html#join">Donate</a>
+        <a class="btn" href="archive.html#join">Donate</a>
         <a class="btn ghost" href="listen.html">Start listening</a>
       </div>
     </div>
@@ -148,5 +155,33 @@
 
 <footer id="footer"></footer>
 <script src="js/site.js"></script>
+<script>
+/* Money flow lines: a curve from each source into the pool, and from the pool out to each share.
+   Outgoing lines are as thick as their share. Redrawn whenever the layout changes. */
+(function () {
+  var box = document.getElementById('flow'); if (!box) return;
+  var svg = document.getElementById('flowLines'), hub = document.getElementById('flowHub');
+  function draw() {
+    if (!box.isConnected) { ro.disconnect(); return; }
+    var b = box.getBoundingClientRect(), h = hub.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
+    if (getComputedStyle(svg).display === 'none') return;
+    var hx1 = h.left - b.left, hx2 = h.right - b.left, hy = h.top - b.top + h.height / 2, out = '';
+    box.querySelectorAll('.flow-in .flow-node').forEach(function (n, i) {   // starts just after the source's name
+      var r = n.lastElementChild.getBoundingClientRect(), x = r.right - b.left + 10, y = r.top - b.top + r.height / 2, m = x + (hx1 - x) * .55;
+      out += '<path class="flow-path" style="animation-delay:-' + (i * .3) + 's" d="M' + x + ' ' + y + ' C' + m + ' ' + y + ' ' + m + ' ' + hy + ' ' + hx1 + ' ' + hy + '"/>';
+    });
+    box.querySelectorAll('.flow-out .flow-node').forEach(function (n) {
+      var r = n.firstElementChild.getBoundingClientRect(), x = r.left - b.left - 10, y = r.top - b.top + r.height / 2, m = hx2 + (x - hx2) * .45;   // ends just before the share's words
+      var w = 2 + (+n.dataset.share) / 60 * 14;
+      out += '<path class="flow-path out" style="stroke:' + n.style.getPropertyValue('--c') + ';stroke-width:' + w.toFixed(1) + '" d="M' + hx2 + ' ' + hy + ' C' + m + ' ' + hy + ' ' + m + ' ' + y + ' ' + x + ' ' + y + '"/>';
+    });
+    svg.innerHTML = out;
+  }
+  var ro = new ResizeObserver(draw); ro.observe(box);
+  if (document.fonts) document.fonts.ready.then(draw);
+  draw();
+})();
+</script>
 </body>
 </html>

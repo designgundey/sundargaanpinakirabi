@@ -8,27 +8,37 @@
 <meta name="description" content="Sundargaan: songs and stories from the tidal mangroves of the Sundarbans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
-<link rel="stylesheet" href="css/pins.css">
 </head>
 <body>
 
-<header class="hero">
+<header class="page-head home-hero">
   <nav class="nav" id="nav"></nav>
-  <img src="img/hero.png" alt="Sundargaan logo rising from glowing tidal rivers winding through mangrove islands at night">
-  <canvas id="water" aria-hidden="true"></canvas>
-  <!-- Trial: artists pinned to the mangrove islands. A thin line rises to a dot; hovering the dot names the artist. -->
-  <div class="pins" id="pins"></div>
-  <a href="#about" class="scroll">Scroll</a>
+  <div class="wrap home-grid">
+    <div class="home-text">
+      <div class="bn bn-title" lang="bn">সুন্দরগান</div>
+      <h1>Songs of the<br><em>Sundarbans</em>.</h1>
+      <div class="home-actions">
+        <a class="btn" href="artists.html">Meet the artists</a>
+        <a class="btn ghost" href="audition.html">Apply for an audition</a>
+      </div>
+    </div>
+    <!-- Bento grid: video and song on the left, song and video on the right. Videos are set in VIDEOS in the script below. -->
+    <div class="bento" id="tiles" aria-label="Songs and videos from Sundargaan artists"></div>
+  </div>
 </header>
 
 <main>
-  <section class="intro" id="about">
+  <!-- Know the artist: four artists, each on a card. Three are fixed, the fourth changes on every visit. -->
+  <section class="section voices" id="meet">
     <div class="wrap">
-      <h1>Where the rivers <em>sing</em> through the mangroves.</h1>
-      <p>A home for the songs and voices of the Sundarbans.</p>
+      <h2 class="meet-title">Know the artist</h2>
+      <button class="rail-arrow prev" id="meetPrev" aria-label="Previous artist">‹</button>
+      <button class="rail-arrow next" id="meetNext" aria-label="Next artist">›</button>
+      <div class="meet-stage" id="meetGrid"></div>
+      <div class="meet-dots" id="meetDots" role="tablist" aria-label="The four artists"></div>
     </div>
   </section>
 
@@ -46,143 +56,90 @@
     </div>
   </section>
 
-  <section class="voices" id="voices">
+  <!-- One short section from each page in the menu. Each ends with a link to the full page. -->
+
+  <!-- Artists -->
+  <section class="section teaser" id="home-artists">
     <div class="wrap">
-      <div class="eyebrow" style="margin-bottom:24px">Voices of the delta</div>
-      <!-- A row that slides sideways. It starts with these four; the script below adds every other artist. -->
-      <div class="rail">
-      <button class="rail-arrow prev" id="railPrev" aria-label="Previous artists">‹</button>
-      <button class="rail-arrow next" id="railNext" aria-label="More artists">›</button>
-      <div class="glass-grid rail-track" id="rail">
-        <a class="glass" href="artists.html">
-          <div class="thumb">
-            <img loading="lazy" src="img/artists/bishnupada-sarkar.png" alt="Bishnupada Sarkar">
-            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+      <div class="teaser-head">
+        <div><div class="eyebrow">Artists <span class="bn" lang="bn">সুন্দরগানের শিল্পী</span></div><h2>The voices of the delta</h2></div>
+        <a class="btn ghost" href="artists.html">Meet all the artists →</a>
+      </div>
+      <div class="mini-people" id="homeArtists"></div>
+    </div>
+  </section>
+
+
+  <!-- U & Impact -->
+  <section class="section teaser" id="home-impact">
+    <div class="wrap">
+      <div class="teaser-head">
+        <div><div class="eyebrow">U &amp; Impact <span class="bn" lang="bn">আমার গান : আপনার গান</span></div><h2>Every rupee, shown</h2></div>
+        <a class="btn ghost" href="impact.html">See the impact →</a>
+      </div>
+      <div class="bar" role="img" aria-label="60% artist support, 20% community and culture, 15% operations at cost, 5% artist security">
+        <i style="flex:60;background:#d68a4f"></i><i style="flex:20;background:#cdbcf2"></i><i style="flex:15;background:#7fd0c8"></i><i style="flex:5;background:#f4ede2"></i>
+      </div>
+      <div class="teaser-shares">
+        <div><b style="color:#d68a4f">60%</b><span>Artist support</span></div>
+        <div><b style="color:#cdbcf2">20%</b><span>Community &amp; culture</span></div>
+        <div><b style="color:#7fd0c8">15%</b><span>Operations, at cost</span></div>
+        <div><b>5%</b><span>Emergency fund</span></div>
+      </div>
+      <ul class="teaser-list">
+        <li>Learning spaces in the panchayats</li><li>Artist retreat: life behind the dotara</li><li>Music festival in every panchayat</li><li>Emergency fund for artists</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Artist Directory (blocks, panchayats and the archive records) -->
+  <section class="section teaser" id="home-directory">
+    <div class="wrap">
+      <div class="teaser-head">
+        <div><div class="eyebrow">Artist Directory <span class="bn" lang="bn">আখড়া</span></div><h2>19 blocks, 181 panchayats, 509 records</h2></div>
+        <a class="btn ghost" href="archive.html">Open the directory →</a>
+      </div>
+      <form class="teaser-search" action="archive.html#records" role="search">
+        <input name="q" type="search" placeholder="Search a name, art form or village" aria-label="Search the artist directory">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="chips" id="homeBlocks"></div>
+    </div>
+  </section>
+
+  <!-- About, as a bento grid: one large card, number cards, wide cards and a link card -->
+  <section class="section teaser" id="home-about">
+    <div class="wrap">
+      <div class="eyebrow">About <span class="bn" lang="bn">সুন্দরগান</span></div>
+      <div class="ab-bento">
+        <article class="ab-card ab-lg">
+          <div class="ab-copy">
+            <p class="ab-k">Made together</p>
+            <div>
+              <h3 class="ab-t">The people behind the mission</h3>
+              <p class="ab-d">Sundargaan is made by singers, villages and a small team who believe culture is a living inheritance, not a relic. Field workers, recordists, designers and developers, all working at cost.</p>
+            </div>
           </div>
-          <span class="tag">Bhatiyali</span>
-          <h3>Bishnupada Sarkar</h3>
-          <span class="bn">বিষ্ণুপদ সরকার</span>
-          <span class="place">Kalitala</span>
-        </a>
-        <a class="glass" href="artists.html">
-          <div class="thumb">
-            <img loading="lazy" src="img/artists/nur-hussain-gazi.png" alt="Nur Hussain Gazi">
-            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
+          <div class="ab-team">
+            <img src="img/team/pinaki.webp" alt="Pinaki Roy" loading="lazy">
+            <img src="img/team/rabi.webp" alt="Rabiul Islam" loading="lazy">
+            <img src="img/team/soumic.webp" alt="Soumic" loading="lazy">
+            <img src="img/team/rahul.webp" alt="Rahul" loading="lazy">
+            <img src="img/team/dipanjan.webp" alt="Dipanjan" loading="lazy">
           </div>
-          <span class="tag">Lokgeet</span>
-          <h3>Nur Hussain Gazi</h3>
-          <span class="bn">নুর হোসেন গাজি</span>
-          <span class="place">Parghumti</span>
-        </a>
-        <a class="glass" href="artists.html">
-          <div class="thumb">
-            <img loading="lazy" src="img/artists/prabir-mondal.png" alt="Prabir Mondal">
-            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
-          </div>
-          <span class="tag">Palagaan</span>
-          <h3>Prabir Mondal</h3>
-          <span class="bn">প্রবীর মণ্ডল</span>
-          <span class="place">Kalitala</span>
-        </a>
-        <a class="glass" href="artists.html">
-          <div class="thumb">
-            <img loading="lazy" src="img/artists/aparna-sarkar-baidya.png" alt="Aparna Sarkar Baidya">
-            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
-          </div>
-          <span class="tag">Baul</span>
-          <h3>Aparna Sarkar Baidya</h3>
-          <span class="bn">অপর্ণা সরকার বৈদ্য</span>
-          <span class="place">South Pathgada</span>
+        </article>
+        <article class="ab-card ab-num"><div class="ab-label"><span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab-k">Singers</p></div><span class="ab-n">38</span></article>
+        <article class="ab-card ab-num"><div class="ab-label"><span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab-k">Songs recorded</p></div><span class="ab-n">114</span></article>
+        <article class="ab-card ab-wide"><div class="ab-label"><span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab-k">Managed by</p></div><div><h3 class="ab-t">Eco Logical Foundation (ELF)</h3><p class="ab-d">The grassroots organisation behind the field documentation in the Sundarbans.</p></div></article>
+        <article class="ab-card ab-wide"><div class="ab-label"><span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab-k">Technology &amp; digital infrastructure</p></div><div><h3 class="ab-t">Studio 1947</h3><p class="ab-d">Design, recording, the website and the systems that keep the songs online.</p></div></article>
+        <article class="ab-card ab-wide"><div class="ab-label"><span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab-k">Partnered and supported by</p></div><div><h3 class="ab-t">Embee and others</h3><p class="ab-d">Partners who fund and stand with the artists. <a href="impact.html#csr">Partner through CSR →</a></p></div></article>
+        <article class="ab-card ab-num"><div class="ab-label"><span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab-k">Blocks</p></div><span class="ab-n">19</span></article>
+        <article class="ab-card ab-num"><div class="ab-label"><span class="ab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ab-k">Panchayats</p></div><span class="ab-n">181</span></article>
+        <a class="ab-card ab-cta" href="about.html">
+          <span class="ab-cta-copy"><span class="ab-k">About Sundargaan</span><span class="ab-cta-t">The full story, and the team.</span><span class="ab-d">Know everyone behind it.</span></span>
+          <span class="ab-cta-go">Who we are <span aria-hidden="true">→</span></span>
         </a>
       </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Know the artist: four artists, each on a card. Three are fixed, the fourth changes on every visit. -->
-  <section class="section voices" id="meet">
-    <div class="wrap">
-      <h2 class="meet-title">Know the artist</h2>
-      <button class="rail-arrow prev" id="meetPrev" aria-label="Previous artist">‹</button>
-      <button class="rail-arrow next" id="meetNext" aria-label="Next artist">›</button>
-      <div class="meet-stage" id="meetGrid"></div>
-      <div class="meet-dots" id="meetDots" role="tablist" aria-label="The four artists"></div>
-    </div>
-  </section>
-
-  <!-- Join: where to follow and listen (the list lives in js/site.js, SOCIAL) -->
-  <section class="section join-strip" id="follow">
-    <div class="wrap">
-      <div class="eyebrow">Join us</div>
-      <h2>Follow and listen everywhere</h2>
-      <div class="join-social-row" id="socialRow"></div>
-    </div>
-  </section>
-
-  <!-- Members and donations. The services they use are set at the top of js/members.js. -->
-  <section class="section join" id="join">
-    <div class="wrap join-grid">
-      <form class="join-card" id="loginForm" novalidate>
-        <div class="eyebrow">Members</div>
-        <h2 id="loginTitle">Member login</h2>
-        <p class="join-lede">Members follow the artists they support, and hear new recordings first. Are you a singer? <a href="audition.html">Apply for an audition →</a></p>
-
-        <!-- signed in -->
-        <div class="join-on" id="memberOn" hidden>
-          <p>Signed in as <b id="memberName"></b></p>
-          <div class="join-row"><button class="btn ghost" type="button" id="logout">Log out</button></div>
-        </div>
-
-        <!-- email and password -->
-        <div class="join-step" id="stepEmail">
-          <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
-          <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" minlength="8" required></label>
-          <div class="join-row">
-            <button class="btn" type="submit" id="emailBtn">Log in</button>
-            <a class="join-link" href="#join" id="joinNew">Become a member →</a>
-          </div>
-        </div>
-
-        <!-- WhatsApp: phone number, then the code sent to it -->
-        <div class="join-step" id="stepPhone" hidden>
-          <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210"></label>
-          <label id="codeRow" hidden>Code from WhatsApp<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits"></label>
-          <div class="join-row">
-            <button class="btn" type="button" id="phoneBtn">Send code</button>
-            <a class="join-link" href="#join" id="backEmail">← Use email instead</a>
-          </div>
-        </div>
-        <div class="join-alt" id="joinAlt"><div class="join-or"><span>or continue with</span></div>
-        <div class="join-social">
-          <button class="btn ghost" type="button" data-via="Google">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.2-4.800 3.200-8.100z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.700l-3.600-2.800c-1 .7-2.300 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.100v2.900A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.800 14.100a6.600 6.600 0 0 1 0-4.200V7H2.100a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.200A11 11 0 0 0 2.100 7l3.700 2.900C6.700 7.300 9.100 5.400 12 5.400z"/></svg>
-            Google
-          </button>
-          <button class="btn ghost" type="button" data-via="WhatsApp">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/><path fill="#fff" d="M16.700 14.200c-.300-.100-1.500-.800-1.800-.900-.200-.100-.400-.100-.600.100l-.800 1c-.100.200-.300.200-.600.100a7 7 0 0 1-3.400-3c-.300-.400.300-.400.700-1.400.100-.200 0-.300 0-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.900.900-1.100 2.200-.300 3.600a11 11 0 0 0 4.800 4.300c1.700.700 2.400.700 3.200.600.600-.100 1.500-.700 1.700-1.300.200-.500.200-1 .100-1.100z"/></svg>
-            WhatsApp
-          </button>
-        </div>
-        </div>
-        <p class="join-msg" id="loginMsg" role="status"></p>
-      </form>
-
-      <form class="join-card" id="donateForm" novalidate>
-        <div class="eyebrow">Support</div>
-        <h2>Donate</h2>
-        <p class="join-lede">Your gift goes to the artists of the Sundarbans. <a href="impact.html">See where the money goes →</a></p>
-        <div class="chips join-amounts" id="amounts" aria-label="Amount in rupees">
-          <button type="button" class="chip" aria-pressed="false" data-amount="500">₹500</button>
-          <button type="button" class="chip" aria-pressed="true" data-amount="1000">₹1,000</button>
-          <button type="button" class="chip" aria-pressed="false" data-amount="2500">₹2,500</button>
-          <button type="button" class="chip" aria-pressed="false" data-amount="5000">₹5,000</button>
-        </div>
-        <label>Or another amount (₹)<input type="number" name="amount" id="amount" min="50" step="50" inputmode="numeric" placeholder="1000"></label>
-        <div class="join-row">
-          <button class="btn" type="submit" id="donateBtn">Donate ₹1,000</button>
-        </div>
-        <p class="join-msg" id="donateMsg" role="status"></p>
-      </form>
     </div>
   </section>
 </main>
@@ -190,43 +147,56 @@
 <footer id="footer"></footer>
 
 <script src="js/site.js"></script>
-<script src="js/hero.js"></script>
-<script src="js/members.js"></script>
 <script>
-SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/hero.js)
-
-/* Voices of the delta: every artist in one sideways row, with arrows at the left and right */
+/* Home hero bento grid: video top left, song bottom left, song top right, video bottom right.
+   Add a video by filling in its YouTube id; until then the tile shows "Video coming soon". */
 (function () {
-  var rail = document.getElementById('rail'), prev = document.getElementById('railPrev'), next = document.getElementById('railNext');
-  function edges() {                                        // dim an arrow when there is nothing more that way
-    prev.disabled = rail.scrollLeft < 8;
-    next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+  var VIDEOS = [
+    { id: '', title: '', artist: '' },
+    { id: '', title: '', artist: '' }
+  ];
+  var box = document.getElementById('tiles');
+  var e = SG.esc;
+  function video(v, photo, where) {
+    var live = !!v.id;
+    return '<article class="bento-tile is-video ' + where + (live ? '' : ' unready') + '"' + (live ? ' data-video="' + e(v.id) + '"' : '') + '>' +
+      '<img loading="lazy" src="' + e(live ? 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg' : photo) + '" alt="">' +
+      '<span class="bento-kind">Video</span>' +
+      '<button class="bento-play" type="button" aria-label="' + (live ? 'Play the video ' + e(v.title) : 'Video coming soon') + '"' + (live ? '' : ' disabled') + '>' +
+        '<svg viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></button>' +
+      '<div class="bento-text"><b>' + e(live ? v.title : 'Video coming soon') + '</b><span>' + e(live ? v.artist : 'Artists of the Sundarbans') + '</span></div>' +
+    '</article>';
   }
-  function slide(dir) { rail.scrollBy({ left: dir * rail.clientWidth, behavior: 'smooth' }); }
-  prev.addEventListener('click', function () { slide(-1); });
-  next.addEventListener('click', function () { slide(1); });
-  rail.addEventListener('scroll', edges, { passive: true });
-
-  Promise.all([SG.people(), SG.load()]).then(function (r) {
-    var sings = {}, shown = {};
-    r[1].forEach(function (s) { sings[s.artist] = true; });
-    rail.querySelectorAll('h3').forEach(function (h) { shown[h.textContent.trim()] = true; });   // the four already there
-    rail.insertAdjacentHTML('beforeend', r[0].filter(function (a) { return !shown[a.name]; }).map(function (a) {
-      return '<a class="glass" data-artist="' + SG.esc(a.name) + '" href="artists.html?artist=' + encodeURIComponent(a.name) + '">' +
-        '<div class="thumb"><img loading="lazy" src="' + SG.esc(SG.photo(a.image, 600, 750)) + '" alt="' + SG.esc(a.name) + '">' +
-        (sings[a.name] ? '<span class="play">' + SG.icons.play + '</span>' : '') + '</div>' +
-        '<span class="tag">' + SG.esc(SG.label(a.genre)) + '</span>' +
-        '<h3>' + SG.esc(a.name) + '</h3>' +
-        '<span class="bn" lang="bn">' + SG.esc(a.nameBn) + '</span>' +
-        '<span class="place">' + SG.esc(a.village) + '</span>' +
-        '</a>';
-    }).join(''));
-    rail.querySelectorAll('a.glass').forEach(function (c) {  // each card opens its own artist's profile
-      var h = c.querySelector('h3'); if (h) c.href = 'artists.html?artist=' + encodeURIComponent(h.textContent.trim());
+  function song(s, i, where) {
+    return '<article class="bento-tile is-song ' + where + '" data-song="' + i + '">' +
+      '<img loading="lazy" src="' + e(SG.photo(s.image, 480, 480)) + '" alt="' + e(s.artist) + '">' +
+      '<span class="bento-kind">Song</span>' +
+      '<button class="play bento-play" aria-label="Play ' + e(s.title) + '">' + SG.icons.play + '</button>' +
+      '<div class="bento-text"><b>' + e(s.title) + '</b><span>' + e(s.artist) + '</span></div>' +
+    '</article>';
+  }
+  SG.load().then(function (songs) {
+    // The same tiles on every visit: the first song by each of these artists (two songs, then two video photos)
+    var FEATURED = ['Bishnupada Sarkar', 'Sabita Baidya', 'Atiyar Gazi', 'Aparna Sarkar Baidya'];
+    var seen = {}, picks = [];
+    FEATURED.concat(songs.map(function (s) { return s.artist; })).forEach(function (name) {
+      if (seen[name]) return;
+      for (var i = 0; i < songs.length; i++) if (songs[i].artist === name && songs[i].image) { seen[name] = 1; picks.push(i); return; }
     });
-    SG.paint(); edges();
+    var photo = function (n) { return picks[n] != null ? SG.photo(songs[picks[n]].image, 900, 600) : 'img/hero.png'; };
+    box.innerHTML =
+      video(VIDEOS[0], photo(2), 'b-tl') +                               // top left: video
+      song(songs[picks[0]], picks[0], 'b-bl') +                          // bottom left: song
+      song(songs[picks[1]], picks[1], 'b-tr') +                          // top right: song
+      video(VIDEOS[1], photo(3), 'b-br');                                // bottom right: video
+    SG.paint();
   });
-  edges();
+  box.addEventListener('click', function (ev) {                        // a video plays inside its own tile
+    var t = ev.target.closest('.is-video[data-video]'); if (!t || t.classList.contains('on')) return;
+    t.classList.add('on');
+    t.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.dataset.video) +
+      '?autoplay=1&rel=0" title="Sundargaan video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
 })();
 
 /* Know the artist: four big cards shown one at a time. Sabita, Bishnupada and Atiyar always; one more picked at random. */
@@ -295,8 +265,23 @@ SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/her
   });
 })();
 
-document.getElementById('socialRow').innerHTML = SG.social('chip');
-SGMembers();   // member login (email, Google, WhatsApp) and donations: js/members.js
+/* Home sections: six artists, and the 19 block names */
+(function () {
+  SG.people().then(function (list) {
+    var box = document.getElementById('homeArtists'); if (!box) return;
+    box.innerHTML = list.filter(function (a) { return a.image; }).slice(0, 6).map(function (a) {
+      return '<a class="mini-person" href="artists.html?artist=' + encodeURIComponent(a.name) + '">' +
+        '<img loading="lazy" src="' + SG.esc(SG.photo(a.image, 300, 300)) + '" alt="">' +
+        '<b>' + SG.esc(a.name) + '</b><span>' + SG.esc(SG.label(a.genre)) + ' · ' + SG.esc(a.village) + '</span></a>';
+    }).join('');
+  });
+  fetch('data/blocks.json').then(function (r) { return r.json(); }).then(function (b) {
+    var box = document.getElementById('homeBlocks'); if (!box) return;
+    box.innerHTML = b.map(function (x) {
+      return '<a class="chip" href="archive.html#' + x.block.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '">' + SG.esc(x.block) + '</a>';
+    }).join('');
+  });
+})();
 </script>
 </body>
 </html>

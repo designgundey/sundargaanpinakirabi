@@ -11,30 +11,29 @@
     arrow: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     eq: '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>'
   };
-  /* Where to follow and listen. Paste each page's address; an empty one shows as "soon" and is not a link. */
+  /* Where to follow and listen. Paste each page's address; an empty one shows just the name, not a link. */
   var SOCIAL = [
-    ['Instagram', 'https://www.instagram.com/sundargaan2025/'],
-    ['YouTube', ''],
-    ['Facebook', ''],
-    ['Spotify', ''],
-    ['Apple Music', ''],
-    ['YouTube Music', ''],
-    ['JioSaavn', ''],
-    ['Amazon Music', '']
+    ['Instagram', 'https://www.instagram.com/sundargaan2025/', 'social'],
+    ['YouTube', '', 'social'],
+    ['Facebook', '', 'social'],
+    ['Spotify', '', 'music'],
+    ['Apple Music', '', 'music'],
+    ['YouTube Music', '', 'music'],
+    ['JioSaavn', '', 'music'],
+    ['Amazon Music', '', 'music']
   ];
-  function socialLinks(cls) {
-    return SOCIAL.map(function (x) {
+  function socialLinks(cls, kind) {      // kind: 'social' or 'music' for one group only, nothing for all
+    return SOCIAL.filter(function (x) { return !kind || x[2] === kind; }).map(function (x) {
       return x[1] ? '<a class="' + cls + '" href="' + x[1] + '" target="_blank" rel="noopener">' + x[0] + '</a>'
-                  : '<span class="' + cls + ' soon" title="Coming soon">' + x[0] + ' <small>soon</small></span>';
+                  : '<span class="' + cls + ' unlinked" tabindex="0" data-tip="Coming soon">' + x[0] + '</span>';
     }).join('');
   }
 
   var MENU = [
     ['about.html', 'About', 'সুন্দরগান'],
     ['artists.html', 'Artists', 'সুন্দরগানের শিল্পী'],
-    ['archive.html', 'Archive', 'আখড়া'],
-    ['impact.html', 'U &amp; Impact', 'আমার গান : আপনার গান : সুন্দরগান'],
-    ['directory.html', 'Directory', 'ব্লক ও পঞ্চায়েত']
+    ['archive.html', 'Directory', 'আখড়া'],
+    ['impact.html', 'U &amp; Impact', 'আমার গান : আপনার গান : সুন্দরগান']
   ];
   var here = location.pathname.split('/').pop() || 'index.html';
   // "away" = any page other than home; with "scrolled" it decides when the Home button shows
@@ -90,12 +89,14 @@
       '</div>' +
       '<div class="right">' +
         '<button class="now-min" id="nowMin">Minimise' + ICON.back + '</button>' +
+        '<button class="login" type="button" id="donateTop" aria-haspopup="dialog">Donate</button>' +   // opens the donate popup; Log in is inside the menu
         '<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>' +
       '</div>' +
       '<ul id="menu">' + MENU.map(function (m) {
         return '<li><a href="' + m[0] + '"' + (m[0] === here ? ' aria-current="page"' : '') + '>' +
           m[1] + ' <span class="bn" lang="bn">' + m[2] + '</span></a></li>';
       }).join('') +
+        '<li class="menu-login"><a href="archive.html#join">Log in <span class="bn" lang="bn">লগ ইন</span></a></li>' +   // member login (Archive page)
       '</ul>' +
       '<div class="search-panel" id="search">' +
         '<input id="sgQ" type="search" placeholder="Search Sundargaan" aria-label="Search the whole site" autocomplete="off">' +
@@ -109,6 +110,37 @@
       word.classList.add('off');
       setTimeout(function () { wi = (wi + 1) % WORDS.length; word.textContent = WORDS[wi]; word.classList.remove('off'); }, 380);
     }, 2400);
+
+    // Donate popup from the top bar. The payment part comes from js/members.js (SGDonate), loaded on first use.
+    $('donateTop').addEventListener('click', function () {
+      var dlg = $('donatePop');
+      if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.className = 'donate-pop'; dlg.id = 'donatePop'; dlg.setAttribute('aria-labelledby', 'donatePopTitle');
+        dlg.innerHTML =
+          '<form class="join-card" novalidate>' +
+            '<button class="pop-close" type="button" aria-label="Close">×</button>' +
+            '<div class="eyebrow">Support</div>' +
+            '<h2 id="donatePopTitle">Donate</h2>' +
+            '<p class="join-lede">Your gift goes to the artists of the Sundarbans. <a href="impact.html">See where the money goes →</a></p>' +
+            '<div class="chips join-amounts" aria-label="Amount in rupees">' +
+              [500, 1000, 2500, 5000].map(function (n) {
+                return '<button type="button" class="chip" aria-pressed="' + (n === 1000) + '" data-amount="' + n + '">₹' + n.toLocaleString('en-IN') + '</button>';
+              }).join('') +
+            '</div>' +
+            '<label>Or another amount (₹)<input type="number" name="amount" min="50" step="50" inputmode="numeric" placeholder="1000"></label>' +
+            '<div class="join-row"><button class="btn" type="submit">Donate ₹1,000</button></div>' +
+            '<p class="join-msg" role="status"></p>' +
+          '</form>';
+        document.body.appendChild(dlg);
+        dlg.querySelector('.pop-close').addEventListener('click', function () { dlg.close(); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // click outside the card closes it
+        var wire = function () { SGDonate(dlg.querySelector('form')); };
+        if (window.SGDonate) wire();
+        else { var sc = document.createElement('script'); sc.src = 'js/members.js'; sc.onload = wire; document.head.appendChild(sc); }
+      }
+      dlg.showModal();
+    });
 
     var b = $('burger'), m = $('menu'), sb = $('searchBtn'), sp = $('search'), sq = $('sgQ');
     var show = function (what) {           // what: 'menu', 'search' or null
@@ -125,13 +157,12 @@
 
     // Search covers the whole site: pages, singers, songs and the archive
     var PAGES = [
-      ['index.html', 'Home', 'Sundargaan songs of the Sundarbans mangroves rivers tide'],
+      ['index.html', 'Home', 'Sundargaan songs of the Sundarbans mangroves rivers tide philosophy art livelihood community at cost'],
       ['about.html', 'About', 'who we are living archive cultural platform team people partners Pinaki Roy Eco Logical Foundation ELF Rabiul Islam Studio 1947 Iman Chakraborty Palash Mondal Sundarbaan Unayan Bhavan Abir Chakroborty mission Embee partners supporters hosted managed team সুন্দরগান'],
       ['artists.html', 'Artists', 'singers musicians folk artists bhatiyali baul lokgeet palagaan voices সুন্দরগানের শিল্পী'],
-      ['archive.html', 'Archive', 'art forms artefacts instruments dhol khanjani dotara villages records documentation আখড়া'],
+      ['archive.html', 'Artist Directory', 'directory blocks panchayats gram panchayat GP districts North South 24 Parganas map art forms artefacts instruments dhol khanjani dotara villages records documentation voices know the artist follow join us member login sign in donate donation আখড়া'],
       ['impact.html', 'U & Impact', 'money funds donate support contribution transparency CSR corporate social responsibility emergency fund learning space panchayat festival artist retreat dotara voting awards pin code donor circle membership rates at cost overheads 60% artist support community culture Chorcha Kendra music festival Gurukul Academy insurance health streaming YouTube booking আমার গান আপনার গান'],
       ['listen.html', 'Listen', 'songs music play player all songs গান শুনুন'],
-      ['directory.html', 'Directory', 'blocks panchayats gram panchayat GP districts North South 24 Parganas villages places map'],
       ['audition.html', 'Audition', 'apply audition join new artist singer sign up register Google judges selection গান শোনান']
     ];
     var archiveP = null;
@@ -195,8 +226,8 @@
         var places = [];
         r[3].forEach(function (b) {
           var id = b.block.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          if (has(b.block, term)) places.push(link('directory.html#' + id, b.block + ' block', b.district + ' · ' + b.panchayats.length + ' panchayats'));
-          b.panchayats.forEach(function (p) { if (has(p, term)) places.push(link('directory.html#' + id, p, 'Panchayat · ' + b.block + ' block · ' + b.district)); });
+          if (has(b.block, term)) places.push(link('archive.html#' + id, b.block + ' block', b.district + ' · ' + b.panchayats.length + ' panchayats'));
+          b.panchayats.forEach(function (p) { if (has(p, term)) places.push(link('archive.html#' + id, p, 'Panchayat · ' + b.block + ' block · ' + b.district)); });
         });
         group('Directory', places);
         out.innerHTML = html;
@@ -214,48 +245,62 @@
   /* ---------- Footer ---------- */
   var footer = $('footer');
   if (footer) {
-    footer.innerHTML = '<div class="wrap">' +
+    // River video behind the footer at 20% opacity. It only loads when the footer comes near the screen.
+    footer.innerHTML = '<video class="foot-video" muted loop playsinline preload="none" poster="media/footer-river.jpg" aria-hidden="true" tabindex="-1"></video>' +
+      '<div class="wrap">' +
       '<div class="foot-top">' +
         '<div class="foot-brand">' +
           '<a class="foot-logo" href="index.html"><img src="img/sundargaan-logo.svg" alt="Sundargaan সুন্দরগান" width="395" height="302"></a>' +
           '<p>Preserving and celebrating the living musical heritage of the Sundarbans. A digital sanctuary where memories of soil and tide rise through song.</p>' +
-          '<p class="bn" lang="bn">সুন্দরবনের সংগীত ঐতিহ্য সংরক্ষণ ও উদযাপনে নিবেদিত। এক ডিজিটাল অভয়ারণ্য, যেখানে মাটি আর জোয়ারের স্মৃতি জেগে ওঠে গানের সুরে।</p>' +
         '</div>' +
-        '<nav class="foot-col" aria-label="Pages"><h4>Explore</h4>' + MENU.map(function (m) {
-          return '<a href="' + m[0] + '">' + m[1] + ' <span class="bn" lang="bn">' + m[2].split(' : ').pop() + '</span></a>';
+        '<nav class="foot-col" aria-label="Pages"><h4>Pages</h4>' + MENU.map(function (m) {
+          return '<a href="' + m[0] + '">' + m[1] + '</a>';
         }).join('') + '</nav>' +
-        '<div class="foot-col"><h4>Listen</h4>' +
+        '<div class="foot-col"><h4>Explore</h4>' +
           '<a href="listen.html?view=songs">All songs</a>' +
           '<a href="artists.html">Singers</a>' +
           '<a href="artists.html">Know the artists</a>' +
-        '</div>' +
-        '<div class="foot-col"><h4>Archive</h4>' +
           '<a href="archive.html?cat=Art%20forms">Art forms</a>' +
           '<a href="archive.html?cat=Artists">Artists</a>' +
           '<a href="archive.html?cat=Artefacts">Artefacts</a>' +
         '</div>' +
-        '<div class="foot-col"><h4>Join us</h4>' + socialLinks('') + '</div>' +
+        '<div class="foot-col foot-join"><h4>Join us</h4>' +
+          '<div class="foot-join-cols"><div>' + socialLinks('', 'social') + '</div>' +
+          '<div>' + socialLinks('', 'music') + '</div></div>' +
+        '</div>' +
       '</div>' +
       '<dl class="foot-stats">' +
-        '<div><dt>38</dt><dd>singers</dd></div>' +
-        '<div><dt>114</dt><dd>songs</dd></div>' +
-        '<div><dt>509</dt><dd>archive entries</dd></div>' +
-        '<div><dt>10</dt><dd>villages documented</dd></div>' +
-        '<div><dt>60%</dt><dd>of funds go to artists</dd></div>' +
+        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>38</dt><dd>singers</dd></div>' +
+        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>114</dt><dd>songs</dd></div>' +
+        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 7h18v13H3zM2 4h20v3H2zM10 11h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>509</dt><dd>archive entries</dd></div>' +
+        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>10</dt><dd>villages documented</dd></div>' +
+        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>60%</dt><dd>of funds go to artists</dd></div>' +
       '</dl>' +
-      '<div class="foot-credits">' +
-        '<span>Hosted by <a href="about.html#team">Eco Logical Foundation (ELF)</a></span>' +
-        '<span>Managed by <a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a></span>' +
+      '<div class="foot-credits">' +                                // the three credits, just above the bottom line
+        '<span>Managed by <a href="about.html#team">Eco Logical Foundation (ELF)</a></span>' +
+        '<span>Technology &amp; digital infrastructure by <a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a></span>' +
         '<span>Partnered and supported by <a href="about.html#partners">Embee and others</a></span>' +
       '</div>' +
-      '<a class="foot-word bn" lang="bn" href="index.html" aria-label="Sundargaan home">সুন্দরগান</a>' +
-      '<div class="foot-base">' +
-        '<span>© 2026 Sundargaan. All rights reserved.</span>' +
-        '<span>Songs and stories from Hingalganj block, North 24 Parganas, West Bengal</span>' +
-        '<span>Designed by <a href="https://1947.io" target="_blank" rel="noopener">Studio 1947</a></span>' +
+      '<div class="foot-base">' +                                   // bottom line: copyright and back to top
+        '<span>© 2026 Sundargaan</span>' +
         '<a href="#" id="toTop">Back to top ↑</a>' +
       '</div>' +
       '</div>';
+  }
+
+  if (footer) {
+    var fv = footer.querySelector('.foot-video');
+    if (fv && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            if (!fv.src) fv.src = 'media/footer-river.mp4';
+            fv.play().catch(function () {});
+          } else fv.pause();
+        });
+      }, { rootMargin: '300px 0px' });
+      seen.observe(footer);
+    }
   }
 
   if (footer) {
@@ -275,7 +320,7 @@
         if (e.pointerType === 'touch' || Date.now() - last < 55) return;
         last = Date.now();
         var box = footer.getBoundingClientRect(), n = document.createElement('span');
-        n.className = 'note'; n.setAttribute('aria-hidden', 'true');
+        n.className = 'spark-note'; n.setAttribute('aria-hidden', 'true');
         n.textContent = NOTES[Math.floor(Math.random() * NOTES.length)];
         n.style.left = (e.clientX - box.left + (Math.random() * 24 - 12)) + 'px';
         n.style.top = (e.clientY - box.top + (Math.random() * 24 - 12)) + 'px';
@@ -568,7 +613,9 @@
   panel.innerHTML =
     '' +
     '<div class="now-in">' +
-      '<div class="now-art"><img id="nowImg" alt=""></div>' +
+      '<div class="now-art"><img id="nowImg" alt="">' +
+        '<p class="now-about" id="nowAbout"></p>' +            // the artist's description, under their photo
+      '</div>' +
       '<div class="now-main">' +
         '<span class="tag" id="nowTag"></span>' +
         '<h2 id="nowTitle"></h2>' +
@@ -581,7 +628,6 @@
           '<button id="nowToggle" aria-label="Play">' + ICON.play + '</button>' +
           '<button class="next" id="nowNext" aria-label="Next song">' + ICON.next + '</button>' +
         '</div>' +
-        '<p class="now-about" id="nowAbout"></p>' +
       '</div>' +
       '<div class="now-queue"><div class="eyebrow">Ongoing playlist</div><ul class="songs mini" id="nowList"></ul></div>' +
     '</div>';
