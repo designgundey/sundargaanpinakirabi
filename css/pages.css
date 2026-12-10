@@ -2158,3 +2158,10 @@ html[data-theme="kalo"] .page-head .bn-title, html[data-theme="kalo"] .dir-intro
 .people .person-lead .li-btn { grid-column: 2; grid-row: 6; justify-self: start; margin: 14px 14px 0; }
 @media (max-width: 1100px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .people { grid-template-columns: 1fr; } }
+
+/* ---------- The music player is no longer in the top bar ----------
+   Songs still play from their own play buttons (and the full player on the Listen page); the bar itself is hidden. */
+.player.top, body.scrolled .player.top { display: none !important; }
+/* with no player row under the bar, tablets and phones need only room for the one bar */
+@media (max-width: 1100px) { .page-head { padding-top: calc(22px + var(--bar) + 48px); } }
+@media (max-width: 600px) { .page-head { padding-top: calc(22px + var(--mbar, 44px) + 40px); } }
