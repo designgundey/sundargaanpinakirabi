@@ -12,7 +12,7 @@
 (function () {
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var CONFIG = {
-    apiUrl: local ? 'http://localhost:8787' : 'https://api.sundargaan.in',
+    apiUrl: local ? 'http://localhost:8787' : 'https://sundargaan-api.duckdns.org',
     upiId: '',                                      // e.g. sundargaan@okaxis
     upiName: 'Sundargaan',
     donateLink: ''                                  // e.g. https://rzp.io/l/sundargaan
