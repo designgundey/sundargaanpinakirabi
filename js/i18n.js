@@ -20,8 +20,8 @@
     'Search a block or a panchayat': 'ব্লক বা পঞ্চায়েত খুঁজুন', 'Take me to a block': 'একটি ব্লকে নিয়ে চলুন',
     // about
     'Who we are': 'আমরা কারা', 'A living archive of the delta': 'বদ্বীপের এক জীবন্ত সংগ্রহশালা', 'The people behind the mission': 'এই কাজের মানুষেরা',
-    'Made together': 'একসঙ্গে গড়া', 'How Sundargaan runs': 'সুন্দরগান কীভাবে চলে', 'Want to be part of this?': 'এই কাজে যুক্ত হতে চান?',
-    '‘Sundargaan’ (beautiful songs) - Mangroves in the Sundarbans, despite incessant tides, hold the soil together, creating a unique landscape. Songs rooted to life in the Sundarbans hold people together.': '‘সুন্দরগান’ (সুন্দর গান) - সুন্দরবনের ম্যানগ্রোভ অবিরাম জোয়ারের মধ্যেও মাটিকে ধরে রাখে, গড়ে তোলে এক অনন্য ভূদৃশ্য। সুন্দরবনের জীবনে শিকড় গাঁথা গান মানুষকে একসঙ্গে ধরে রাখে।',
+    'Made together': 'একসঙ্গে গড়া', 'Co-Creators': 'সহ-নির্মাতা', 'How Sundargaan runs': 'সুন্দরগান কীভাবে চলে', 'Want to be part of this?': 'এই কাজে যুক্ত হতে চান?',
+    'Mangroves in the Sundarbans, despite incessant tides, hold the soil together, creating a unique landscape. Songs rooted to life in the Sundarbans hold people together.': 'সুন্দরবনের ম্যানগ্রোভ অবিরাম জোয়ারের মধ্যেও মাটিকে ধরে রাখে, গড়ে তোলে এক অনন্য ভূদৃশ্য। সুন্দরবনের জীবনে শিকড় গাঁথা গান মানুষকে একসঙ্গে ধরে রাখে।',
     'Read full profile': 'পুরো পরিচয় পড়ুন',
     // artists
     'Voices rise from soil and everyday life, carrying memories across generations. Meet the people behind the songs.': 'মাটি আর রোজকার জীবন থেকে উঠে আসে কণ্ঠ, প্রজন্ম পেরিয়ে বয়ে আনে স্মৃতি। গানের পেছনের মানুষদের জানুন।',
