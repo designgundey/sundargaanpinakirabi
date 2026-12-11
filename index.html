@@ -43,30 +43,7 @@
       <div class="featured-grid" id="featuredGrid"></div>
     </div>
   </section>
-  <!-- Know the artist: four artists, each on a card. Three are fixed, the fourth changes on every visit. -->
-  <section class="section voices" id="meet">
-    <div class="wrap">
-      <h2 class="meet-title">Know the artist</h2>
-      <button class="rail-arrow prev" id="meetPrev" aria-label="Previous artist">‹</button>
-      <button class="rail-arrow next" id="meetNext" aria-label="Next artist">›</button>
-      <div class="meet-stage" id="meetGrid"></div>
-      <div class="meet-dots" id="meetDots" role="tablist" aria-label="The four artists"></div>
-    </div>
-  </section>
 
-  <!-- Philosophy and art: kept short on purpose -->
-  <section class="section ethos" id="ethos">
-    <div class="wrap">
-      <div class="eyebrow">Our philosophy</div>
-      <h2 class="ethos-title">The song belongs to the people who sing it.</h2>
-      <div class="ethos-grid">
-        <div><span class="ethos-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Art</b><p>Bhatiyali, Baul, Lokgeet, Palagaan: the songs of the tide, the boat and the field, sung as they have always been sung.</p></div>
-        <div><span class="ethos-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 6h10M7 10h10M13 10c0 3-2.5 4.5-6 4.5L15 21M7 6c4.5 0 6 1.700 6 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Livelihood</b><p>A song should feed the singer. Most of what Sundargaan earns goes straight to the artists.</p></div>
-        <div><span class="ethos-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5M16 11a2.5 2.5 0 1 0 0-5M17.5 15c1.9.4 3 1.9 3.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Community</b><p>Villages choose, learn and celebrate together, in their own panchayats.</p></div>
-        <div><span class="ethos-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>At cost</b><p>We run at cost and show every rupee. No profit is taken from the music.</p></div>
-      </div>
-    </div>
-  </section>
 
   <!-- One short section from each page in the menu. Each ends with a link to the full page. -->
 
@@ -257,75 +234,6 @@
         '<span class="place">' + SG.esc(a.village) + (a.villageBn ? '<span class="bn" lang="bn">' + SG.esc(a.villageBn) + '</span>' : '') + '</span>' +
         '<span class="more">Know their story ↗</span></a>';
     }).join('');
-  });
-})();
-
-/* Know the artist: every artist, one big card at a time, the most senior (longest singing) first. */
-(function () {
-  var grid = document.getElementById('meetGrid'), FIXED = ['Sabita Baidya', 'Bishnupada Sarkar', 'Atiyar Gazi'];
-  Promise.all([SG.people(), SG.load()]).then(function (r) {
-    var sings = {}, by = {};
-    r[1].forEach(function (s) { sings[s.artist] = (sings[s.artist] || 0) + 1; });
-    r[0].forEach(function (a) { by[a.name] = a; });
-    // Every artist with songs, the senior ones first (most years of singing), so all the gurus are always here
-    var picks = r[0].filter(function (a) { return sings[a.name] && a.image; })
-      .sort(function (x, y) { return (+y.years || 0) - (+x.years || 0) || x.name.localeCompare(y.name); });
-
-    // One big card per artist: portrait in a glass box, then name, story, details and songs.
-    // The four cards are shown one after another, each turning over to reveal the next.
-    grid.innerHTML = picks.map(function (a, i) {
-      var facts = [['Village', a.village, 'pin'], ['Block', a.block, 'grid'], ['Singing for', a.years ? a.years + ' years' : '', 'note']];   // instruments ("Plays") left out for now
-      var mine = '';
-      var shown = 0;
-      r[1].forEach(function (s, n) { if (s.artist === a.name && shown < 3) { mine += SG.row(s, n); shown++; } });   // up to three songs, so every card is about the same height
-      return '<div class="meet-panel' + (i ? '' : ' on') + '">' +
-        '<div class="know">' +
-          '<a class="glass know-photo" href="artists.html?artist=' + encodeURIComponent(a.name) + '"><div class="thumb"><img loading="lazy" src="' + SG.esc(SG.photo(a.image, 720, 900)) + '" alt="' + SG.esc(a.name) + '"></div></a>' +
-          '<div>' +
-            '<span class="tag">' + SG.esc(SG.label(a.genre)) + '</span>' +
-            '<h2>' + SG.esc(a.name) + ' <span class="bn" lang="bn">' + SG.esc(a.nameBn) + '</span></h2>' +
-            '<p>' + SG.esc(a.about) + '</p>' +
-            (a.aboutBn ? '<p class="bn" lang="bn">' + SG.esc(a.aboutBn) + '</p>' : '') +
-            '<dl class="facts">' + facts.filter(function (f) { return f[1]; }).map(function (f) {
-              return '<div' + (f[2] ? ' data-ic="' + f[2] + '"' : '') + '><dt>' + f[0] + '</dt><dd>' + SG.esc(f[1]) + '</dd></div>';
-            }).join('') + '</dl>' +
-            (mine ? '<ul class="songs mini">' + mine + '</ul>' : '') +
-          '</div>' +
-        '</div>' +
-        '</div>';
-    }).join('');
-
-    // Four small dots: which of the four is showing. Pressing a dot turns to that artist.
-    var dots = document.getElementById('meetDots'), panels = grid.querySelectorAll('.meet-panel'), at = 0, held = false;
-    dots.innerHTML = picks.map(function (a, i) {
-      return '<button role="tab" aria-label="' + SG.esc(a.name) + '" data-i="' + i + '"></button>';
-    }).join('');
-    function turn(to) {
-      if (to === at) return;
-      var from = panels[at], next = panels[to];
-      from.classList.remove('on'); from.classList.add('out');       // the showing card turns away…
-      next.classList.remove('out'); next.classList.add('on');       // …and the next one turns in (delayed in the stylesheet)
-      setTimeout(function () { from.classList.remove('out'); }, 700);
-      at = to;
-      dots.querySelectorAll('button').forEach(function (d, n) { d.setAttribute('aria-selected', n === at); });
-      var cnt = document.getElementById('meetCount'); if (cnt) cnt.textContent = (at + 1) + ' / ' + panels.length;
-    }
-    dots.addEventListener('click', function (e) { var d = e.target.closest('button'); if (d) turn(+d.dataset.i); });
-    document.getElementById('meetPrev').addEventListener('click', function () { turn((at - 1 + panels.length) % panels.length); });   // side arrows
-    document.getElementById('meetNext').addEventListener('click', function () { turn((at + 1) % panels.length); });
-    dots.querySelector('button').setAttribute('aria-selected', 'true');
-    dots.insertAdjacentHTML('afterend', '<p class="meet-count" id="meetCount">1 / ' + panels.length + '</p>');
-
-    // Move on by itself every few seconds; wait while the pointer is on the card or a key is focused inside it
-    var stage = document.getElementById('meet');
-    stage.addEventListener('mouseenter', function () { held = true; });
-    stage.addEventListener('mouseleave', function () { held = false; });
-    var timer = setInterval(function () {
-      if (!grid.isConnected) { clearInterval(timer); return; }
-      if (!held && !stage.contains(document.activeElement) && !document.hidden) turn((at + 1) % panels.length);
-    }, 7000);
-
-    SG.paint();
   });
 })();
 
