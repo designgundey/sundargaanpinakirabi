@@ -3441,3 +3441,8 @@ body.search-open .nav .right, body.search-open .nav .right * { pointer-events: n
 /* Home, Our commitment: the label and the heading centred above the five cards */
 .home-commit .eyebrow { text-align: center; }
 .home-commit .hc-lead { text-align: center; margin-left: auto; margin-right: auto; }
+/* Menu: no numbers (01, 02, 03) beside the items */
+.nav ul a::before { content: none !important; display: none !important; }
+/* Menu: every item in white (the current page too), yellow on hover */
+.nav ul a, .nav ul a[aria-current], .nav ul a.on, .nav ul a.active { color: #fff !important; }
+.nav ul a:hover, .nav ul a:focus-visible { color: #f2c14e !important; }   /* yellow on hover */
