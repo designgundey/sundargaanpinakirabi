@@ -69,7 +69,8 @@ window.SGHero = function () {
   var U = {}; ['res', 'off', 'size', 't'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
   var img = new Image();
-  img.src = 'img/hero.png';
+  var pic = document.querySelector('.hero > img');                  // the page's own hero picture (the Directory uses its own)
+  img.src = (pic && pic.getAttribute('src')) || 'img/hero.png';
   img.onload = function () {
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -78,7 +79,7 @@ window.SGHero = function () {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
 
-    var heroImg = document.querySelector('.hero img');
+    var heroImg = document.querySelector('.hero > img');   // the picture itself, not the logo in the top bar
     function resize() {
       var dpr = Math.min(devicePixelRatio || 1, 2);
       var W = canvas.clientWidth * dpr, H = canvas.clientHeight * dpr;
@@ -113,8 +114,8 @@ window.SGHero = function () {
 /* Artist pins on the hero. Each spot is a place on the picture (as a fraction of its width and height),
    so the pins stay on their islands however the picture is cropped to the window. */
 (function () {
-  var hero = document.querySelector('.hero'), img = hero.querySelector('img'), box = document.getElementById('pins');
-  var IW = 1671, IH = 941;                                 // size of img/hero.png
+  var hero = document.querySelector('.hero'), img = hero.querySelector(':scope > img'), box = document.getElementById('pins');
+  var IW = +img.dataset.iw || 1671, IH = +img.dataset.ih || 941;   // size of the hero picture (img/hero.png unless the page says otherwise)
   // Nineteen dots, one for each of the 19 community development blocks of the Indian Sundarbans.
   // Each entry: block, district, then where its dot stands on the picture (x, y, line height).
   // The picture is an illustration, not a map, so the places are chosen to spread across the islands.
@@ -142,14 +143,15 @@ window.SGHero = function () {
 
   function place() {
     if (!box.isConnected) { removeEventListener('resize', place); return; }
-    var W = hero.clientWidth, H = hero.clientHeight, s = Math.max(W / IW, H / IH), dw = IW * s, dh = IH * s;
+    var top = img.offsetTop;                                // the picture may start lower than the top of the hero (the Directory keeps room for its heading)
+    var W = img.clientWidth || hero.clientWidth, H = img.clientHeight || hero.clientHeight, s = Math.max(W / IW, H / IH), dw = IW * s, dh = IH * s;
     var pos = getComputedStyle(img).objectPosition.split(' ').map(parseFloat);
-    var ox = (W - dw) * pos[0] / 100, oy = (H - dh) * pos[1] / 100;
-    box.querySelectorAll('.pin').forEach(function (p) {
+    var ox = (W - dw) * pos[0] / 100, oy = top + (H - dh) * pos[1] / 100;
+    box.querySelectorAll('.pin:not(.gp-pin)').forEach(function (p) {
       var x = ox + p.dataset.x * dw, y = oy + p.dataset.y * dh;
       p.style.left = x + 'px'; p.style.top = y + 'px';
       p.dotX = x; p.dotY = y - parseFloat(p.style.getPropertyValue('--h'));   // where this pin's dot is, for the hover hand-over below
-      p.hidden = x < 40 || x > W - 40 || y > H - 20;       // off the edge of the window
+      p.hidden = x < 40 || x > W - 40 || y > top + H - 20;  // off the edge of the window
       var cols = +getComputedStyle(p.querySelector('.pin-label')).getPropertyValue('--cols') || 1;
       p.classList.toggle('flip', x > W - 390);   // near the right edge: the cards open to the left
     });

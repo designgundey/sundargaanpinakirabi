@@ -362,7 +362,7 @@
       // All four partners in one row: Cultural partner, Managed by, Technology, Partnered and supported by
       '<div class="foot-credits foot-credits4">' +
         credit('about.html#team', 'img/partners/tridhara.png', '', 'Cultural partner', 'Tridhara', 'Kalitala, Sundarbans') +
-        credit('about.html#team', 'img/partners/elf-light.svg', '', 'Anchored by', 'The Eco Logical Foundation', 'Reconnect with nature') +
+        credit('about.html#team', 'img/partners/elf-light.svg', '', 'Anchored by', 'The Eco Logical Foundation') +
         credit('https://1947.io', 'img/partners/studio-1947.svg', '', 'Design &amp; Digital Infrastructure by', 'Studio 1947') +
         credit('about.html#team', 'img/partners/embee.svg', '', 'Supported by', 'Embee') +
       '</div>' +
@@ -961,14 +961,20 @@
     load().then(function () {
       if (now < 0) return;
       open = true; wire(); if (actx) actx.resume();
+      // the full player sits in the page between the top bar and the footer (both stay), not over them
+      var ft = document.querySelector('body > footer'); if (ft && panel.nextElementSibling !== ft) ft.parentNode.insertBefore(panel, ft);
+      backTo = scrollY;
       panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); document.body.classList.add('expanded');
+      scrollTo(0, 0);
       renderNow(); paint(); requestAnimationFrame(wave);
       var cur = $('nowList').querySelector('.current'); if (cur) cur.scrollIntoView({ block: 'nearest' });
     });
   }
   function minimise() {
     open = false; panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); document.body.classList.remove('expanded');
+    scrollTo(0, backTo || 0);                                   // back where the visitor was on the page
   }
+  var backTo = 0;
   $('nowMin').addEventListener('click', minimise);
   $('nowToggle').addEventListener('click', toggle);
   $('nowNext').addEventListener('click', function () { step(1); });

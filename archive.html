@@ -17,7 +17,7 @@
 
 <header class="hero">
   <nav class="nav" id="nav"></nav>
-  <img src="img/hero.png" alt="Sundargaan logo rising from glowing tidal rivers winding through mangrove islands at night">
+  <img src="img/hero-dir.jpg" data-iw="1619" data-ih="972" alt="Sundargaan logo above glowing tidal rivers winding through mangrove islands at night">
   <canvas id="water" aria-hidden="true"></canvas>
   <!-- Trial: artists pinned to the mangrove islands. A thin line rises to a dot; hovering the dot names the artist. -->
   <div class="pins" id="pins"></div>
@@ -31,10 +31,10 @@
     <label><span>Block</span><select id="fBlock"><option value="">All blocks</option></select></label>
     <button type="button" class="hero-filter-reset" id="fReset" hidden>Show all</button>
   </div>
+    <div class="gp-key"><span><i></i>Surveyed artists <b id="keySv"></b></span><span class="rec"><i></i>Recorded artists <b id="keyRec"></b></span></div>
   </div>
   <svg class="gp-lines" id="gpLines" aria-hidden="true"></svg>
   <div class="gp-dots" id="gpDots"></div>
-  <a href="#about" class="scroll">Directory</a>
 </header>
 
 <main>
@@ -42,7 +42,7 @@
     <div class="wrap">
       <div class="bn bn-title" lang="bn">আখড়া</div>
       <h1>Artist Directory</h1>
-      <p class="lede">The Sundarbans block by block, and the artists, art forms and artefacts documented in each village.</p>
+      <p class="lede">Every panchayat with two counts: the folk artists the survey found there, and the artists recorded so far.</p>
       <p class="search-note" id="searchNote" hidden>Results for <b></b> in the blocks below. <a href="archive.html">Show everything →</a></p>
     </div>
   </section>
@@ -50,7 +50,7 @@
   <section class="section" style="padding-top:0;border-top:0">
     <div class="wrap">
       <div class="eyebrow">Blocks and panchayats <span class="bn" lang="bn">ব্লক ও পঞ্চায়েত</span></div>
-      <h2>19 blocks, 181 panchayats</h2>
+      <h2 id="dirH2">Surveyed and recorded artists</h2>
       <dl class="foot-stats dir-stats" id="stats"></dl>
       <div class="tools" style="margin-top:34px">
         <input id="dirQ" type="search" placeholder="Search a block or a panchayat" aria-label="Search the directory">
@@ -63,7 +63,7 @@
           <div class="map-card line-map">
             <div class="map-stage" id="dirMap"><img src="img/map/sundarbans.svg" alt="Line map of the Indian Sundarbans" loading="lazy"></div>
           </div>
-          <p class="dir-map-note">The number in braces is how many artists live in that panchayat. Press a panchayat to see them.</p>
+          <p class="dir-map-note"><span class="gp-num"></span> surveyed artists <span class="gp-num rec"></span> recorded artists. Press a panchayat to see them.</p>
         </aside>
         <div id="districts"></div>
       </div>
@@ -175,6 +175,22 @@
 <script src="js/hero.js"></script>
 <script src="js/members.js"></script>
 <script>
+/* Directory hero: measure where the intro (heading, line, filter, key) ends and start the picture a clear gap below it */
+(function () {
+  var hero = document.querySelector('.hero'), txt = hero && hero.querySelector('.dir-hero-text'); if (!txt) return;
+  var last = 0;
+  function fit() {
+    var gap = innerWidth < 701 ? 20 : 24, top = Math.ceil(txt.offsetTop + txt.offsetHeight + gap);
+    if (Math.abs(top - last) < 2) return;
+    last = top; hero.style.setProperty('--hero-top', top + 'px');
+    dispatchEvent(new Event('resize'));                    // let the pins and the moving water measure the picture again
+  }
+  fit(); addEventListener('resize', function () { requestAnimationFrame(fit); });
+  if (document.fonts) document.fonts.ready.then(fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(txt);
+})();
+</script>
+<script>
 SGHero();   // the interactive hero: water, clouds and the 19 block dots (js/hero.js)
 
 /* Arriving from a search (archive.html?q=…): a line saying what was searched, with a way back to everything,
@@ -198,6 +214,12 @@ window.SGSearchLanded = function () {
   var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
   var people = [], hz = null;
   fetch('data/hingalganj.json').then(function (x) { return x.json(); }).then(function (d) { hz = d; if (bSel.value === 'Hingalganj') show(); }).catch(function () {});
+  // the archive (sundargaan.in/archive): everyone found in the survey, by panchayat, for the "Surveyed" half of each card
+  var surveyed = null;
+  fetch('data/archive-public.json').then(function (x) { return x.json(); }).then(function (d) {
+    surveyed = {}; d.forEach(function (e) { (surveyed[e.l] = surveyed[e.l] || []).push(e); });
+    if (bSel.value) show();
+  }).catch(function () {});
   // A panchayat's artists: matched by name against each artist's village and post office
   // (spellings vary, e.g. Gobindokati / Gobindakati, Shandelerbil / Sandelerbil)
   var norm = function (t) { return String(t || '').toLowerCase().replace(/[^a-z]/g, '').replace(/sh/g, 's').replace(/th/g, 't').replace(/o/g, 'a'); };
@@ -245,31 +267,69 @@ window.SGSearchLanded = function () {
     if (!b) return;
     // The block's panchayats as pins, in the same style as the block pins (a line rising to a dot, the name above it),
     // standing on islands spread across the picture. Hovering a pin opens a card with the artists who sing there.
-    var box = document.getElementById('pins'), img = hero.querySelector('img');
+    var box = document.getElementById('pins'), img = hero.querySelector(':scope > img');
     var spots = [].map.call(pins(), function (p) { return [+p.dataset.x, +p.dataset.y, parseFloat(p.style.getPropertyValue('--h')) || 80]; })
       .filter(function (sp) { return sp[0] > .1 && sp[0] < .88; })      // keep clear of the picture's edges
       .sort(function (a, c) { return a[0] - c[0]; });
-    var n = b.panchayats.length, W = hero.clientWidth, H = hero.clientHeight, IW = 1671, IH = 941;
+    var n = b.panchayats.length, W = img.clientWidth || hero.clientWidth, H = img.clientHeight || hero.clientHeight, IW = +img.dataset.iw || 1671, IH = +img.dataset.ih || 941, top = img.offsetTop;
     var k = Math.max(W / IW, H / IH), dw = IW * k, dh = IH * k, op = getComputedStyle(img).objectPosition.split(' ').map(parseFloat);
-    var ox = (W - dw) * op[0] / 100, oy = (H - dh) * op[1] / 100;
+    var ox = (W - dw) * op[0] / 100, oy = top + (H - dh) * op[1] / 100;
     box.insertAdjacentHTML('beforeend', b.panchayats.map(function (name, i) {
       var sp = spots[Math.round(i * (spots.length - 1) / Math.max(1, n - 1))] || [.5, .7, 80];
       // Hingalganj: lay the pins out like the map below (north higher up, south lower down), across the islands of the picture
       var g = hz && bl === 'Hingalganj' && hz.panchayats.filter(function (q) { return q.name === name; })[0];
       if (g) {
-        var u = (g.at[0] - hz.box[0]) / (hz.box[2] - hz.box[0]), v = (g.at[1] - hz.box[1]) / (hz.box[3] - hz.box[1]);
-        sp = [.1 + u * .8, .64 + v * .3, Math.round(60 + (1 - v) * 40)];   // below the logo, across the islands
+        // spread the panchayats across the whole picture: their positions are stretched to fill from the left edge to the right
+        var xs = hz.panchayats.map(function (q) { return q.at[0]; }), ys = hz.panchayats.map(function (q) { return q.at[1]; });
+        var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+        var u = (g.at[0] - x0) / ((x1 - x0) || 1), v = (g.at[1] - y0) / ((y1 - y0) || 1);
+        sp = [.13 + u * .74, .67 + v * .26, Math.round(56 + (1 - v) * 34)];   // a safe margin at the left and right so every name stays on screen
+        // keep the big logo clear: a pin that would sit on or just under the logo moves sideways, out of its way
+        if (sp[0] > .38 && sp[0] < .62 && sp[1] < .8) sp[0] = .63;   // the open water to the right of the logo   // edge to edge across the islands, below the logo
       }
       var x = ox + sp[0] * dw, y = oy + sp[1] * dh, who = artistsIn(bl, name);
-      return '<div class="pin gp-pin' + (who.length ? '' : ' empty') + (x > W - 390 ? ' flip' : '') + '" tabindex="0" data-x="' + sp[0] + '" data-y="' + sp[1] + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--h:' + sp[2] + 'px;--d:' + (i * .07).toFixed(2) + 's" aria-label="' + esc(name) + '">' +
+      var edge = W < 701 ? 64 : 90; x = Math.min(Math.max(x, edge), W - edge);   // the whole name tag stays on screen
+      if (W < 1000 && g) {
+        // phones: one name per row, spread down the islands (north at the top), so no two tags overlap
+        var order = hz.panchayats.slice().sort(function (p1, p2) { return p1.at[1] - p2.at[1]; }).map(function (q) { return q.name; });
+        var rk = order.indexOf(name), u2 = (g.at[0] - x0) / ((x1 - x0) || 1);
+        y = top + H * (.40 + .56 * rk / Math.max(1, order.length - 1));
+        x = 70 + u2 * (W - 140);
+        sp[2] = 26;
+      }
+      if (g) {
+        // keep the logo clear: a name tag that would cover the logo moves to the side of it
+        var lx0 = ox + .41 * dw, lx1 = ox + .58 * dw, ly0 = oy + .35 * dh, ly1 = oy + .57 * dh, half = W < 701 ? 62 : 80;
+        var tTop = y - sp[2] - 34;
+        if (x + half > lx0 && x - half < lx1 && y > ly0 && tTop < ly1) x = (x < (lx0 + lx1) / 2) ? lx0 - half - 6 : lx1 + half + 6;
+        x = Math.min(Math.max(x, edge), W - edge);
+      }
+      // the tag shows two numbers: artists found in the survey, then artists recorded so far
+      var sv = g && g.surveyed != null ? g.surveyed : null, rec = who.length;
+      var nums = '<em class="gp-num" title="Surveyed artists">' + (sv != null ? sv : '?') + '</em><em class="gp-num rec" title="Recorded artists">' + rec + '</em>';
+      return '<div class="pin gp-pin' + (who.length ? '' : ' empty') + (x > W - 600 ? ' flip' : '') + '" tabindex="0" data-x="' + sp[0] + '" data-y="' + sp[1] + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--h:' + sp[2] + 'px;--d:' + (i * .07).toFixed(2) + 's" aria-label="' + esc(name) + '">' +
         '<a class="dot" href="#' + slug(bl) + '" aria-label="' + esc(name) + ', ' + esc(bl) + '"></a>' +
-        '<span class="pin-name" aria-hidden="true">' + esc(name) + (who.length ? ' <em>{' + who.length + '}</em>' : '') + '</span>' +
-        '<div class="pin-label gp-card"><div class="gp-card-head"><b>' + esc(name) + '</b><small>' + (who.length ? '{' + who.length + '} ' + (who.length > 1 ? 'artists' : 'artist') : 'No artists yet') + '</small></div>' +
-          (who.length ? '<div class="gp-card-list">' + who.map(function (a) {
-            return '<a href="artists.html?artist=' + encodeURIComponent(a.name) + '">' + (a.image ? '<img loading="lazy" src="' + esc(SG.photo(a.image, 80, 80)) + '" alt="">' : '') + '<span>' + esc(a.name) + '<small>' + esc(a.village) + '</small></span><i>↗</i></a>';
-          }).join('') + '</div>' : '') + '</div>' +
+        '<span class="pin-name" aria-hidden="true">' + esc(name) + ' ' + nums + '</span>' +
+        '<div class="pin-label gp-card gp-card2"><div class="gp-card-head"><b>' + esc(name) + '</b><small>' + (sv != null ? sv : '?') + ' surveyed · ' + rec + ' recorded</small></div>' +
+          '<div class="gp-halves">' +
+            // left: everyone the survey found here (from the archive)
+            '<div class="gp-half"><h4><i></i>Surveyed artists <em>' + (sv != null ? sv : '?') + '</em></h4>' +
+              ((surveyed && surveyed[name] || []).length ? '<div class="gp-card-list gp-sv">' + surveyed[name].map(function (e) {
+                return '<div class="gp-row"><span>' + esc(e.t) + '<small>' + esc(e.s || e.c) + '</small></span></div>';
+              }).join('') + '</div>' : '<p class="gp-none">' + (surveyed ? 'None in the survey yet' : 'Loading…') + '</p>') + '</div>' +
+            // right: the artists recorded so far, with their photos
+            '<div class="gp-half rec"><h4><i></i>Recorded artists <em>' + rec + '</em></h4>' +
+              (rec ? '<div class="gp-card-list">' + who.map(function (a) {
+                return '<a href="artists.html?artist=' + encodeURIComponent(a.name) + '">' + (a.image ? '<img loading="lazy" src="' + esc(SG.photo(a.image, 80, 80)) + '" alt="">' : '') + '<span>' + esc(a.name) + '<small>' + esc(a.village) + '</small></span><i>↗</i></a>';
+              }).join('') + '</div>' : '<p class="gp-none">Not recorded yet</p>') + '</div>' +
+          '</div></div>' +
         '</div>';
     }).join(''));
+    // the key above the picture shows the totals for the block on show
+    var tS = 0, tR = 0, anyS = false;
+    box.querySelectorAll('.gp-pin .pin-name').forEach(function (t) { var e = t.querySelectorAll('.gp-num'); if (e[0] && e[0].textContent !== '?') { tS += +e[0].textContent; anyS = true; } if (e[1]) tR += +e[1].textContent; });
+    var ks = document.getElementById('keySv'), kr = document.getElementById('keyRec');
+    if (ks) ks.textContent = anyS ? tS : ''; if (kr) kr.textContent = tR;
   }
   dSel.addEventListener('change', function () { fillBlocks(); show(); });
   bSel.addEventListener('change', function () {
@@ -351,7 +411,7 @@ window.SGAvatar = function (name, img, cls) {
         hz.panchayats.map(function (g) {
           var gn = norm(g.name), who = r[2].filter(function (a) { return a.block === FOCUS && (a.gp ? a.gp === g.name : (norm(a.village).indexOf(gn) > -1 || norm(a.post).indexOf(gn) > -1)); }).length;
           return '<a class="gp-mark' + (g.src === 'approx' ? ' approx' : '') + '" data-gp="' + slug(g.name) + '" data-x="' + g.at[0] + '" data-y="' + g.at[1] + '" href="#gp-' + slug(g.name) + '">' +
-            '<i></i><span>' + SG.esc(g.name) + (who ? ' {' + who + '}' : '') + '</span></a>';
+            '<i></i><span>' + SG.esc(g.name) + ' <em class="gp-num">' + (g.surveyed || 0) + '</em><em class="gp-num rec">' + who + '</em></span></a>';
         }).join('') + '<small class="gp-map-note">Hingalganj block outline: OpenStreetMap. Dashed dots: approximate places.</small></div>');
       // + / − buttons at the bottom of the map
       card.insertAdjacentHTML('beforeend', '<div class="map-zoom"><button type="button" data-z="1.35" aria-label="Zoom in">+</button><button type="button" data-z="0.74" aria-label="Zoom out">−</button></div>');
@@ -403,8 +463,8 @@ window.SGAvatar = function (name, img, cls) {
     fetch('data/archive-public.json').then(function (r) { return r.json(); }),
     SG.people()
   ]).then(function (r) {
-    var blocks = r[0], records = {}, artists = {};
-    r[1].forEach(function (x) { var p = ALIAS[x.l] || x.l; records[p] = (records[p] || 0) + 1; });
+    var blocks = r[0], records = {}, artists = {}, svList = {};
+    r[1].forEach(function (x) { var p = ALIAS[x.l] || x.l; records[p] = (records[p] || 0) + 1; (svList[p] = svList[p] || []).push(x); });
     var face = {}, people = r[2] || [];
     // a panchayat's artists, matched by name against each artist's village and post office (spellings vary)
     var normG = function (t) { return String(t || '').toLowerCase().replace(/[^a-z]/g, '').replace(/sh/g, 's').replace(/th/g, 't').replace(/o/g, 'a'); };
@@ -422,23 +482,27 @@ window.SGAvatar = function (name, img, cls) {
       home: 'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5',
       pin: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
       north: 'M3 20h18M5 20v-8l4-3 4 3v8M13 20v-5l3.5-2.5L20 15v5M8 20v-3h2v3',   // village houses: the plain land of North 24 Parganas
+      people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3.1 2.6 3.5 5.2',
+      mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6',
       south: 'M12 20v-6M12 14c-3.5 0-6-2.3-6-5.2C6 6 8.7 3.6 12 3c3.3.6 6 3 6 5.8 0 2.9-2.5 5.2-6 5.2zM12 20l-3 1.5M12 20l3 1.5M12 17l-2.5 1M12 17l2.5 1'   // a mangrove tree: the forest of South 24 Parganas
     };
     function stat(icon, n, label) {
       return '<div class="dstat"><span class="dstat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="' + ICO[icon] +
         '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>' + n + '</dt><dd>' + label + '</dd></div>';
     }
-    $('stats').innerHTML =
-      stat('map', districts.length, 'districts') +
-      stat('grid', blocks.length, 'blocks') +
-      stat('home', total, 'gram panchayats') +
-      districts.map(function (d) {
-        var mine = blocks.filter(function (b) { return b.district === d; });
-        return stat(/north/i.test(d) ? 'north' : /south/i.test(d) ? 'south' : 'pin', mine.reduce(function (n, b) { return n + b.panchayats.length; }, 0), 'panchayats in ' + esc(d) + ', across ' + mine.length + ' blocks');
-      }).join('');
-
-    // For now the Directory list and map cover only the blocks documented so far (Hingalganj). Add a block's name here when its work begins.
+    // The key numbers for the blocks documented so far (ONLY): artists surveyed, artists recorded, panchayats; then the whole map
     var ONLY = ['Hingalganj'];
+    var mineGp = [].concat.apply([], blocks.filter(function (b) { return ONLY.indexOf(b.block) > -1; }).map(function (b) { return b.panchayats; }));
+    var svTotal = mineGp.reduce(function (n, p) { return n + (records[p] || 0); }, 0);
+    var recTotal = people.filter(function (a) { return ONLY.indexOf(a.block) > -1; }).length;
+    $('stats').innerHTML =
+      stat('people', svTotal, 'artists surveyed in ' + ONLY.join(', ')) +
+      stat('mic', recTotal, 'artists recorded so far') +
+      stat('home', mineGp.length, 'panchayats documented') +
+      stat('grid', blocks.length, 'blocks of the Sundarbans') +
+      stat('map', total, 'gram panchayats in all');
+
+    // For now the Directory list and map cover only the blocks documented so far (ONLY, above). Add a block's name there when its work begins.
     function draw() {
       var term = q.value.trim().toLowerCase(), shown = 0, hits = 0;
       box.innerHTML = districts.map(function (d) {
@@ -450,12 +514,19 @@ window.SGAvatar = function (name, img, cls) {
           var rec = b.panchayats.reduce(function (n, p) { return n + (records[p] || 0); }, 0);
           // just the panchayats, one box each; a box opens to show its artists (the map opens them too)
           return '<div class="gp-boxes" id="' + slug(b.block) + '">' + list.map(function (p, n) {
-            var who = inGp(b.block, p);
-            return '<details class="gp-box' + (who.length ? ' on' : '') + (who.length > 4 ? ' big' : '') + '" id="gp-' + slug(p) + '"' + (term || (!n && who.length) ? ' open' : '') + '>' +
-              '<summary class="gp-box-head"><b>' + esc(p) + '</b><small>' + (who.length ? '{' + who.length + '} ' + (who.length > 1 ? 'artists' : 'artist') : 'No artists yet') + '</small><i class="gp-toggle" aria-hidden="true"></i></summary>' +
-              (who.length ? '<div class="gp-box-list">' + who.map(function (a) {
-                return '<a href="artists.html?artist=' + encodeURIComponent(a.name) + '">' + SGAvatar(a.name, a.image ? SG.photo(a.image, 80, 80) : '', 'gp-av') + '<span>' + esc(a.name) + '<small>' + esc(a.village) + '</small></span></a>';
-              }).join('') + '</div>' : '<p class="gp-box-empty">No artists from ' + esc(p) + ' yet. <a href="audition.html?block=' + encodeURIComponent(b.block) + '">Apply for an audition</a></p>') +
+            var who = inGp(b.block, p), sv = svList[p] || [];
+            // each panchayat in two halves: everyone the survey found (archive) | the artists recorded so far
+            return '<details class="gp-box gp-box2' + (sv.length || who.length ? ' on' : '') + '" id="gp-' + slug(p) + '"' + (term || (!n && who.length) ? ' open' : '') + '>' +
+              '<summary class="gp-box-head"><b>' + esc(p) + '</b><span class="gp-nums"><span class="gp-num" title="Surveyed artists">' + sv.length + '</span><span class="gp-num rec" title="Recorded artists">' + who.length + '</span></span><i class="gp-toggle" aria-hidden="true"></i></summary>' +
+              '<div class="gp-halves">' +
+                '<div class="gp-half"><h4><i></i>Surveyed <em>' + sv.length + '</em></h4>' +
+                  (sv.length ? '<div class="gp-box-list gp-sv">' + sv.map(function (e) { return '<div class="gp-row"><span>' + esc(e.t) + '<small>' + esc(e.s || e.c) + '</small></span></div>'; }).join('') + '</div>'
+                    : '<p class="gp-box-empty">None in the survey yet.</p>') + '</div>' +
+                '<div class="gp-half rec"><h4><i></i>Recorded <em>' + who.length + '</em></h4>' +
+                  (who.length ? '<div class="gp-box-list">' + who.map(function (a) {
+                    return '<a href="artists.html?artist=' + encodeURIComponent(a.name) + '">' + SGAvatar(a.name, a.image ? SG.photo(a.image, 80, 80) : '', 'gp-av') + '<span>' + esc(a.name) + '<small>' + esc(a.village) + '</small></span></a>';
+                  }).join('') + '</div>' : '<p class="gp-box-empty">Not recorded yet. <a href="audition.html?block=' + encodeURIComponent(b.block) + '">Apply for an audition</a></p>') + '</div>' +
+              '</div>' +
             '</details>';
           }).join('') + '</div>';
         }).join('');
