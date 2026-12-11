@@ -49,6 +49,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = SG.esc, label = SG.label;
   var chosen = new URLSearchParams(location.search).get('artist');
+  if (!chosen) { location.replace('archive.html#artists'); return; }   // the list of artists now lives in the Directory
   function link(name) { return 'artists.html?artist=' + encodeURIComponent(name); }
 
   function card(a) {
@@ -99,7 +100,7 @@
     var SHOW_INSTRUMENTS = false, SHOW_FILMS = false;   // both hidden for now (2026-12-10): set to true to bring back
     var inst = a.instruments || [], instBn = a.instrumentsBn || [];
 
-    return '<a class="btn ghost" href="artists.html">← All artists</a>' +
+    return '<a class="btn ghost" href="archive.html#artists">← All artists</a>' +
       '<div class="profile">' +
         '<div class="profile-side">' +                                 // left: the portrait, with their story under it
           '<div class="profile-photo" data-artist-photo="' + esc(a.name) + '"><img src="' + esc(SG.photo(a.image, 900, 1125)) + '" alt="' + esc(a.name) + '"></div>' +
@@ -141,6 +142,7 @@
 
     if (a) {                                             // one artist
       $('all').hidden = true; $('one').hidden = false;
+      var hd = document.querySelector('header'); if (hd) hd.classList.add('profile-head');   // a profile has no page banner, only the top bar
       $('profile').innerHTML = profile(a, artists, songs);
       document.title = a.name + ' · Sundargaan';
       SG.paint();

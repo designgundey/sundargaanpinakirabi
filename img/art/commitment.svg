@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Our commitment: mangrove roots holding the soil, two hands around a young seedling, the tide below -->
+  <g stroke="#7fd0c8">
+    <path d="M0 344 C80 328 150 360 230 344 S380 328 450 344 S550 358 600 340"/>
+    <path d="M0 368 C90 354 160 382 250 368 S400 354 470 368 S560 380 600 364" opacity=".6"/>
+  </g>
+  <!-- mangrove: canopy and stilt roots gripping the soil -->
+  <g stroke="#d68a4f">
+    <path d="M120 150 C90 150 80 120 100 104 C94 78 126 62 146 78 C158 54 200 56 210 80 C236 72 258 96 244 118 C262 132 250 162 224 160 C214 180 182 182 170 166 C154 178 126 172 120 150 Z"/>
+    <path d="M170 166 V236"/><path d="M170 236 C150 260 130 280 104 330"/><path d="M170 236 C160 270 150 300 146 334"/><path d="M170 236 C184 270 194 300 200 334"/><path d="M170 236 C200 262 222 290 240 330"/>
+    <path d="M70 334 H270" stroke="#cdbcf2"/>
+  </g>
+  <!-- hands around a seedling -->
+  <g stroke="#f4ede2">
+    <path d="M340 300 C330 276 334 250 352 240 C362 236 368 244 366 254 L362 276"/>
+    <path d="M520 300 C530 276 526 250 508 240 C498 236 492 244 494 254 L498 276"/>
+    <path d="M340 300 C380 318 480 318 520 300"/><path d="M362 276 C390 290 470 290 498 276"/>
+    <path d="M430 284 V214"/><path d="M430 238 C410 236 398 222 398 204 C416 204 430 216 430 238"/><path d="M430 226 C450 222 462 208 462 190 C444 190 430 204 430 226"/>
+  </g>
+  <!-- sun -->
+  <g stroke="#cdbcf2"><circle cx="500" cy="96" r="28"/><path d="M500 52 V40 M500 152 V140 M456 96 H444 M556 96 H544 M469 65 L461 57 M531 127 L539 135 M531 65 L539 57 M469 127 L461 135"/></g>
+</svg>

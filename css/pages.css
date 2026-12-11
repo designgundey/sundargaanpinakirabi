@@ -2964,3 +2964,272 @@ details.gp-box[open] .gp-toggle::after { transform: rotate(0); }
 @media (max-width: 760px) { .song-grid, main #grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } main #grid > *, .song-grid > * { min-width: 0; } }
 /* About, phones: the lead person's card stacks (photo above, words below) */
 @media (max-width: 600px) { .people .person-lead { display: flex !important; flex-direction: column !important; grid-template-columns: 1fr !important; } .people .person-lead > * { width: 100% !important; max-width: none !important; } }
+/* About: full co-creator profiles open inside each card */
+.person .bio { margin-top: 10px; }
+.person .bio summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--paper, #f4ede2); text-decoration: underline; text-underline-offset: 3px; }
+.person .bio summary::-webkit-details-marker { display: none; }
+.person .bio summary::after { content: " ↓"; }
+.person .bio[open] summary::after { content: " ↑"; }
+.person .bio p { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: rgba(255, 248, 236, .75); }
+.people { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .people { grid-template-columns: 1fr; } }
+.people .person-lead { grid-template-rows: 1fr auto auto auto auto auto auto 1fr !important; }
+.people .person-lead > .tag { grid-row: 2; } .people .person-lead > h3 { grid-row: 3; } .people .person-lead > .org { grid-row: 4; }
+.people .person-lead > p { grid-row: 5; } .people .person-lead > .bio { grid-row: 6; } .people .person-lead > .li-btn { grid-row: 7; justify-self: start; }
+
+/* One language at a time */
+html[data-lang="en"] .bn, html[data-lang="en"] [lang="bn"]:not(.lang-switch button) { display: none !important; }
+html[data-lang="bn"] .i18n-en { display: none !important; }
+html[data-lang="bn"] body { font-family: "Anek Bangla", "Google Sans Flex", system-ui, sans-serif; }
+.lang-switch { display: inline-flex; align-items: center; height: 40px; margin-right: 10px; padding: 3px; border-radius: 999px; border: 1px solid rgba(255, 248, 236, .3); pointer-events: auto; }
+.lang-switch button { height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 248, 236, .7); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.lang-switch button[lang="bn"] { font-family: "Anek Bangla", sans-serif; font-size: 14px; }
+.lang-switch button[aria-pressed="true"] { background: var(--paper, #f4ede2); color: #1a1410; }
+@media (max-width: 600px) { .lang-switch { height: 34px; margin-right: 6px; } .lang-switch button { height: 26px; padding: 0 8px; font-size: 12px; } }
+.nav .right { display: flex; align-items: center; }
+html[data-lang="en"] .lang-switch [lang="bn"] { display: inline-block !important; }
+/* Footer face chain: removed (user, 2026-12-11) */
+.foot-faces { display: none !important; }
+/* Home: Featured artists, four in a row (two on phones) */
+.featured-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.featured-grid .feat { display: flex; flex-direction: column; padding: 10px 10px 18px; border-radius: 20px; text-decoration: none; color: var(--paper, #f4ede2); }
+.featured-grid .feat .thumb { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; }
+.featured-grid .feat .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: transform .35s ease; }
+.featured-grid .feat:hover .thumb img { transform: scale(1.04); }
+.featured-grid .feat .tag { margin: 14px 8px 0; font-size: 11px; }
+.featured-grid .feat h3 { margin: 4px 8px 0; font-size: clamp(18px, 1.6vw, 22px); }
+.featured-grid .feat .place { margin: 4px 8px 0; font-size: 13px; color: rgba(255, 248, 236, .6); }
+.featured-grid .feat .more { margin: 12px 8px 0; font-size: 14px; font-weight: 600; color: var(--orange); }
+@media (max-width: 760px) { .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+/* Home hero line: one sentence, sentence case, centred, "Sundarbans" in the accent colour */
+.hero-center h1.hero-line { max-width: 22ch; margin-left: auto; margin-right: auto; white-space: normal !important; text-transform: none !important;
+  font-size: clamp(28px, 3.4vw, 50px) !important; line-height: 1.12 !important; letter-spacing: -.02em; font-weight: 600; }
+.hero-center h1.hero-line em { display: inline !important; font-size: 1em !important; line-height: inherit !important; }
+html[data-lang="bn"] .hero-center h1.hero-line { max-width: 24ch; line-height: 1.3 !important; }
+@media (max-width: 600px) { .home-hero.hero-center h1.hero-line { font-size: 7.4vw !important; } }
+@media (min-width: 761px) and (max-height: 820px) { .hero-center h1.hero-line { font-size: clamp(24px, 2.6vw, 36px) !important; } }
+.hero-center h1.hero-line { max-width: 30ch; font-size: clamp(26px, 2.7vw, 40px) !important; line-height: 1.15 !important; }
+/* Home hero line in the normal text font: regular weight, no tight display spacing */
+.hero-center h1.hero-line { font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+.hero-center h1.hero-line em { font-weight: 400 !important; font-style: normal; }
+/* Top bar search box: narrower now that it just says "Search" */
+@media (min-width: 601px) { .nav .find { min-width: 0 !important; width: 150px !important; } }
+/* Home hero line: all white (no accent on "Sundarbans") */
+.hero-center h1.hero-line, .hero-center h1.hero-line em { color: #fff !important; }
+.hero-center h1.hero-line { max-width: 40ch !important; }
+/* Home hero line: tighter leading (space between the lines) */
+.hero-center h1.hero-line { line-height: 1.15 !important; }
+html[data-lang="bn"] .hero-center h1.hero-line { line-height: 1.25 !important; }
+/* About: Our story / Our commitment */
+.prose .commit-eyebrow { margin-top: clamp(32px, 4vw, 48px); }
+.commit-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 68ch; }
+.commit-list li { position: relative; padding-left: 26px; font-size: 17px; line-height: 1.5; color: var(--paper, #f4ede2); }
+.commit-list li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+/* About: Our story / Our commitment */
+.prose .commit-eyebrow { margin-top: clamp(32px, 4vw, 48px); }
+.commit-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 68ch; }
+.commit-list li { position: relative; padding-left: 26px; font-size: 17px; line-height: 1.5; color: var(--paper, #f4ede2); }
+.commit-list li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+/* About: Our story and Our commitment as two separate sections */
+.commit-section { border-top: 1px solid rgba(255, 248, 236, .14); }
+/* About: a round icon above "Our story" and "Our commitment" (same style as the footer numbers) */
+.prose .sec-ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 50%; color: #fff; background: rgba(255, 248, 236, .12); }
+/* About team: three cards per row under the lead card (two on tablets, one on phones) */
+.people { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (max-width: 1000px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) { .people { grid-template-columns: 1fr !important; } }
+.people .person .bio { margin-left: 8px; margin-right: 8px; }
+/* About: "Read full profile" is a small button; the profile opens in a pop-up */
+.people .person .bio { margin: 12px 14px 0 !important; }
+.people .person .bio > p { display: none; }
+.person .bio summary { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; text-decoration: none !important;
+  border: 1px solid rgba(255, 248, 236, .3); background: rgba(255, 248, 236, .06); font-size: 13px; }
+.person .bio summary::after { content: "↗" !important; }
+.person .bio summary:hover { background: rgba(255, 248, 236, .14); }
+.bio-pop { width: min(680px, calc(100% - 32px)); max-height: min(80vh, 760px); margin: auto; inset: 0; padding: 0; overflow: auto; border-radius: 22px;
+  border: 1px solid rgba(255, 248, 236, .22); background: #2a241e; color: var(--paper, #f4ede2); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+.bio-pop::backdrop { background: rgba(10, 8, 6, .7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.bio-close { position: sticky; float: right; top: 14px; margin: 14px 14px 0 0; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 248, 236, .3); background: rgba(20, 18, 16, .8); color: #fff; font-size: 15px; cursor: pointer; z-index: 2; }
+.bio-head { display: flex; align-items: center; gap: 18px; padding: 26px 26px 18px; }
+.bio-head img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: none; }
+.bio-head .tag { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.bio-head h3 { margin: 4px 0 2px; font-size: 24px; }
+.bio-head .org { font-size: 14px; color: rgba(255, 248, 236, .65); }
+.bio-text { padding: 0 26px 28px; border-top: 1px solid rgba(255, 248, 236, .12); }
+.bio-text p { margin: 16px 0 0; font-size: 15.5px; line-height: 1.65; color: rgba(255, 248, 236, .85); }
+/* About cards: two buttons in one row, "Read more" and LinkedIn */
+.person-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: auto 14px 0; padding-top: 16px; }
+.person-actions .li-btn { margin: 0 !important; }
+.read-more { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255, 248, 236, .3); background: rgba(255, 248, 236, .06); color: var(--paper, #f4ede2); font: inherit; font-size: 13px; font-weight: 600; }
+.read-more:hover { background: rgba(255, 248, 236, .14); }
+.glass.person { display: flex; flex-direction: column; }
+.people .person-lead > .person-actions { grid-row: 6; margin-top: 8px; }
+/* About: Our story / Our commitment with an illustration beside the words */
+.story-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.story-art { margin: 0; padding: clamp(18px, 2.4vw, 30px); border-radius: 22px; background: rgba(255, 248, 236, .04); border: 1px solid rgba(255, 248, 236, .14); }
+.story-art img { display: block; width: 100%; height: auto; }
+.commit-section:last-of-type .story-split, .commit-section .story-split { }
+@media (max-width: 860px) { .story-split { grid-template-columns: 1fr; } .story-art { max-width: 520px; } }
+/* About lead card (Abeer): photo on the left, all the words and both buttons on the right */
+.people .glass.person.person-lead { display: grid !important; grid-template-columns: minmax(200px, 340px) minmax(0, 1fr) !important; align-content: center; }
+.people .person-lead > :not(.thumb) { grid-column: 2 !important; }
+.people .person-lead > .person-actions { grid-row: 6 !important; margin: 14px 14px 0 !important; padding-top: 0; }
+@media (max-width: 600px) { .people .glass.person.person-lead { display: flex !important; } }
+.bio-text a { color: var(--paper, #f4ede2); text-decoration: underline; text-underline-offset: 3px; }
+/* Directory: the Artists section (all artists, four per row; two on phones) */
+.dir-artists-title { margin: 6px 0 18px; }
+.dir-artists .chips { margin-bottom: 8px; }
+.art-grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 18px !important; align-items: stretch; margin-top: 16px; }
+.art-grid .glass.story { display: flex; flex-direction: column; padding: 10px 10px 18px; border-radius: 20px; text-decoration: none; color: var(--paper, #f4ede2); }
+.art-grid .glass.story[hidden] { display: none; }
+.art-grid .glass.story .thumb { aspect-ratio: 4 / 5 !important; height: auto !important; overflow: hidden; border-radius: 14px; position: relative; }
+.art-grid .glass.story .thumb img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: center 18%; }
+.art-grid .glass.story .tag { margin: 14px 8px 0; font-size: 11px; }
+.art-grid .glass.story h3 { margin: 4px 8px 0; font-size: clamp(18px, 1.5vw, 22px); }
+.art-grid .glass.story .excerpt { margin: 8px 8px 14px; font-size: 14px; }
+.art-grid .glass.story .story-meta { margin: auto 8px 0; }
+.art-grid .glass.story .more { margin: 12px 8px 0; font-size: 14px; }
+@media (max-width: 1100px) { .art-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 760px) { .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; } .art-grid .glass.story .excerpt { display: none; } }
+/* Footer top: no Explore column; logo and description on the left, the Join us box on the right */
+.foot-links { display: none !important; }
+.foot-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) !important; }
+@media (max-width: 760px) { .foot-top { grid-template-columns: 1fr !important; } }
+/* Support pop-up: the choice first (event, artist, initiative), then the amount; "Become a member" below */
+.sup-card h2 { margin-bottom: 18px; }
+.sup-options { display: grid; gap: 10px; }
+.sup-opt { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 16px; cursor: pointer; text-align: left;
+  font: inherit; color: var(--paper, #f4ede2); background: rgba(255, 248, 236, .05); border: 1px solid rgba(255, 248, 236, .2); transition: background .2s ease, border-color .2s ease; }
+.sup-opt:hover, .sup-opt:focus-visible { background: rgba(255, 248, 236, .1); border-color: rgba(255, 248, 236, .45); }
+.sup-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 248, 236, .12); color: #fff; }
+.sup-txt { display: grid; gap: 3px; }
+.sup-txt b { font-size: 16px; font-weight: 600; }
+.sup-txt small { font-size: 13px; line-height: 1.4; color: rgba(255, 248, 236, .65); }
+.sup-opt i { font-style: normal; font-size: 16px; color: rgba(255, 248, 236, .7); }
+.sup-member { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 248, 236, .14); }
+.sup-member p { margin: 0; font-size: 14px; color: rgba(255, 248, 236, .7); }
+.sup-back { margin-bottom: 10px; padding: 0; border: 0; background: none; color: rgba(255, 248, 236, .75); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.donate-pop .sup-step[hidden], .donate-pop .sup-card[hidden] { display: none !important; }
+.donate-pop .sup-card h2, .donate-pop .sup-pay h2 { font-size: clamp(22px, 2.2vw, 28px) !important; line-height: 1.2 !important; text-transform: none !important; letter-spacing: -.01em; }
+/* Footer top: the logo on its own line, then two boxes side by side: Join us | Support the artists */
+.foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; align-items: stretch; gap: 18px !important; }
+.foot-top .foot-brand { grid-column: 1 / -1; }
+.foot-top .foot-donate { margin-top: 0 !important; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.foot-top .foot-col.foot-join, .foot-top .foot-donate { height: 100%; box-sizing: border-box; }
+@media (max-width: 760px) { .foot-top { grid-template-columns: 1fr !important; } }
+/* Footer top, one row: logo | Join us | Support the artists */
+.foot-top { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) minmax(0, 1fr) !important; align-items: stretch; }
+.foot-top .foot-brand { grid-column: auto !important; align-self: start; }
+@media (max-width: 1000px) { .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .foot-top .foot-brand { grid-column: 1 / -1 !important; } }
+@media (max-width: 760px) { .foot-top { grid-template-columns: 1fr !important; } }
+/* Footer logo, a little bigger */
+footer .foot-logo img { height: auto !important; width: clamp(130px, 11vw, 170px) !important; }
+/* Footer partner logos: original colours on white tiles */
+footer .credit-logo, footer .credit-logo:has(img) { background: #fff !important; border: 1px solid rgba(255, 255, 255, .6) !important; }
+footer .credit:hover .credit-logo { background: #f4f1ec !important; }
+footer .credit-logo img, footer .credit-logo img[src*="elf"] { filter: none !important; }
+footer .credit-logo:has(img[src*="elf.svg"]) { width: auto !important; padding: 0 12px !important; }
+footer .credit-logo img[src*="elf.svg"] { width: auto !important; height: 34px !important; }
+footer .credit-logo:has(img[src*="embee"]) { width: auto !important; padding: 0 14px !important; }
+/* Footer: the Cultural partner row (Tridhara), above Managed by / Technology / Partnered */
+.foot-credits.foot-culture { padding-bottom: 0 !important; border-bottom: 0 !important; }
+.foot-culture + .foot-credits { margin-top: 18px !important; border-top: 0 !important; padding-top: 0 !important; }
+footer .credit-logo:has(img[src*="tridhara"]) { width: auto !important; padding: 0 12px !important; }
+footer .credit-logo img[src*="tridhara"] { width: auto !important; height: 38px !important; }
+/* Footer partners: all four in one row */
+.foot-credits.foot-credits4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 18px !important; align-items: start; }
+.foot-credits4 .credit { min-width: 0; gap: 10px; align-items: flex-start; }
+.foot-credits4 .credit-logo, .foot-credits4 .credit-logo:has(img) { height: 46px; padding: 0 8px !important; flex: none; }
+.foot-credits4 .credit-logo img[src*="elf.svg"], .foot-credits4 .credit-logo img[src*="tridhara"] { height: 30px !important; }
+.foot-credits4 .credit-logo img[src*="embee"] { height: 20px !important; }
+.foot-credits4 .credit-logo:has(img[src*="studio-1947"]) { width: 46px !important; padding: 0 !important; }
+.foot-credits4 .credit-text small { font-size: 11px; line-height: 1.3; }
+.foot-credits4 .credit-text b { font-size: 14px; line-height: 1.25; }
+.foot-credits4 .credit-tag { font-size: 11px; line-height: 1.3; }
+@media (max-width: 1100px) { .foot-credits.foot-credits4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .foot-credits.foot-credits4 { grid-template-columns: 1fr; } }
+.foot-credits4 .credit-logo img[src*="elf.svg"] { height: 22px !important; }
+.foot-credits4 .credit-logo img[src*="tridhara"] { height: 32px !important; }
+.foot-credits4 .credit-text { min-width: 0; }
+footer .credit-logo:has(img[src*="elf-light"]) { width: auto !important; padding: 0 10px !important; }
+.foot-credits4 .credit-logo img[src*="elf-light"] { width: auto !important; height: 26px !important; filter: none !important; }
+/* Footer background: the same water video as the home hero, in the same black and white */
+.foot-video { opacity: .2 !important; filter: grayscale(1) !important; }
+/* Footer: a soft light glare along its top edge, so the footer reads as its own part of the page */
+footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 220px; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 100% at 50% 0%, rgba(255, 236, 200, .16), rgba(255, 236, 200, 0) 70%),
+    linear-gradient(to bottom, rgba(255, 248, 236, .06), rgba(255, 248, 236, 0));
+}
+footer::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 248, 236, 0), rgba(255, 240, 210, .55) 50%, rgba(255, 248, 236, 0));
+}
+footer > .wrap { position: relative; z-index: 2; }
+/* Footer partners, standardised: equal logo tiles, then role / name / one short line in the same sizes for all four */
+.foot-credits4 .credit { align-items: center; gap: 12px; }
+.foot-credits4 .credit-logo, .foot-credits4 .credit-logo:has(img) { width: 104px !important; height: 50px !important; padding: 0 8px !important; flex: none; }
+.foot-credits4 .credit-logo img { max-width: 88px !important; width: auto !important; height: auto !important; max-height: 34px !important; }
+.foot-credits4 .credit-logo img[src*="studio-1947"] { max-height: 32px !important; }
+.foot-credits4 .credit-text { display: grid; gap: 2px; min-width: 0; }
+.foot-credits4 .credit-text small { font-size: 10.5px !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 248, 236, .6) !important; line-height: 1.3 !important; }
+.foot-credits4 .credit-text b { font-size: 14.5px !important; font-weight: 600; line-height: 1.25 !important; color: #fff; }
+.foot-credits4 .credit-tag { font-size: 12px !important; font-style: normal !important; line-height: 1.3 !important; color: rgba(255, 248, 236, .6) !important; margin: 0 !important; }
+.foot-credits4 .credit-logo:has(img[src*="studio-1947"]) { width: 104px !important; padding: 0 8px !important; }
+/* Footer: breathing room between the footer content (partners) and the music player on the water below */
+footer, body.at-foot footer, body.sg-has.at-foot footer { padding-bottom: 150px !important; }
+/* Single artist page: no "Artists" banner, just the top bar above the profile */
+header.profile-head { padding-top: calc(22px + var(--bar) + 8px) !important; padding-bottom: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; }
+header.profile-head > :not(.nav) { display: none !important; }
+header.profile-head::before, header.profile-head::after { display: none !important; }
+@media (max-width: 600px) { header.profile-head { padding-top: calc(22px + var(--mbar, 44px) + 8px) !important; } }
+/* Footer top: a narrower logo column so the Join us box reaches further left */
+.foot-top { grid-template-columns: minmax(0, .45fr) minmax(0, 1.55fr) minmax(0, 1fr) !important; }
+@media (max-width: 1000px) { .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 760px) { .foot-top { grid-template-columns: 1fr !important; } }
+/* Footer: the Studio 1947 logo in a square white tile */
+.foot-credits4 .credit-logo:has(img[src*="studio-1947"]) { width: 50px !important; height: 50px !important; padding: 0 !important; }
+.foot-credits4 .credit-logo img[src*="studio-1947"] { max-width: 34px !important; max-height: 34px !important; }
+/* Studio 1947 back in the same white rectangle as the other partner logos */
+.foot-credits4 .credit-logo:has(img[src*="studio-1947"]) { width: 104px !important; height: 50px !important; padding: 0 8px !important; background: #fff !important; }
+/* Footer partner tiles: same height, width fitting each logo (with even padding) */
+.foot-credits4 .credit-logo, .foot-credits4 .credit-logo:has(img), .foot-credits4 .credit-logo:has(img[src*="studio-1947"]) { width: auto !important; min-width: 50px; height: 50px !important; padding: 0 12px !important; }
+.foot-credits4 .credit-logo img { max-width: none !important; width: auto !important; height: 30px !important; max-height: none !important; }
+.foot-credits4 .credit-logo img[src*="embee"] { height: 24px !important; }
+.foot-credits4 .credit-logo img[src*="elf-light"] { height: 28px !important; }
+.foot-credits4 .credit-logo img[src*="studio-1947"] { height: 30px !important; }
+.foot-credits4 .credit-logo img[src*="elf-light"] { height: 22px !important; }
+/* Bengali matches the English weight everywhere: a Bengali word is as bold as the English it stands for
+   (headings, menu, buttons, names), and regular in body text. Anek Bangla is loaded at 400, 500 and 600. */
+.bn, .bn:not(p), p.bn, [lang="bn"] { font-weight: inherit !important; }
+html[data-lang="bn"] h1, html[data-lang="bn"] h2, html[data-lang="bn"] h3, html[data-lang="bn"] b, html[data-lang="bn"] strong,
+html[data-lang="bn"] .btn, html[data-lang="bn"] #menu a, html[data-lang="bn"] .eyebrow, html[data-lang="bn"] .tag { font-family: "Anek Bangla", "Google Sans Flex", sans-serif; }
+/* Bengali view: a Bengali twin stands in for its English text at the same size, weight and colour,
+   so headings, menu items, labels and names keep the proportions of the English design */
+html[data-lang="bn"] .i18n-en + .bn, html[data-lang="bn"] .i18n-en + [lang="bn"],
+html[data-lang="bn"] #menu a .bn, html[data-lang="bn"] .eyebrow .bn, html[data-lang="bn"] h1 .bn, html[data-lang="bn"] h2 .bn, html[data-lang="bn"] h3 .bn {
+  font-size: 1em !important; color: inherit !important; margin: 0 !important; letter-spacing: 0 !important; display: inline !important; opacity: 1 !important;
+  text-transform: none;
+}
+/* Anek Bangla reads a little smaller than Google Sans Flex at the same size: nudge it up so the two look the same */
+html[data-lang="bn"] body { font-size-adjust: none; }
+html[data-lang="bn"] #menu a { font-size: clamp(36px, 6vw, 80px); line-height: 1.25; }
+/* Directory hero: a heading at the top left of the picture, with the Block filter under it (no longer in the top bar) */
+.hero .dir-hero-text { position: absolute; z-index: 6; left: var(--gutter); top: calc(22px + var(--bar) + 40px); max-width: min(560px, calc(100% - 2 * var(--gutter))); }
+.hero .dir-hero-text .eyebrow { margin-bottom: 8px; }
+.hero .dir-hero-text h1 { margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: .95; font-weight: 600; letter-spacing: -.03em; text-transform: uppercase; color: var(--paper, #f4ede2); }
+.hero .dir-hero-text .lede { margin: 14px 0 0; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.5; color: rgba(255, 248, 236, .8); }
+@media (min-width: 701px) {
+  .hero .dir-hero-text .hero-filter, body.sg-on:not(.sg-card-seen):not(.at-foot):has(.hero .hero-filter) .hero .hero-filter {
+    position: static !important; transform: none !important; left: auto !important; right: auto !important; top: auto !important;
+    margin-top: 22px !important; display: inline-flex; z-index: auto;
+  }
+  body.scrolled .hero .hero-filter { background: rgba(30, 27, 24, .55) !important; border-color: rgba(255, 248, 236, .3) !important; }
+}
+@media (max-width: 700px) {
+  .hero .dir-hero-text { top: calc(22px + var(--mbar, 44px) + 24px); }
+  .hero .dir-hero-text .hero-filter { position: static !important; margin-top: 16px; left: auto; right: auto; }
+}

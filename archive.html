@@ -21,11 +21,16 @@
   <canvas id="water" aria-hidden="true"></canvas>
   <!-- Trial: artists pinned to the mangrove islands. A thin line rises to a dot; hovering the dot names the artist. -->
   <div class="pins" id="pins"></div>
-  <!-- Filter: pick a block (grouped by district in the list); its panchayats then appear as dots around it -->
+  <!-- Hero heading, with the Block filter under it: pick a block and its panchayats appear as pins on the picture -->
+  <div class="dir-hero-text">
+    <div class="eyebrow">Blocks and panchayats <span class="bn" lang="bn">ব্লক ও পঞ্চায়েত</span></div>
+    <h1>Directory <span class="bn" lang="bn">আখড়া</span></h1>
+    <p class="lede">The artists of the Sundarbans, block by block and panchayat by panchayat. Pick a block to see its panchayats on the islands below.</p>
   <div class="hero-filter" role="group" aria-label="Show a district or block on the map">
     <select id="fDistrict" hidden aria-hidden="true" tabindex="-1"><option value="">All districts</option></select>   <!-- kept for the script; districts now show inside the Block list -->
     <label><span>Block</span><select id="fBlock"><option value="">All blocks</option></select></label>
     <button type="button" class="hero-filter-reset" id="fReset" hidden>Show all</button>
+  </div>
   </div>
   <svg class="gp-lines" id="gpLines" aria-hidden="true"></svg>
   <div class="gp-dots" id="gpDots"></div>
@@ -66,56 +71,14 @@
   </section>
 
   <!-- Moved here from the home page on 2026-12-10 -->
-  <section class="voices" id="voices">
+  <!-- Artists: everyone, with a filter by tradition (this used to be the separate Artists page) -->
+  <section class="section voices dir-artists" id="artists">
     <div class="wrap">
-      <div class="eyebrow" style="margin-bottom:24px">Voices of the delta</div>
-      <!-- A row that slides sideways. It starts with these four; the script below adds every other artist. -->
-      <div class="rail">
-      <button class="rail-arrow prev" id="railPrev" aria-label="Previous artists">‹</button>
-      <button class="rail-arrow next" id="railNext" aria-label="More artists">›</button>
-      <div class="glass-grid rail-track" id="rail">
-        <a class="glass" href="artists.html">
-          <div class="thumb">
-            <img loading="lazy" src="img/artists/bishnupada-sarkar.png" alt="Bishnupada Sarkar">
-            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
-          </div>
-          <span class="tag">Bhatiyali</span>
-          <h3>Bishnupada Sarkar</h3>
-          <span class="bn">বিষ্ণুপদ সরকার</span>
-          <span class="place">Kalitala</span>
-        </a>
-        <a class="glass" href="artists.html">
-          <div class="thumb">
-            <img loading="lazy" src="img/artists/nur-hussain-gazi.png" alt="Nur Hussain Gazi">
-            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
-          </div>
-          <span class="tag">Lokgeet</span>
-          <h3>Nur Hussain Gazi</h3>
-          <span class="bn">নুর হোসেন গাজি</span>
-          <span class="place">Parghumti</span>
-        </a>
-        <a class="glass" href="artists.html">
-          <div class="thumb">
-            <img loading="lazy" src="img/artists/prabir-mondal.png" alt="Prabir Mondal">
-            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
-          </div>
-          <span class="tag">Palagaan</span>
-          <h3>Prabir Mondal</h3>
-          <span class="bn">প্রবীর মণ্ডল</span>
-          <span class="place">Kalitala</span>
-        </a>
-        <a class="glass" href="artists.html">
-          <div class="thumb">
-            <img loading="lazy" src="img/artists/aparna-sarkar-baidya.png" alt="Aparna Sarkar Baidya">
-            <span class="play"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L3.42.7a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg></span>
-          </div>
-          <span class="tag">Baul</span>
-          <h3>Aparna Sarkar Baidya</h3>
-          <span class="bn">অপর্ণা সরকার বৈদ্য</span>
-          <span class="place">South Pathgada</span>
-        </a>
-      </div>
-      </div>
+      <div class="eyebrow">Artists <span class="bn" lang="bn">সুন্দরগানের শিল্পী</span></div>
+      <h2 class="dir-artists-title">The voices of the delta</h2>
+      <div class="chips" id="artChips"></div>
+      <p class="count" id="artCount">Loading artists…</p>
+      <div class="glass-grid art-grid" id="artGrid"></div>
     </div>
   </section>
 
@@ -189,7 +152,7 @@
 
       <form class="join-card" id="donateForm" novalidate>
         <div class="eyebrow">Support</div>
-        <h2>Donate</h2>
+        <h2>Support</h2>
         <p class="join-lede">Your gift goes to the artists of the Sundarbans. <a href="impact.html">See where the money goes →</a></p>
         <div class="chips join-amounts" id="amounts" aria-label="Amount in rupees">
           <button type="button" class="chip" aria-pressed="false" data-amount="500">₹500</button>
@@ -199,7 +162,7 @@
         </div>
         <label>Or another amount (₹)<input type="number" name="amount" id="amount" min="50" step="50" inputmode="numeric" placeholder="1000"></label>
         <div class="join-row">
-          <button class="btn" type="submit" id="donateBtn">Donate ₹1,000</button>
+          <button class="btn" type="submit" id="donateBtn">Support ₹1,000</button>
         </div>
         <p class="join-msg" id="donateMsg" role="status"></p>
       </form>
@@ -240,7 +203,7 @@ window.SGSearchLanded = function () {
   var norm = function (t) { return String(t || '').toLowerCase().replace(/[^a-z]/g, '').replace(/sh/g, 's').replace(/th/g, 't').replace(/o/g, 'a'); };
   function artistsIn(block, gpName) {
     var g = norm(gpName);
-    return people.filter(function (a) { return a.block === block && (norm(a.village).indexOf(g) > -1 || norm(a.post).indexOf(g) > -1); });
+    return people.filter(function (a) { return a.block === block && (a.gp ? a.gp === gpName : (norm(a.village).indexOf(g) > -1 || norm(a.post).indexOf(g) > -1)); });   // a.gp: the artist's panchayat (data/artists-public.json)
   }
   Promise.all([fetch('data/blocks.json').then(function (r) { return r.json(); }), SG.people()]).then(function (r) {
     var b = r[0]; people = r[1] || [];
@@ -386,7 +349,7 @@ window.SGAvatar = function (name, img, cls) {
       var norm = function (t) { return String(t || '').toLowerCase().replace(/[^a-z]/g, '').replace(/sh/g, 's').replace(/th/g, 't').replace(/o/g, 'a'); };
       card.insertAdjacentHTML('beforeend', '<div class="gp-map" aria-label="Panchayats of ' + FOCUS + '">' +
         hz.panchayats.map(function (g) {
-          var gn = norm(g.name), who = r[2].filter(function (a) { return a.block === FOCUS && (norm(a.village).indexOf(gn) > -1 || norm(a.post).indexOf(gn) > -1); }).length;
+          var gn = norm(g.name), who = r[2].filter(function (a) { return a.block === FOCUS && (a.gp ? a.gp === g.name : (norm(a.village).indexOf(gn) > -1 || norm(a.post).indexOf(gn) > -1)); }).length;
           return '<a class="gp-mark' + (g.src === 'approx' ? ' approx' : '') + '" data-gp="' + slug(g.name) + '" data-x="' + g.at[0] + '" data-y="' + g.at[1] + '" href="#gp-' + slug(g.name) + '">' +
             '<i></i><span>' + SG.esc(g.name) + (who ? ' {' + who + '}' : '') + '</span></a>';
         }).join('') + '<small class="gp-map-note">Hingalganj block outline: OpenStreetMap. Dashed dots: approximate places.</small></div>');
@@ -445,7 +408,7 @@ window.SGAvatar = function (name, img, cls) {
     var face = {}, people = r[2] || [];
     // a panchayat's artists, matched by name against each artist's village and post office (spellings vary)
     var normG = function (t) { return String(t || '').toLowerCase().replace(/[^a-z]/g, '').replace(/sh/g, 's').replace(/th/g, 't').replace(/o/g, 'a'); };
-    function inGp(block, gpName) { var g = normG(gpName); return people.filter(function (a) { return a.block === block && (normG(a.village).indexOf(g) > -1 || normG(a.post).indexOf(g) > -1); }); }
+    function inGp(block, gpName) { var g = normG(gpName); return people.filter(function (a) { return a.block === block && (a.gp ? a.gp === gpName : (normG(a.village).indexOf(g) > -1 || normG(a.post).indexOf(g) > -1)); }); }
     r[2].forEach(function (a) { artists[a.block] = (artists[a.block] || 0) + 1; if (!face[a.block] && a.image) face[a.block] = SG.photo(a.image, 160, 160); });
 
     var districts = [];
@@ -527,38 +490,42 @@ window.SGAvatar = function (name, img, cls) {
   }).catch(function () { count.textContent = 'Could not load the directory. Please refresh.'; });
 })();
 
-/* Voices of the delta: every artist in one sideways row, with arrows at the left and right */
+/* Artists: every artist as a card (photo, tradition, name, place, years of singing), filtered by tradition */
 (function () {
-  var rail = document.getElementById('rail'), prev = document.getElementById('railPrev'), next = document.getElementById('railNext');
-  function edges() {                                        // dim an arrow when there is nothing more that way
-    prev.disabled = rail.scrollLeft < 8;
-    next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+  var grid = document.getElementById('artGrid'), chips = document.getElementById('artChips'), count = document.getElementById('artCount'); if (!grid) return;
+  var esc = SG.esc, label = SG.label;
+  var PIN = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var NOTE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  function card(a) {
+    return '<a class="glass story" href="artists.html?artist=' + encodeURIComponent(a.name) + '" data-genre="' + esc(a.genre) + '">' +
+      '<div class="thumb"><img loading="lazy" src="' + esc(SG.photo(a.image, 600, 750)) + '" alt="' + esc(a.name) + '"></div>' +
+      '<span class="tag">' + esc(label(a.genre)) + '</span>' +
+      '<h3>' + esc(a.name) + (a.nameBn ? '<span class="bn" lang="bn">' + esc(a.nameBn) + '</span>' : '') + '</h3>' +
+      '<p class="excerpt">' + esc(a.about) + '</p>' +
+      '<div class="story-meta">' +
+        (a.village ? '<span class="sm-item">' + PIN + esc(a.village) + (a.block ? ', ' + esc(a.block) : '') + '</span>' : '') +
+        (a.years ? '<span class="sm-item">' + NOTE + a.years + ' years of singing</span>' : '') +
+      '</div>' +
+      '<span class="more">Know their story ↗</span></a>';
   }
-  function slide(dir) { rail.scrollBy({ left: dir * rail.clientWidth, behavior: 'smooth' }); }
-  prev.addEventListener('click', function () { slide(-1); });
-  next.addEventListener('click', function () { slide(1); });
-  rail.addEventListener('scroll', edges, { passive: true });
-
-  Promise.all([SG.people(), SG.load()]).then(function (r) {
-    var sings = {}, shown = {};
-    r[1].forEach(function (s) { sings[s.artist] = true; });
-    rail.querySelectorAll('h3').forEach(function (h) { shown[h.textContent.trim()] = true; });   // the four already there
-    rail.insertAdjacentHTML('beforeend', r[0].filter(function (a) { return !shown[a.name]; }).map(function (a) {
-      return '<a class="glass" data-artist="' + SG.esc(a.name) + '" href="artists.html?artist=' + encodeURIComponent(a.name) + '">' +
-        '<div class="thumb"><img loading="lazy" src="' + SG.esc(SG.photo(a.image, 600, 750)) + '" alt="' + SG.esc(a.name) + '">' +
-        (sings[a.name] ? '<span class="play">' + SG.icons.play + '</span>' : '') + '</div>' +
-        '<span class="tag">' + SG.esc(SG.label(a.genre)) + '</span>' +
-        '<h3>' + SG.esc(a.name) + '</h3>' +
-        '<span class="bn" lang="bn">' + SG.esc(a.nameBn) + '</span>' +
-        '<span class="place">' + SG.esc(a.village) + '</span>' +
-        '</a>';
-    }).join(''));
-    rail.querySelectorAll('a.glass').forEach(function (c) {  // each card opens its own artist's profile
-      var h = c.querySelector('h3'); if (h) c.href = 'artists.html?artist=' + encodeURIComponent(h.textContent.trim());
-    });
-    SG.paint(); edges();
-  });
-  edges();
+  SG.people().then(function (artists) {
+    var n = {};
+    artists.forEach(function (x) { n[x.genre] = (n[x.genre] || 0) + 1; });
+    chips.innerHTML = '<button class="chip" data-genre="">All <small>' + artists.length + '</small></button>' +
+      Object.keys(n).sort(function (x, y) { return n[y] - n[x]; }).map(function (g) {
+        return '<button class="chip" data-genre="' + esc(g) + '">' + esc(label(g)) + ' <small>' + n[g] + '</small></button>';
+      }).join('');
+    grid.innerHTML = artists.map(card).join('');
+    function filter(genre) {
+      var shown = 0;
+      grid.querySelectorAll('.glass').forEach(function (el) { var ok = !genre || el.dataset.genre === genre; el.hidden = !ok; if (ok) shown++; });
+      chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.genre === (genre || '')); });
+      count.textContent = shown + (shown === 1 ? ' artist' : ' artists');
+    }
+    chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) filter(c.dataset.genre); });
+    filter('');
+    if (location.hash === '#artists') document.getElementById('artists').scrollIntoView();
+  }).catch(function () { count.textContent = 'Could not load the artists. Please refresh.'; });
 })();
 
 /* Know the artist: four big cards shown one at a time. Sabita, Bishnupada and Atiyar always; one more picked at random. */

@@ -23,10 +23,9 @@
   <div class="wrap home-grid">
     <div class="home-text">
       <img class="hero-logo" src="img/sundargaan-logo.svg" alt="Sundargaan সুন্দরগান" width="395" height="302">
-      <h1>Songs of the<br><em>Sundarbans</em></h1>
+      <h1 class="hero-line" data-bn="জীবন, কাজ, বিশ্বাস আর টিকে থাকার গান<br>বিশ্বের বৃহত্তম ম্যানগ্রোভ অরণ্যে<br>গাইছেন <em>সুন্দরবনের</em> শিল্পীরা">Songs about life, work, faith and survival<br>in the largest mangrove forest of the world<br>by artists from <em>Sundarbans</em></h1>
       <div class="home-actions">
-        <a class="btn btn-go" href="artists.html">Meet the artists <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn ghost btn-go" href="audition.html">Apply for an audition <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-go" href="archive.html">Directory <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
     <!-- Hero cards: four songs, set in FEATURED in the script below. -->
@@ -35,6 +34,15 @@
 </header>
 
 <main>
+  <!-- Artists of the day: four artists (two men, two women) chosen by the date, so everyone sees the same four all day and new ones tomorrow -->
+  <section class="section featured" id="featured">
+    <div class="wrap">
+      <div class="teaser-head">
+        <div><div class="eyebrow">Artists of the day <span class="bn" lang="bn">আজকের শিল্পী</span></div></div>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </section>
   <!-- Know the artist: four artists, each on a card. Three are fixed, the fourth changes on every visit. -->
   <section class="section voices" id="meet">
     <div class="wrap">
@@ -67,7 +75,7 @@
     <div class="wrap">
       <div class="teaser-head">
         <div><div class="eyebrow">Artists <span class="bn" lang="bn">সুন্দরগানের শিল্পী</span></div><h2>The voices of the delta</h2></div>
-        <a class="btn ghost" href="artists.html">Meet all the artists →</a>
+        <a class="btn ghost" href="archive.html#artists">Meet all the artists →</a>
       </div>
       <div class="drift" id="homeArtists"></div>
     </div>
@@ -181,7 +189,7 @@
       '<img loading="lazy" src="' + e(SG.photo(s.image, 480, 480)) + '" alt="' + e(s.artist) + '">' +
       '<span class="bento-kind">Song</span>' +
       '<button class="play bento-play" aria-label="Play ' + e(s.title) + '">' + SG.icons.play + '</button>' +
-      '<div class="bento-text"><img class="bento-cover" loading="lazy" src="' + e(SG.photo(s.image, 96, 96)) + '" alt=""><b>' + e(s.title) + '</b><span>' + e(s.artist) + '</span></div>' +
+      '<div class="bento-text"><img class="bento-cover" loading="lazy" src="' + e(SG.photo(s.image, 96, 96)) + '" alt=""><b>' + e(s.title) + '</b><span>' + e(s.artist) + (s.artistBn ? '<span class="bn" lang="bn">' + e(s.artistBn) + '</span>' : '') + '</span></div>' +
     '</article>';
   }
   SG.load().then(function (songs) {
@@ -237,6 +245,28 @@
     t.classList.add('on');
     t.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.dataset.video) +
       '?autoplay=1&rel=0" title="Sundargaan video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
+})();
+
+/* Artists of the day: four (man, woman, man, woman) chosen by today's date; each opens their story */
+(function () {
+  var box = document.getElementById('featuredGrid'); if (!box) return;
+  SG.people().then(function (list) {
+    // two men and two women, picked at random, shown alternately: man, woman, man, woman
+    // a random number that is the same all day (seeded by today's date), so the four change once a day
+    var d = new Date(), seed = d.getFullYear() * 1000 + Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var take = function (g) { var p = list.filter(function (a) { return a.image && a.gender === g; }).sort(function (x, y) { return x.name < y.name ? -1 : 1; }), out = []; while (p.length && out.length < 2) out.push(p.splice(Math.floor(rnd() * p.length), 1)[0]); return out; };
+    var men = take('male'), women = take('female'), picks = [];
+    for (var i = 0; i < 2; i++) { if (men[i]) picks.push(men[i]); if (women[i]) picks.push(women[i]); }
+    box.innerHTML = picks.map(function (a) {
+      return '<a class="glass feat" href="artists.html?artist=' + encodeURIComponent(a.name) + '">' +
+        '<div class="thumb"><img loading="lazy" src="' + SG.esc(SG.photo(a.image, 600, 750)) + '" alt="' + SG.esc(a.name) + '"></div>' +
+        '<span class="tag">' + SG.esc(SG.label(a.genre)) + '</span>' +
+        '<h3>' + SG.esc(a.name) + (a.nameBn ? '<span class="bn" lang="bn">' + SG.esc(a.nameBn) + '</span>' : '') + '</h3>' +
+        '<span class="place">' + SG.esc(a.village) + (a.villageBn ? '<span class="bn" lang="bn">' + SG.esc(a.villageBn) + '</span>' : '') + '</span>' +
+        '<span class="more">Know their story ↗</span></a>';
+    }).join('');
   });
 })();
 

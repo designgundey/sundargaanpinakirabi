@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Our story: a riverside village, a country boat, and songs rising into the air -->
+  <g stroke="#7fd0c8">
+    <path d="M0 330 C70 314 140 346 210 330 S350 314 420 330 S530 346 600 326"/>
+    <path d="M0 352 C80 338 150 368 230 352 S380 338 450 352 S550 366 600 348" opacity=".7"/>
+    <path d="M0 374 C90 360 160 388 250 374 S400 360 470 374 S560 386 600 370" opacity=".45"/>
+  </g>
+  <!-- huts on the bank -->
+  <g stroke="#d68a4f">
+    <path d="M60 300 V252 L100 222 L140 252 V300 Z"/><path d="M52 258 L100 214 L148 258"/><path d="M88 300 V272 H112 V300"/>
+    <path d="M160 300 V264 L190 242 L220 264 V300 Z"/><path d="M154 268 L190 236 L226 268"/>
+    <path d="M30 300 H250"/>
+  </g>
+  <!-- a palm and a mangrove -->
+  <g stroke="#cdbcf2">
+    <path d="M272 300 C270 250 276 210 286 178"/><path d="M286 178 C262 170 246 176 236 188"/><path d="M286 178 C304 160 322 160 336 168"/><path d="M286 178 C282 156 290 140 304 132"/><path d="M286 178 C270 160 252 156 240 160"/>
+  </g>
+  <!-- the boat with its boatman -->
+  <g stroke="#f4ede2">
+    <path d="M340 318 C360 334 400 340 450 340 C500 340 530 332 552 312"/><path d="M340 318 C380 326 500 328 552 312"/>
+    <circle cx="512" cy="262" r="7"/><path d="M512 270 V302 M512 302 L504 318 M512 302 L520 318 M512 280 L528 290"/><path d="M528 290 L560 360"/>
+  </g>
+  <!-- songs rising -->
+  <g stroke="#d68a4f">
+    <path d="M400 230 V196 L426 190 V222"/><circle cx="394" cy="232" r="6"/><circle cx="420" cy="224" r="6"/>
+    <path d="M456 176 V150"/><circle cx="450" cy="178" r="6"/><path d="M456 150 C464 152 468 158 466 166"/>
+    <path d="M360 170 C390 150 420 160 440 130 S490 110 520 90" stroke="#cdbcf2" stroke-dasharray="2 8"/>
+  </g>
+</svg>

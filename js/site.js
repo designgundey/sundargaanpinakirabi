@@ -50,7 +50,6 @@
 
   var MENU = [
     ['about.html', 'About', 'সুন্দরগান'],
-    ['artists.html', 'Artists', 'সুন্দরগানের শিল্পী'],
     ['archive.html', 'Directory', 'আখড়া']
     // Hidden for now (user, 2026-12-10). Put it back to show U & Impact in the menu and footer again:
     // ['impact.html', 'U &amp; Impact', 'আমার গান : আপনার গান : সুন্দরগান']
@@ -113,11 +112,11 @@
       '<div class="left">' +
         // Home button (the Sundargaan logo): appears once you are away from the top of the home page (styled in css/pages.css)
         '<a class="home" href="index.html" aria-label="Sundargaan home" title="Home"><img class="home-mark" src="img/favicon.svg" alt="" width="64" height="64"><img class="home-full" src="img/sundargaan-logo.svg" alt="" width="395" height="302"></a>' +
-        '<button class="find" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="search"><span id="findIcon">' + ICON.search + '</span><span class="txt">Search <span class="word" id="findWord">Sundargaan</span></span></button>' +
+        '<button class="find" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="search"><span id="findIcon">' + ICON.search + '</span><span class="txt">Search</span></button>' +
       '</div>' +
       '<div class="right">' +
         '<button class="now-min" id="nowMin">Minimise' + ICON.back + '</button>' +
-        '<button class="login" type="button" id="donateTop" aria-haspopup="dialog">Donate</button>' +   // opens the donate popup; Log in is inside the menu
+        '<button class="login" type="button" id="donateTop" aria-haspopup="dialog">Support</button>' +   // opens the donate popup; Log in is inside the menu
         '<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>' +
       '</div>' +
       '<ul id="menu">' + MENU.map(function (m) {
@@ -125,7 +124,7 @@
           m[1] + ' <span class="bn" lang="bn">' + m[2] + '</span></a></li>';
       }).join('') +
         // One menu item for both; it opens the Sign in window (js/members.js)
-        '<li class="menu-donate"><a href="#" id="donateMenu">Donate <span class="bn" lang="bn">দান করুন</span></a></li>' +   // opens the donate popup
+        '<li class="menu-donate"><a href="#" id="donateMenu">Support <span class="bn" lang="bn">সমর্থন করুন</span></a></li>' +   // opens the donate popup
         '<li class="menu-login" hidden><a href="archive.html#join">Login &amp; Signup <span class="bn" lang="bn">লগইন ও সাইন আপ</span></a></li>' +
       '</ul>' +
       '<div class="search-panel" id="search">' +
@@ -135,12 +134,7 @@
         '<ul class="songs mini" id="sgResults"></ul>' +
       '</div>';
 
-    // "Search" stays; the word after it blinks through what can be searched
-    var WORDS = ['Sundargaan', 'Songs', 'Artists', 'People'], wi = 0, word = $('findWord');
-    setInterval(function () {
-      word.classList.add('off');
-      setTimeout(function () { wi = (wi + 1) % WORDS.length; word.textContent = WORDS[wi]; word.classList.remove('off'); }, 380);
-    }, 2400);
+    // The search box just says "Search" (no changing word)
 
     // "Log in" and "Sign up" in the menu open the Sign in window from js/members.js (its top-bar button is hidden)
     nav.querySelectorAll('.menu-login a').forEach(function (ml) { ml.addEventListener('click', function (e) {
@@ -163,25 +157,61 @@
       if (!dlg) {
         dlg = document.createElement('dialog');
         dlg.className = 'donate-pop'; dlg.id = 'donatePop'; dlg.setAttribute('aria-labelledby', 'donatePopTitle');
+        // First the choice (an event, an artist, an initiative, or becoming a member); then the amount for that choice
+        var OPT = [
+          ['event', 'Support an event', 'A gathering, a performance or a festival in the villages', 'M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 13l2 2 4-4'],
+          ['artist', 'Support an artist', 'Help a folk singer keep singing: their songs, instruments and livelihood', 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6'],
+          ['initiative', 'Support an initiative', 'Such as a panchayat gurukul, where young people learn from the masters', 'M3 10l9-6 9 6M5 9.5V20h14V9.5M10 20v-5h4v5']
+        ];
         dlg.innerHTML =
-          '<form class="join-card" novalidate>' +
+          '<div class="join-card sup-card">' +
             '<button class="pop-close" type="button" aria-label="Close">×</button>' +
+            '<div class="sup-step sup-choose">' +
+              '<div class="eyebrow">Support</div>' +
+              '<h2 id="donatePopTitle">How would you like to support?</h2>' +
+              '<div class="sup-options">' + OPT.map(function (o) {
+                return '<button type="button" class="sup-opt" data-for="' + o[0] + '"><span class="sup-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="' + o[3] + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+                  '<span class="sup-txt"><b>' + o[1] + '</b><small>' + o[2] + '</small></span><i aria-hidden="true">↗</i></button>';
+              }).join('') + '</div>' +
+              '<div class="sup-member"><p>Or stay with Sundargaan all year round.</p><button type="button" class="btn sup-join">Become a member</button></div>' +
+            '</div>' +
+          '</div>' +
+          '<form class="join-card sup-step sup-pay" novalidate hidden>' +
+            '<button class="pop-close" type="button" aria-label="Close">×</button>' +
+            '<button type="button" class="sup-back">← All ways to support</button>' +
             '<div class="eyebrow">Support</div>' +
-            '<h2 id="donatePopTitle">Donate</h2>' +
-            '<p class="join-lede">Your gift goes to the artists of the Sundarbans. <a href="impact.html">See where the money goes →</a></p>' +
+            '<h2 class="sup-title">Support</h2>' +
+            '<input type="hidden" name="purpose" value="">' +
+            '<p class="join-lede">Your gift goes to the artists of the Sundarbans.</p>' +
             '<div class="chips join-amounts" aria-label="Amount in rupees">' +
               [500, 1000, 2500, 5000].map(function (n) {
                 return '<button type="button" class="chip" aria-pressed="' + (n === 1000) + '" data-amount="' + n + '">₹' + n.toLocaleString('en-IN') + '</button>';
               }).join('') +
             '</div>' +
             '<label>Or another amount (₹)<input type="number" name="amount" min="50" step="50" inputmode="numeric" placeholder="1000"></label>' +
-            '<div class="join-row"><button class="btn" type="submit">Donate ₹1,000</button></div>' +
+            '<div class="join-row"><button class="btn" type="submit">Support ₹1,000</button></div>' +
             '<p class="join-msg" role="status"></p>' +
           '</form>';
         document.body.appendChild(dlg);
-        dlg.querySelector('.pop-close').addEventListener('click', function () { dlg.close(); });
+        var choose = dlg.querySelector('.sup-card'), pay = dlg.querySelector('.sup-pay');
+        dlg.querySelectorAll('.pop-close').forEach(function (x) { x.addEventListener('click', function () { dlg.close(); }); });
+        dlg.addEventListener('close', function () { choose.hidden = false; pay.hidden = true; });          // next time, start at the choice again
+        dlg.querySelectorAll('.sup-opt').forEach(function (o) {
+          o.addEventListener('click', function () {
+            pay.querySelector('.sup-title').textContent = o.querySelector('b').textContent;
+            pay.querySelector('[name="purpose"]').value = o.dataset.for;
+            choose.hidden = true; pay.hidden = false;
+          });
+        });
+        dlg.querySelector('.sup-back').addEventListener('click', function () { choose.hidden = false; pay.hidden = true; });
+        // Become a member: the sign-in window where there is one, otherwise the members' section of the Directory
+        dlg.querySelector('.sup-join').addEventListener('click', function () {
+          dlg.close();
+          var acc = document.getElementById('accountBtn');
+          if (acc) acc.click(); else location.href = 'archive.html#join';
+        });
         dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // click outside the card closes it
-        var wire = function () { SGDonate(dlg.querySelector('form')); };
+        var wire = function () { SGDonate(pay); };
         if (window.SGDonate) wire();
         else { var sc = document.createElement('script'); sc.src = 'js/members.js'; sc.onload = wire; document.head.appendChild(sc); }
       }
@@ -207,7 +237,7 @@
     var PAGES = [
       ['index.html', 'Home', 'Sundargaan songs of the Sundarbans mangroves rivers tide philosophy art livelihood community at cost'],
       ['about.html', 'About', 'who we are living archive cultural platform team people partners Pinaki Roy Eco Logical Foundation ELF Rabiul Islam Studio 1947 Iman Chakraborty Palash Mondal Sundarbaan Unayan Bhavan Abir Chakroborty mission Embee partners supporters hosted managed team সুন্দরগান'],
-      ['artists.html', 'Artists', 'singers musicians folk artists bhatiyali baul lokgeet palagaan voices সুন্দরগানের শিল্পী'],
+      ['archive.html#artists', 'Artists', 'singers musicians folk artists bhatiyali baul lokgeet palagaan voices সুন্দরগানের শিল্পী'],
       ['archive.html', 'Artist Directory', 'directory blocks panchayats gram panchayat GP districts North South 24 Parganas map art forms artefacts instruments dhol khanjani dotara villages records documentation voices know the artist follow join us member login sign in donate donation আখড়া'],
       // ['impact.html', 'U & Impact', 'money funds donate support contribution transparency CSR corporate social responsibility emergency fund learning space panchayat festival artist retreat dotara voting awards pin code donor circle membership rates at cost overheads 60% artist support community culture Chorcha Kendra music festival Gurukul Academy insurance health streaming YouTube booking আমার গান আপনার গান'],
       ['listen.html', 'Listen', 'songs music play player all songs গান শুনুন'],
@@ -293,13 +323,12 @@
 
   if (footer) {
     // River video behind the footer at 20% opacity. It only loads when the footer comes near the screen.
-    footer.innerHTML = '<video class="foot-video" muted loop playsinline preload="none" poster="media/footer-river.jpg" aria-hidden="true" tabindex="-1"></video>' +
+    footer.innerHTML = '<video class="foot-video" muted loop playsinline preload="none" poster="media/hero-water.jpg" aria-hidden="true" tabindex="-1"></video>' +
       '<div class="foot-faces" id="footFaces"></div>' +          // the artists, small round portraits in a row along the footer's top edge
       '<div class="wrap">' +
       '<div class="foot-top">' +
         '<div class="foot-brand">' +
           '<a class="foot-logo" href="index.html"><img src="img/sundargaan-logo.svg" alt="Sundargaan সুন্দরগান" width="395" height="302"></a>' +
-          '<p>Preserving and celebrating the living musical heritage of the Sundarbans. A digital sanctuary where memories of soil and tide rise through song.</p>' +
           '<p class="foot-copy">© 2026 Sundargaan</p>' +
         '</div>' +
         // One "Explore" list: the menu pages, then all songs
@@ -312,12 +341,13 @@
           '<div class="foot-join-cols"><div>' + socialLinks('', 'social') + '</div>' +
           '<div>' + socialLinks('', 'music') + '</div></div>' +
         '</div>' +
-      '</div>' +
-      // Donation: one box of its own (the button opens the same donate popup as the menu)
+        // Donation: one box of its own (the button opens the same donate popup as the menu)
       '<div class="foot-donate">' +
         '<div><h4>Support the artists <span class="bn" lang="bn">শিল্পীদের পাশে দাঁড়ান</span></h4>' +
         '<p>Every gift goes to the folk singers of the Sundarbans: their songs, their instruments and their livelihood.</p></div>' +
-        '<button type="button" class="foot-donate-btn" id="footDonate">Donate <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
+        '<button type="button" class="foot-donate-btn" id="footDonate">Support <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
+      '</div>' +
+
       '</div>' +
       '<dl class="foot-stats">' +
         '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>38</dt><dd>singers</dd></div>' +
@@ -329,10 +359,12 @@
       // The three partners: logo on the left; their role on the first line, the name on the second.
       // ELF and Embee show a lettered badge until their logo files are added to img/partners/.
       '<div class="foot-cta" id="footCta" hidden></div>' +           // a page can put its closing call here (the Impact page does)
-      '<div class="foot-credits">' +
-        credit('about.html#team', 'img/partners/elf-mark.svg', '', 'Managed by', 'The Eco Logical Foundation', 'Reconnect with nature.') +
-        credit('https://1947.io', 'img/partners/studio-1947.svg', '', 'Technology &amp; digital infrastructure by', 'Studio 1947') +
-        credit('about.html#partners', 'img/partners/embee.svg', '', 'Partnered and supported by', 'Embee and others') +
+      // All four partners in one row: Cultural partner, Managed by, Technology, Partnered and supported by
+      '<div class="foot-credits foot-credits4">' +
+        credit('about.html#team', 'img/partners/tridhara.png', '', 'Cultural partner', 'Tridhara', 'Kalitala, Sundarbans') +
+        credit('about.html#team', 'img/partners/elf-light.svg', '', 'Anchored by', 'The Eco Logical Foundation', 'Reconnect with nature') +
+        credit('https://1947.io', 'img/partners/studio-1947.svg', '', 'Design &amp; Digital Infrastructure by', 'Studio 1947') +
+        credit('about.html#team', 'img/partners/embee.svg', '', 'Supported by', 'Embee') +
       '</div>' +
       // While music plays and the footer is in view: one play/pause button in the centre, the spectrum edge to edge behind it
       '<div class="foot-music" aria-hidden="false"><canvas class="foot-wave" id="footWave" aria-hidden="true"></canvas>' +
@@ -418,7 +450,7 @@
       var seen = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           if (e.isIntersecting) {
-            if (!fv.src) fv.src = 'media/footer-river.mp4';
+            if (!fv.src) fv.src = 'media/hero-water.mp4';   // the same moving water as the home page hero
             fv.play().catch(function () {});
           } else fv.pause();
         });
@@ -490,7 +522,7 @@
     '<button class="next" id="sgNext" aria-label="Next song">' + ICON.next + '</button>' +
     '<img class="cover" id="sgCover" src="img/favicon.svg" alt="">' +     // square after the three buttons: the artist's photo (the brand mark until a song is chosen)
     '<div class="meta">' +
-      '<div class="line"><b id="sgTitle"></b><span id="sgArtist"></span><a id="sgMore" href="artists.html" hidden></a></div>' +
+      '<div class="line"><b id="sgTitle"></b><span id="sgArtist"></span><a id="sgMore" href="archive.html#artists" hidden></a></div>' +
       '<div class="track"><input class="seek" id="sgSeek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span class="time" id="sgTime"></span></div>' +
     '</div>' +
     '<div class="links"><a class="go" href="listen.html?view=songs">All songs<i>' + ICON.arrow + '</i></a>' +
@@ -608,7 +640,14 @@
   var tick = 0;
   audio.addEventListener('timeupdate', function () {
     if (audio.duration) $('sgSeek').value = audio.currentTime / audio.duration * 1000;
-    if (audio.duration && !dragging) document.documentElement.style.setProperty('--sg-p', (audio.currentTime / audio.duration).toFixed(4));   // progress for the bar on the playing card
+    if (audio.duration && !dragging) document.documentElement.style.setProperty('--sg-p', (audio.currentTime / audio.duration).toFixed(4));
+    // a song can end a little early (songs.json "trimEnd": seconds to leave out at the end), fading out over the last moment
+    var cut = now > -1 && songs[now] && songs[now].trimEnd;
+    if (cut && audio.duration) {
+      var left = audio.duration - cut - audio.currentTime;
+      audio.volume = left < .8 ? Math.max(0, left / .8) : 1;
+      if (left <= 0) { audio.pause(); audio.volume = 1; audio.dispatchEvent(new Event('ended')); }
+    } else if (audio.volume !== 1) audio.volume = 1;   // progress for the bar on the playing card
     $('sgTime').textContent = clock(audio.currentTime) + (audio.duration ? ' / ' + clock(audio.duration) : '');
     if (Date.now() - tick > 1000) { tick = Date.now(); save(); }
   });
@@ -1007,6 +1046,26 @@
   } else if ($('know') && $('know').dataset.first) {
     know($('know').dataset.first);
   }
+
+  // One language at a time (English or Bengali): js/i18n.js adds the switch to the top bar
+  if (!document.querySelector('script[src$="js/i18n.js"]')) { var i18n = document.createElement('script'); i18n.src = 'js/i18n.js'; document.head.appendChild(i18n); }
+  // About page: "Read full profile" opens the person's full profile in a pop-up window
+  document.addEventListener('click', function (e) {
+    var sm = e.target.closest('.person .read-more'); if (!sm) return;
+    e.preventDefault();
+    var card = sm.closest('.person'), dlg = $('bioPop');
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.id = 'bioPop'; dlg.className = 'bio-pop';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', function (ev) { if (ev.target === dlg || ev.target.closest('.bio-close')) dlg.close(); });
+    }
+    var img = card.querySelector('.thumb img'), q = function (sel) { var x = card.querySelector(sel); return x ? x.innerHTML : ''; };
+    dlg.innerHTML = '<button type="button" class="bio-close" aria-label="Close">✕</button>' +
+      '<div class="bio-head">' + (img ? '<img src="' + img.getAttribute('src') + '" alt="">' : '') +
+      '<div><span class="tag">' + q('.tag') + '</span><h3>' + (card.querySelector('h3').dataset.full || q('h3')) + '</h3><div class="org">' + q('.org') + '</div></div></div>' +
+      '<div class="bio-text">' + ([].map.call(card.querySelectorAll('.bio-full > p'), function (p) { return '<p>' + p.innerHTML + '</p>'; }).join('') || '<p>' + q(':scope > p') + '</p>') + '</div>';
+    dlg.showModal();
+  });
 
   window.SG = { social: socialLinks, load: load, people: people, row: row, card: card, label: label, photo: photo, esc: esc, icons: ICON, paint: paint,
     pause: function () { if (!audio.paused) { audio.pause(); paint(); } },   // stop the music (when a film starts)

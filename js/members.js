@@ -70,7 +70,7 @@
       amount = n;
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(!typed && +c.dataset.amount === n)); });
       if (!typed) field.value = '';
-      btn.textContent = !live ? SOON : n >= 50 ? 'Donate ₹' + n.toLocaleString('en-IN') : 'Donate';
+      btn.textContent = !live ? SOON : n >= 50 ? 'Support ₹' + n.toLocaleString('en-IN') : 'Support';
       say();
     }
     // Until a UPI ID or payment link is set in CONFIG, the button says so instead of asking for money
