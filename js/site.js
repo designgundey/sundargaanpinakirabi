@@ -41,8 +41,8 @@
     return '<svg class="soc-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + (SOCIAL_ICON[name] || '') +
       '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
-  function socialLinks(cls, kind) {      // kind: 'social' or 'music' for one group only, nothing for all
-    return SOCIAL.filter(function (x) { return !kind || x[2] === kind; }).map(function (x) {
+  function socialLinks(cls, kind, only) {      // kind: 'social' or 'music' for one group only, nothing for all; only: a single entry
+    return (only ? [only] : SOCIAL).filter(function (x) { return !kind || x[2] === kind; }).map(function (x) {
       return x[1] ? '<a class="' + cls + ' soc" href="' + x[1] + '" target="_blank" rel="noopener">' + socialIcon(x[0]) + x[0] + '</a>'
                   : '<span class="' + cls + ' soc unlinked" tabindex="0" data-tip="Coming soon">' + socialIcon(x[0]) + x[0] + '</span>';
     }).join('');
@@ -152,7 +152,25 @@
       $('donateTop').click();
     });
     // Donate popup from the top bar. The payment part comes from js/members.js (SGDonate), loaded on first use.
+    // Support is not open yet: every Support button (top bar, menu, footer) shows "Coming soon".
+    // Set SUPPORT_LIVE to true to open the real Support pop-up below.
+    var SUPPORT_LIVE = false;
     $('donateTop').addEventListener('click', function () {
+      if (!SUPPORT_LIVE) {
+        var soon = $('supportSoon');
+        if (!soon) {
+          soon = document.createElement('dialog');
+          soon.className = 'donate-pop support-soon'; soon.id = 'supportSoon'; soon.setAttribute('aria-labelledby', 'supportSoonTitle');
+          soon.innerHTML = '<div class="join-card sup-card"><button class="pop-close" type="button" aria-label="Close">×</button>' +
+            '<div class="eyebrow">Support</div><h2 id="supportSoonTitle">Coming soon</h2>' +
+            '<p class="join-lede">Ways to support the artists of the Sundarbans are on their way. Thank you for wanting to help.</p></div>';
+          document.body.appendChild(soon);
+          soon.querySelector('.pop-close').addEventListener('click', function () { soon.close(); });
+          soon.addEventListener('click', function (e) { if (e.target === soon) soon.close(); });   // a click on the dim area closes it
+        }
+        if (!soon.open) soon.showModal();
+        return;
+      }
       var dlg = $('donatePop');
       if (!dlg) {
         dlg = document.createElement('dialog');
@@ -338,16 +356,14 @@
           '<a href="listen.html?view=songs">All songs</a>' +      // "Singers" and "Know the artists" went to the same page as Artists, so they are not repeated
         '</nav>' +
         '<div class="foot-col foot-join"><h4>Join us</h4>' +
-          '<div class="foot-join-cols"><div>' + socialLinks('', 'social') + '</div>' +
-          '<div>' + socialLinks('', 'music') + '</div></div>' +
+          // all ten links in three even columns (4, 3, 3)
+          '<div class="foot-join-cols">' + (function () {
+            var all = SOCIAL.map(function (x) { return socialLinks('', null, x); }), cut = [0, Math.ceil(all.length / 3), Math.ceil(all.length / 3) + Math.floor((all.length - Math.ceil(all.length / 3)) / 2), all.length];
+            return [0, 1, 2].map(function (i) { return '<div>' + all.slice(cut[i], cut[i + 1]).join('') + '</div>'; }).join('');
+          })() + '</div>' +
         '</div>' +
-        // Donation: one box of its own (the button opens the same donate popup as the menu)
-      '<div class="foot-donate">' +
-        '<div><h4>Support the artists <span class="bn" lang="bn">শিল্পীদের পাশে দাঁড়ান</span></h4>' +
-        '<p>Every gift goes to the folk singers of the Sundarbans: their songs, their instruments and their livelihood.</p></div>' +
-        '<button type="button" class="foot-donate-btn" id="footDonate">Support <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
-      '</div>' +
-
+        // Just the Support button (it opens the same support pop-up as the menu)
+        '<div class="foot-support"><button type="button" class="foot-donate-btn" id="footDonate">Support <span class="btn-arr" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>' +
       '</div>' +
       // The three partners: logo on the left; their role on the first line, the name on the second.
       // ELF and Embee show a lettered badge until their logo files are added to img/partners/.

@@ -3346,3 +3346,42 @@ body:has(.search-panel.open) .nav .lang-switch, body:has(.search-panel.open) .na
   .page-head.art-about::after { position: relative; display: block; top: auto; bottom: auto; width: auto; height: 260px; margin: 8px var(--gutter) 0; background-position: center; opacity: 1; }
   .page-head.art-about .lede { max-width: none; }
 }
+/* Footer Support box: just the heading and the button, together and centred in the box */
+.foot-top .foot-donate { justify-content: center !important; gap: 18px; }
+.foot-top .foot-donate h4 { margin: 0; }
+/* Footer top row without the Support box: logo | Join us, the Join us box takes the rest */
+.foot-top:has(.foot-join):not(:has(.foot-donate)) .foot-join { flex: 1 1 auto; max-width: none; }
+/* Footer: logo | Join us | the Support button on its own (no box, no text) */
+.foot-top .foot-support { display: flex; align-items: center; justify-content: flex-end; }
+@media (max-width: 1000px) { .foot-top .foot-support { grid-column: 1 / -1; justify-content: flex-start; } }
+@media (max-width: 600px) { .foot-top .foot-support .foot-donate-btn { width: 100%; justify-content: center; } }
+/* Footer Join us: no box, just the heading and the links */
+.foot-top .foot-col.foot-join { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+.foot-top .foot-col.foot-join::before, .foot-top .foot-col.foot-join::after { display: none !important; }
+/* Footer top row, arranged: logo (left) | Join us links (centre) | Support button (right), centred on one line,
+   then a clear gap before the partners row */
+@media (min-width: 1001px) {
+  .foot-top { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important; align-items: center !important; column-gap: clamp(24px, 4vw, 64px) !important; padding-bottom: clamp(8px, 1.4vw, 18px); }
+  .foot-top .foot-brand { align-self: center !important; justify-self: start; }
+  .foot-top .foot-col.foot-join { justify-self: center; padding: 0 !important; }
+  .foot-top .foot-join-cols { display: grid; grid-template-columns: auto auto; column-gap: clamp(32px, 5vw, 72px); }
+  .foot-top .foot-support { justify-self: end; }
+}
+@media (max-width: 1000px) {
+  .foot-top .foot-col.foot-join { padding: 0 !important; }
+  .foot-top .foot-support { margin-top: 4px; }
+}
+/* Footer Join us: one list of ten links, flowing into three columns (4 · 3 · 3) */
+.foot-top .foot-col.foot-join .foot-join-cols, .foot-top .foot-join-cols { display: block !important; column-count: 3; column-gap: clamp(28px, 4vw, 56px); width: auto; }
+.foot-join-cols > div { display: contents !important; }
+.foot-join-cols .soc { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; break-inside: avoid; white-space: nowrap; }
+@media (max-width: 600px) { .foot-top .foot-col.foot-join .foot-join-cols, .foot-top .foot-join-cols { column-count: 2; } }
+/* Footer Join us, final: three real columns (4 · 3 · 3) */
+.foot-top .foot-col.foot-join .foot-join-cols, .foot-top .foot-join-cols { display: grid !important; grid-template-columns: repeat(3, auto) !important; column-count: auto; column-gap: clamp(28px, 4vw, 56px); align-items: start; }
+.foot-join-cols > div { display: flex !important; flex-direction: column; align-items: flex-start; gap: 9px; }
+.foot-join-cols .soc { margin: 0; }
+@media (max-width: 600px) {
+  .foot-top .foot-col.foot-join .foot-join-cols, .foot-top .foot-join-cols { grid-template-columns: repeat(3, minmax(0, auto)) !important; column-gap: 14px; justify-content: space-between; width: 100%; }
+  .foot-join-cols .soc { font-size: 13px !important; gap: 6px; }
+  .foot-join-cols .soc-ic { width: 14px; height: 14px; flex: none; }
+}
