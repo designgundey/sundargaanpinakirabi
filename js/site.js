@@ -1085,4 +1085,14 @@
   window.SG = { social: socialLinks, load: load, people: people, row: row, card: card, label: label, photo: photo, esc: esc, icons: ICON, paint: paint,
     pause: function () { if (!audio.paused) { audio.pause(); paint(); } },   // stop the music (when a film starts)
     on: function (fn) { listeners.push(fn); } };
+
+  // The page is ready to be seen: the menu and footer are built, the language is set and the fonts have loaded (at most a short wait).
+  // Until then the page stays hidden (see css/site.css), so nothing flashes or jumps on a refresh.
+  (function () {
+    var root = document.documentElement; if (root.classList.contains('sg-ready')) return;
+    var fonts = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 700); })]) : Promise.resolve();
+    var tr = document.querySelector('script[src$="js/i18n.js"]');
+    var lang = new Promise(function (r) { if (!tr || window.__sgLang) return r(); tr.addEventListener('load', r); tr.addEventListener('error', r); setTimeout(r, 900); });
+    Promise.all([fonts, lang]).then(function () { setTimeout(function () { root.classList.add('sg-ready'); }, 30); });
+  })();
 })();

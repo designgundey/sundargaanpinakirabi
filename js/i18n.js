@@ -26,7 +26,7 @@
     // artists
     'Voices rise from soil and everyday life, carrying memories across generations. Meet the people behind the songs.': 'মাটি আর রোজকার জীবন থেকে উঠে আসে কণ্ঠ, প্রজন্ম পেরিয়ে বয়ে আনে স্মৃতি। গানের পেছনের মানুষদের জানুন।',
     'Know their story': 'তাঁদের গল্প জানুন', 'All': 'সব', 'Their story': 'তাঁদের গল্প', 'Life in the delta': 'বদ্বীপের জীবন', 'Tradition': 'ধারা',
-    '← All artists': '← সব শিল্পী', 'Previous artist': 'আগের শিল্পী', 'Next artist': 'পরের শিল্পী',
+    '← All artists': '← সব শিল্পী', '← Directory': '← নির্দেশিকা', 'Previous artist': 'আগের শিল্পী', 'Next artist': 'পরের শিল্পী',
     // listen
     'The soul of the river: songs sung across the tidal villages of the delta. Choose a singer to hear their songs.': 'নদীর প্রাণ: বদ্বীপের জোয়ারভাটার গ্রামে গাওয়া গান। শিল্পী বেছে নিয়ে তাঁর গান শুনুন।',
     'Artist view': 'শিল্পী অনুযায়ী', 'All Songs': 'সব গান', 'Song genre': 'গানের ধারা', 'Search a song or singer': 'গান বা শিল্পী খুঁজুন',

@@ -167,3 +167,11 @@ footer b { color: var(--orange); font-weight: 600; }
   .hero { height: 78svh; min-height: 480px; }
   .hero img { object-position: 47% 60%; }
 }
+
+/* No flash while a page starts up: the page stays hidden for a moment (the language, the menu, the footer and the fonts are put
+   in place first), then fades in. The head of every page sets html[data-lang] at once; js/site.js adds html.sg-ready; a safety timer
+   in the head adds it after 2.5 s in any case. */
+html:not(.sg-ready) body { opacity: 0; }
+body { transition: opacity .3s ease; }
+html:not([data-lang]) .bn, html:not([data-lang]) [lang="bn"] { display: none; }   /* even before the language is known: English only */
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }

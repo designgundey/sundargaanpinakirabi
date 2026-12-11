@@ -3392,3 +3392,6 @@ body:has(.search-panel.open) .nav .lang-switch, body:has(.search-panel.open) .na
 }
 /* About, Co-Creator cards: a clear gap between the photo and the name (the role label that used to sit there is gone) */
 .people .person:not(.person-lead) > .thumb + h3 { margin-top: 18px !important; }
+/* Directory hero without its title: the Block filter and key sit at the top, clear of the top bar */
+.hero .dir-hero-text { top: calc(22px + var(--bar) + 28px); }
+.hero .dir-hero-text .hero-filter { margin-top: 0 !important; }

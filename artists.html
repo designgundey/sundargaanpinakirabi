@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* first paint: set the language now (so Bengali never shows beside English) and hold the page back until site.js says it is ready */(function(){var d=document.documentElement;try{d.setAttribute('data-lang',localStorage.getItem('sg-lang')==='bn'?'bn':'en')}catch(e){d.setAttribute('data-lang','en')}setTimeout(function(){d.classList.add('sg-ready')},1800)})()</script>
+<noscript><style>html:not(.sg-ready) body{opacity:1!important}</style></noscript>
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <title>Artists · Sundargaan</title>
 <meta name="description" content="Meet the folk artists of the Sundarbans: their stories, their instruments and their songs.">
@@ -100,7 +102,7 @@
     var SHOW_INSTRUMENTS = false, SHOW_FILMS = false;   // both hidden for now (2026-12-10): set to true to bring back
     var inst = a.instruments || [], instBn = a.instrumentsBn || [];
 
-    return '<a class="btn ghost" href="archive.html#artists">← All artists</a>' +
+    return '<a class="btn ghost" href="archive.html">← Directory</a>' +
       '<div class="profile">' +
         '<div class="profile-side">' +                                 // left: the portrait, with their story under it
           '<div class="profile-photo" data-artist-photo="' + esc(a.name) + '"><img src="' + esc(SG.photo(a.image, 900, 1125)) + '" alt="' + esc(a.name) + '"></div>' +
