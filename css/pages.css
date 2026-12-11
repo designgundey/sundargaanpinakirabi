@@ -3438,3 +3438,6 @@ body.search-open .nav .right, body.search-open .nav .right * { pointer-events: n
 .hero-center .hero-logo { height: clamp(109px, 10.8vw, 159px) !important; }
 @media (max-width: 760px) { .hero-center .hero-logo { height: 92px !important; } }
 @media (min-width: 761px) and (max-height: 820px) { .hero-center .hero-logo { height: 92px !important; } }   /* shorter laptop screens: 64 px before */
+/* Home, Our commitment: the label and the heading centred above the five cards */
+.home-commit .eyebrow { text-align: center; }
+.home-commit .hc-lead { text-align: center; margin-left: auto; margin-right: auto; }
