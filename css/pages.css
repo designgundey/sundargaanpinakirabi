@@ -3434,3 +3434,7 @@ body.search-open .nav .right, body.search-open .nav .right * { pointer-events: n
 .gp-pin.open .pin-label { opacity: 1 !important; transform: none !important; pointer-events: auto !important; visibility: visible !important; transition-delay: 0s !important; }
 .gp-pin.open .pin-name { opacity: 0; }
 .gp-pin.open .dot { transform: scale(1.5); background: var(--orange); }
+/* Home: the centre Sundargaan logo 25% bigger, then 15% more (was 76 to 110 px tall, 64 px on phones and short screens) */
+.hero-center .hero-logo { height: clamp(109px, 10.8vw, 159px) !important; }
+@media (max-width: 760px) { .hero-center .hero-logo { height: 92px !important; } }
+@media (min-width: 761px) and (max-height: 820px) { .hero-center .hero-logo { height: 92px !important; } }   /* shorter laptop screens: 64 px before */
