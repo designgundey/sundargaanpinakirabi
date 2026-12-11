@@ -3333,3 +3333,16 @@ body:has(.search-panel.open) .nav .lang-switch, body:has(.search-panel.open) .na
 .dir-map-note .gp-num { width: 10px; height: 10px; min-width: 0; padding: 0; margin: 0 6px 0 0; vertical-align: -1px; }
 .dir-map-note .gp-num.rec { margin-left: 10px; }
 @media (max-width: 700px) { .gp-pin.empty { display: block !important; } }   /* every panchayat shows on phones too */
+/* About: Our story / Our commitment paintings sit straight on the page, no box */
+.story-art:has(img[src$=".webp"]) { padding: 0; background: none; border: 0; }
+/* About: the painting of intertwined mangroves and two singers at the top right, beside the heading */
+.page-head.art-about::after {
+  background-image: url(../img/art/about-hero.webp); background-position: right 4% center; background-size: contain;
+  top: calc(22px + var(--bar) + 16px); bottom: 24px; width: min(46%, 640px); opacity: 1;
+  -webkit-mask-image: none; mask-image: none;
+}
+.page-head.art-about .lede { max-width: min(560px, 50%); }
+@media (max-width: 860px) {
+  .page-head.art-about::after { position: relative; display: block; top: auto; bottom: auto; width: auto; height: 260px; margin: 8px var(--gutter) 0; background-position: center; opacity: 1; }
+  .page-head.art-about .lede { max-width: none; }
+}
