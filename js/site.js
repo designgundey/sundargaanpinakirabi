@@ -254,7 +254,6 @@
     var PAGES = [
       ['index.html', 'Home', 'Sundargaan songs of the Sundarbans mangroves rivers tide philosophy art livelihood community at cost'],
       ['about.html', 'About', 'who we are living archive cultural platform team people partners Pinaki Roy Eco Logical Foundation ELF Rabiul Islam Studio 1947 Iman Chakraborty Palash Mondal Sundarbaan Unayan Bhavan Abir Chakroborty mission Embee partners supporters hosted managed team সুন্দরগান'],
-      ['archive.html#artists', 'Artists', 'singers musicians folk artists bhatiyali baul lokgeet palagaan voices সুন্দরগানের শিল্পী'],
       ['archive.html', 'Artist Directory', 'directory blocks panchayats gram panchayat GP districts North South 24 Parganas map art forms artefacts instruments dhol khanjani dotara villages records documentation voices know the artist follow join us member login sign in donate donation আখড়া'],
       // ['impact.html', 'U & Impact', 'money funds donate support contribution transparency CSR corporate social responsibility emergency fund learning space panchayat festival artist retreat dotara voting awards pin code donor circle membership rates at cost overheads 60% artist support community culture Chorcha Kendra music festival Gurukul Academy insurance health streaming YouTube booking আমার গান আপনার গান'],
       ['listen.html', 'Listen', 'songs music play player all songs গান শুনুন'],
@@ -308,20 +307,30 @@
         var found = [];
         r[0].forEach(function (s, i) { if (has(s.title + ' ' + s.artist + ' ' + s.artistBn + ' ' + s.genre, term)) found.push(row(s, i)); });
         group('Songs', found);
-        // Directory: blocks and gram panchayats
-        var places = [];
+        // Directory: blocks and gram panchayats, with how many artists the survey found and how many are recorded, shown right here
+        var places = [], surveyed = {};
+        r[2].forEach(function (x) { surveyed[x.l] = (surveyed[x.l] || 0) + 1; });
+        function recorded(gp) { return r[1].filter(function (a) { return a.gp === gp; }).length; }
+        function info(title, sub) { return '<li class="rec"><div class="what"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div></li>'; }
         r[3].forEach(function (b) {
-          var id = b.block.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          if (has(b.block, term)) places.push(link('archive.html#' + id, b.block + ' block', b.district + ' · ' + b.panchayats.length + ' panchayats'));
-          b.panchayats.forEach(function (p) { if (has(p, term)) places.push(link('archive.html#' + id, p, 'Panchayat · ' + b.block + ' block · ' + b.district)); });
+          if (has(b.block, term)) places.push(info(b.block + ' block', b.district + ' \u00b7 ' + b.panchayats.length + ' gram panchayats'));
+          b.panchayats.forEach(function (p) {
+            if (!has(p, term)) return;
+            var sv = surveyed[p] || 0, rc = recorded(p);
+            places.push(info(p, 'Panchayat \u00b7 ' + b.block + ' block \u00b7 ' + sv + ' surveyed \u00b7 ' + rc + ' recorded'));
+          });
         });
+        // Archive: the people, art forms and artefacts documented in the survey (data/archive-public.json), by name, art form or place
+        var rec = [];
+        r[2].forEach(function (x) { if (has([x.t, x.s, x.l, x.c].join(' '), term)) rec.push(info(x.t, [x.c, x.s, x.l].filter(Boolean).join(' \u00b7 '))); });
+        group('Archive', rec);
         group('Directory', places);
         out.innerHTML = html;
         hint.textContent = total ? total + (total === 1 ? ' result' : ' results') : 'Nothing found for "' + raw + '".';
         paint();
       });
     });
-    $('sgResults').addEventListener('click', function (e) { if (e.target.closest('li:not(.head)')) show(null); });
+    $('sgResults').addEventListener('click', function (e) { if (e.target.closest('li:not(.head):not(.rec)')) show(null); });   // information rows stay open
   }
 
   // After the first scroll the top bar becomes a pill (styled in css/pages.css)

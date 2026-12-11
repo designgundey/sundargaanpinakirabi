@@ -78,6 +78,21 @@ window.SGSearchLanded = function () {
    each joined to the block by a fine line. Pressing a panchayat opens its records below. */
 (function () {
   var dSel = document.getElementById('fDistrict'), bSel = document.getElementById('fBlock'); if (!dSel) return;
+  // A panchayat's box stays open while the pointer is on its dot or on the box itself, and for a moment after leaving,
+  // so the pointer can cross the small gap between the dot and the box (and scroll the lists inside) without it closing.
+  (function () {
+    var pinsBox = document.getElementById('pins'); if (!pinsBox || pinsBox._gpHold) return; pinsBox._gpHold = true;
+    pinsBox.addEventListener('mouseover', function (e) {
+      var p = e.target.closest && e.target.closest('.gp-pin'); if (!p) return;
+      clearTimeout(p._close);
+      pinsBox.querySelectorAll('.gp-pin.open').forEach(function (q) { if (q !== p) { clearTimeout(q._close); q.classList.remove('open'); } });
+      p.classList.add('open');
+    });
+    pinsBox.addEventListener('mouseout', function (e) {
+      var p = e.target.closest && e.target.closest('.gp-pin'); if (!p || (e.relatedTarget && p.contains(e.relatedTarget))) return;
+      clearTimeout(p._close); p._close = setTimeout(function () { p.classList.remove('open'); }, 350);
+    });
+  })();
   var hero = document.querySelector('.hero'), gp = document.getElementById('gpDots'), lines = document.getElementById('gpLines'), reset = document.getElementById('fReset');
   var esc = SG.esc, blocks = [];
   var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };

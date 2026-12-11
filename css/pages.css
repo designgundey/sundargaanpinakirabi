@@ -3410,3 +3410,27 @@ body.search-open .nav .right, body.search-open .nav .right * { pointer-events: n
 .search-panel .search-close:hover { background: #e59c61; transform: translateY(-1px); }
 .search-panel .search-close svg { width: 22px; height: 22px; flex: none; }
 @media (max-width: 600px) { .search-panel .search-close { width: 100%; justify-content: center; height: 54px !important; } }
+/* Search results that are information only (archive records, panchayat counts): shown in the panel, nothing to open */
+.search-panel .songs li.rec { display: block; padding: 10px 6px; border-bottom: 1px solid rgba(255, 248, 236, .1); cursor: default; }
+.search-panel .songs li.rec .what { display: grid; gap: 2px; }
+.search-panel .songs li.rec b { font-size: 16px; font-weight: 600; color: var(--paper, #f4ede2); }
+.search-panel .songs li.rec span { font-size: 13px; color: rgba(255, 248, 236, .62); }
+/* Search results list: an ordinary list inside the search window, but only while the window is open (closed, it stays hidden and must not catch clicks) */
+.nav .search-panel:not(.open) ul.songs { visibility: hidden !important; pointer-events: none !important; }
+.nav .search-panel.open ul.songs {
+  position: static !important; inset: auto !important; z-index: auto !important; display: block !important;
+  opacity: 1 !important; visibility: visible !important; transform: none !important; counter-reset: none; list-style: none; margin: 0; padding: 0 0 40px;
+}
+/* Home: Our commitment, five points in five cards, each with its own icon */
+.home-commit .hc-lead { max-width: 30ch; margin: 6px 0 34px; font-size: clamp(24px, 3vw, 38px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+.home-commit .hc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.home-commit .hc-card { display: flex; flex-direction: column; gap: 16px; padding: 22px 20px 24px; border-radius: 20px; }
+.home-commit .hc-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: var(--orange, #d68a4f); background: rgba(214, 138, 79, .14); border: 1px solid rgba(214, 138, 79, .35); }
+.home-commit .hc-card p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--paper, #f4ede2); }
+@media (max-width: 1100px) { .home-commit .hc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .home-commit .hc-grid { grid-template-columns: 1fr; } .home-commit .hc-card { flex-direction: row; align-items: flex-start; } .home-commit .hc-ic { flex: none; width: 46px; height: 46px; } }
+/* Directory pins: a panchayat's box stays open (html .open, set while the pointer is on the dot or the box, plus a short grace period) */
+.gp-pin.open { z-index: 5; }
+.gp-pin.open .pin-label { opacity: 1 !important; transform: none !important; pointer-events: auto !important; visibility: visible !important; transition-delay: 0s !important; }
+.gp-pin.open .pin-name { opacity: 0; }
+.gp-pin.open .dot { transform: scale(1.5); background: var(--orange); }
