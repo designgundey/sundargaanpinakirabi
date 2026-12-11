@@ -3390,3 +3390,5 @@ body:has(.search-panel.open) .nav .lang-switch, body:has(.search-panel.open) .na
   .story-split.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
   .story-split.flip .story-art { order: -1; }
 }
+/* About, Co-Creator cards: a clear gap between the photo and the name (the role label that used to sit there is gone) */
+.people .person:not(.person-lead) > .thumb + h3 { margin-top: 18px !important; }
