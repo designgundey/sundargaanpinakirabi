@@ -128,8 +128,8 @@
         '<li class="menu-login" hidden><a href="archive.html#join">Login &amp; Signup <span class="bn" lang="bn">লগইন ও সাইন আপ</span></a></li>' +
       '</ul>' +
       '<div class="search-panel" id="search">' +
-        '<button type="button" class="search-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Close</span></button>' +
         '<input id="sgQ" type="search" placeholder="Search Sundargaan" aria-label="Search the whole site" autocomplete="off">' +
+        '<button type="button" class="search-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Close</span></button>' +
         '<p class="count" id="sgHint">Search songs, singers, the archive and pages.</p>' +
         '<ul class="songs mini" id="sgResults"></ul>' +
       '</div>';
@@ -162,8 +162,7 @@
           soon = document.createElement('dialog');
           soon.className = 'donate-pop support-soon'; soon.id = 'supportSoon'; soon.setAttribute('aria-labelledby', 'supportSoonTitle');
           soon.innerHTML = '<div class="join-card sup-card"><button class="pop-close" type="button" aria-label="Close">×</button>' +
-            '<div class="eyebrow">Support</div><h2 id="supportSoonTitle">Coming soon</h2>' +
-            '<p class="join-lede">Ways to support the artists of the Sundarbans are on their way. Thank you for wanting to help.</p></div>';
+            '<h2 id="supportSoonTitle">Coming soon</h2></div>';
           document.body.appendChild(soon);
           soon.querySelector('.pop-close').addEventListener('click', function () { soon.close(); });
           soon.addEventListener('click', function (e) { if (e.target === soon) soon.close(); });   // a click on the dim area closes it

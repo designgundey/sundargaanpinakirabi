@@ -88,13 +88,27 @@
       else if (i.dataset.phEn) { i.placeholder = i.dataset.phEn; delete i.dataset.phEn; }
     });
   }
+  // Bengali is off for now (BN_LIVE in js/lang.js): pressing বাংলা only shows "Coming soon"
+  function comingSoon() {
+    var dlg = document.getElementById('langSoon');
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'donate-pop support-soon'; dlg.id = 'langSoon'; dlg.setAttribute('aria-labelledby', 'langSoonTitle'); dlg.setAttribute('data-no-i18n', '');
+      dlg.innerHTML = '<div class="join-card sup-card"><button class="pop-close" type="button" aria-label="Close">×</button><h2 id="langSoonTitle">Coming soon</h2></div>';
+      document.body.appendChild(dlg);
+      dlg.querySelector('.pop-close').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    }
+    if (!dlg.open) dlg.showModal();
+  }
   function set(lang) {
+    if (lang === 'bn' && !window.SG_BN_LIVE) { comingSoon(); return; }
     root.dataset.lang = lang;
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     pass(document.body);
     document.querySelectorAll('.lang-switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });
   }
   var saved = 'en'; try { saved = localStorage.getItem(KEY) || 'en'; } catch (e) {}
+  if (!window.SG_BN_LIVE) saved = 'en';                // a Bengali choice saved earlier is ignored while Bengali is off
   root.dataset.lang = saved;
   // the switch, in the top bar beside the menu button
   function addSwitch() {
