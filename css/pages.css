@@ -3446,3 +3446,10 @@ body.search-open .nav .right, body.search-open .nav .right * { pointer-events: n
 /* Menu: every item in white (the current page too), yellow on hover */
 .nav ul a, .nav ul a[aria-current], .nav ul a.on, .nav ul a.active { color: #fff !important; }
 .nav ul a:hover, .nav ul a:focus-visible { color: #f2c14e !important; }   /* yellow on hover */
+/* Phones: easier to read and to tap */
+@media (max-width: 700px) {
+  .foot-credits4 .credit-text small, .credit-text small { font-size: 11px !important; }                 /* partner roles, e.g. CULTURAL PARTNER */
+  .lang-switch button { min-height: 34px; padding-top: 0; padding-bottom: 0; }                          /* EN | বাংলা */
+  .foot-join-cols .soc { min-height: 34px; }                                                            /* Join us links */
+  .foot-top .foot-join-cols > div { gap: 2px !important; }
+}
