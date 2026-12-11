@@ -349,13 +349,6 @@
       '</div>' +
 
       '</div>' +
-      '<dl class="foot-stats">' +
-        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>38</dt><dd>singers</dd></div>' +
-        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>114</dt><dd>songs</dd></div>' +
-        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>19</dt><dd>blocks of the Sundarbans</dd></div>' +
-        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>10</dt><dd>villages documented</dd></div>' +
-        '<div><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><dt>60%</dt><dd>of funds go to artists</dd></div>' +
-      '</dl>' +
       // The three partners: logo on the left; their role on the first line, the name on the second.
       // ELF and Embee show a lettered badge until their logo files are added to img/partners/.
       '<div class="foot-cta" id="footCta" hidden></div>' +           // a page can put its closing call here (the Impact page does)
