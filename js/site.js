@@ -356,9 +356,9 @@
           '<a href="listen.html?view=songs">All songs</a>' +      // "Singers" and "Know the artists" went to the same page as Artists, so they are not repeated
         '</nav>' +
         '<div class="foot-col foot-join"><h4>Join us</h4>' +
-          // all ten links in three even columns (4, 3, 3)
+          // the links (not LinkedIn) in three even columns
           '<div class="foot-join-cols">' + (function () {
-            var all = SOCIAL.map(function (x) { return socialLinks('', null, x); }), cut = [0, Math.ceil(all.length / 3), Math.ceil(all.length / 3) + Math.floor((all.length - Math.ceil(all.length / 3)) / 2), all.length];
+            var all = SOCIAL.filter(function (x) { return x[0] !== 'LinkedIn'; }).map(function (x) { return socialLinks('', null, x); }), cut = [0, Math.ceil(all.length / 3), Math.ceil(all.length / 3) + Math.floor((all.length - Math.ceil(all.length / 3)) / 2), all.length];
             return [0, 1, 2].map(function (i) { return '<div>' + all.slice(cut[i], cut[i + 1]).join('') + '</div>'; }).join('');
           })() + '</div>' +
         '</div>' +

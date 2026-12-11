@@ -3385,3 +3385,8 @@ body:has(.search-panel.open) .nav .lang-switch, body:has(.search-panel.open) .na
   .foot-join-cols .soc { font-size: 13px !important; gap: 6px; }
   .foot-join-cols .soc-ic { width: 14px; height: 14px; flex: none; }
 }
+/* About, Our commitment: the painting on the left, the text on the right (stacked text-first on narrow screens) */
+@media (min-width: 861px) {
+  .story-split.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .story-split.flip .story-art { order: -1; }
+}
