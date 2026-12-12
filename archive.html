@@ -177,8 +177,15 @@ window.SGSearchLanded = function () {
         // phones: one name per row, spread down the islands (north at the top), so no two tags overlap
         var order = hz.panchayats.slice().sort(function (p1, p2) { return p1.at[1] - p2.at[1]; }).map(function (q) { return q.name; });
         var rk = order.indexOf(name), u2 = (g.at[0] - x0) / ((x1 - x0) || 1);
-        y = top + H * (.40 + .56 * rk / Math.max(1, order.length - 1));
-        x = 70 + u2 * (W - 140);
+        if (W < 1000) {
+          // phones and tablets: two columns, one either side of the logo, north at the top; tags take turns left and right
+          var colL = rk % 2 === 0, row = Math.floor(rk / 2), rows = Math.ceil(order.length / 2);
+          x = colL ? Math.round(W * .2) : Math.round(W * .8);
+          y = top + H * (.30 + .62 * row / Math.max(1, rows - 1)) + (colL ? 0 : H * .62 / Math.max(1, rows - 1) / 2);
+        } else {
+          y = top + H * (.40 + .56 * rk / Math.max(1, order.length - 1));
+          x = 70 + u2 * (W - 140);
+        }
         sp[2] = 26;
       }
       if (g) {
@@ -209,6 +216,15 @@ window.SGSearchLanded = function () {
           '</div></div>' +
         '</div>';
     }).join(''));
+    // a name tag that would cross the screen edge moves back inside it, with its dot (long names on narrow phones)
+    box.querySelectorAll('.gp-pin').forEach(function (pin) {
+      var n = pin.querySelector('.pin-name'); if (!n) return;
+      // the tag's resting place: centred on its dot (offsetWidth is not changed by its fade-in animation)
+      var left = parseFloat(pin.style.left) - n.offsetWidth / 2, right = left + n.offsetWidth, shift = 0;
+      if (left < 8) shift = 8 - left;
+      else if (right > W - 8) shift = (W - 8) - right;
+      if (shift) pin.style.left = (parseFloat(pin.style.left) + shift).toFixed(1) + 'px';
+    });
     // the key above the picture shows the totals for the block on show
     var tS = 0, tR = 0, anyS = false;
     box.querySelectorAll('.gp-pin .pin-name').forEach(function (t) { var e = t.querySelectorAll('.gp-num'); if (e[0] && e[0].textContent !== '?') { tS += +e[0].textContent; anyS = true; } if (e[1]) tR += +e[1].textContent; });

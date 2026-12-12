@@ -3453,3 +3453,23 @@ body.search-open .nav .right, body.search-open .nav .right * { pointer-events: n
   .foot-join-cols .soc { min-height: 34px; }                                                            /* Join us links */
   .foot-top .foot-join-cols > div { gap: 2px !important; }
 }
+/* Directory, an open panchayat box always shows (stronger than the "another dot is hovered" dimming) */
+#pins .gp-pin.open .pin-label { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
+
+/* Directory on phones */
+@media (max-width: 700px) {
+  /* the Block filter: a compact pill, centred, without the wide empty box */
+  .hero .dir-hero-text { width: calc(100% - 24px) !important; }
+  .hero .dir-hero-text .hero-filter { display: inline-flex !important; width: auto !important; max-width: 100%; padding: 5px !important; gap: 6px; background: rgba(30, 27, 24, .6) !important; }
+  .hero .dir-hero-text .gp-key { margin-top: 10px; font-size: 12px; gap: 12px; flex-wrap: wrap; }
+  /* less empty sky above the islands */
+  .hero:has(.dir-hero-text)::before { height: calc(var(--hero-top) + 470px) !important; }
+  .hero:has(.dir-hero-text) > img { object-position: 50% 62% !important; }
+  /* a tapped panchayat opens as a sheet along the bottom of the screen, readable and scrollable */
+  #pins .gp-pin.open .pin-label {
+    position: fixed !important; left: 10px !important; right: 10px !important; bottom: 10px !important; top: auto !important;
+    width: auto !important; max-height: 70vh; overflow-y: auto; z-index: 80; border-radius: 18px;
+  }
+  #pins .gp-pin.open { z-index: 80; }
+  .gp-pin .pin-name { font-size: 12px !important; padding: 4px 9px !important; }
+}
